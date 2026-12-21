@@ -2,6 +2,7 @@ import Hapi from '@hapi/hapi'
 
 import { securityHeaders } from './security-headers.js'
 import { createServer } from '#/server/server.js'
+import { signedIn } from '#/test-helpers/auth.js'
 
 describe('#securityHeaders', () => {
   let server
@@ -57,11 +58,12 @@ describe('#securityHeaders in the service', () => {
   })
 
   test.each([
-    ['a page', '/', 200],
+    ['a page', '/', 200, signedIn()],
+    ['the sign-in redirect', '/', 302],
     ['the error page', '/not-a-page', 404],
     ['the health check', '/health', 200]
-  ])('adds noindex to %s', async (_name, url, statusCode) => {
-    const response = await server.inject({ method: 'GET', url })
+  ])('adds noindex to %s', async (_name, url, statusCode, auth) => {
+    const response = await server.inject({ method: 'GET', url, auth })
 
     expect(response.statusCode).toBe(statusCode)
     expect(response.headers['x-robots-tag']).toBe('noindex, nofollow')

@@ -97,6 +97,27 @@ To run the application in `development` mode run:
 npm run dev
 ```
 
+### Local sign-in
+
+Every page except the open ones needs sign-in. Locally, sign-in goes to the stub in
+[compose.yml](./compose.yml), `entra-stub` at `http://localhost:8180/entra`, which the default
+settings already point at. Run the service on your machine with `npm run dev`, with the stub
+running from this repo's or the backend's Docker Compose. The stub's sign-in page takes any
+user name:
+
+| User name     | Roles                                   |
+| ------------- | --------------------------------------- |
+| `reader`      | `Innovation.Reader`                     |
+| `admin`       | `Innovation.Reader`, `Innovation.Admin` |
+| anything else | none, so access is refused              |
+
+Calls to the backend need the shared development token the local backend accepts. Put it in
+`.env`, which is never committed:
+
+```bash
+BACKEND_DEVELOPMENT_TOKEN=local-development-token
+```
+
 ### Production
 
 To mimic the application running in `production` mode locally run:
