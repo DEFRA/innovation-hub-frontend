@@ -76,8 +76,15 @@ export function startSession(
   })
 }
 
+/**
+ * Ends the person's session, returning their object ID if there was one.
+ */
 export function endSession(request) {
+  const oid = request.yar.get(sessionKey)?.oid
+
   request.yar.reset()
+
+  return oid
 }
 
 /**
@@ -154,7 +161,7 @@ function withoutSession(request, h) {
 export const auth = {
   plugin: {
     name: 'auth',
-    dependencies: ['@hapi/yar'],
+    dependencies: ['@hapi/yar', 'hapi-pino'],
     async register(server, { requiredRoles }) {
       const cdpEnvironment = config.get('cdpEnvironment')
       const discoveryUri = config.get('auth.discoveryUri')
@@ -198,6 +205,18 @@ export const auth = {
         requiredRoles
       })
       server.auth.default(sessionStrategy)
+
+      // hapi-pino makes the request logger before sign-in is checked, so the object ID is added
+      // here, for every log line after it, including the request's own (research R8)
+      server.ext('onPostAuth', (request, h) => {
+        if (request.auth.isAuthenticated) {
+          request.logger = request.logger.child({
+            user: { id: request.auth.credentials.oid }
+          })
+        }
+
+        return h.continue
+      })
     }
   }
 }

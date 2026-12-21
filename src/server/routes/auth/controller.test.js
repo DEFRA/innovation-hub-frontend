@@ -1,4 +1,5 @@
 import Boom from '@hapi/boom'
+import { audit } from '@defra/cdp-auditing'
 import { load } from 'cheerio'
 
 import { createServer } from '#/server/server.js'
@@ -6,6 +7,11 @@ import { roles } from '#/server/plugins/auth.js'
 import { getBackendClient } from '#/server/common/helpers/backend-client.js'
 
 const backend = { post: vi.fn() }
+
+vi.mock('@defra/cdp-auditing', async (importOriginal) => ({
+  ...(await importOriginal()),
+  audit: vi.fn()
+}))
 
 vi.mock('#/server/common/helpers/backend-client.js', () => ({
   getBackendClient: vi.fn()
@@ -52,6 +58,7 @@ describe('#auth routes', () => {
   })
 
   beforeEach(() => {
+    audit.mockClear()
     getBackendClient.mockReturnValue(backend)
     backend.post.mockResolvedValue({ statusCode: 204, payload: null })
     oidc.login.mockImplementation(async (_request, h) =>
@@ -198,5 +205,61 @@ describe('#auth routes', () => {
     expect($('h1').text().trim()).toBe('You have signed out')
     expect($('a[href="/auth/sign-in"]').text()).toBe('Sign in again')
     expect((await home(cookie)).statusCode).toBe(302)
+  })
+
+  describe('audit events', () => {
+    const oid = '00000000-0000-4000-8000-000000000001'
+
+    test('a sign-in sends sign-in, with the object ID and service only', async () => {
+      await signIn('/')
+
+      expect(audit).toHaveBeenCalledTimes(1)
+      expect(audit).toHaveBeenCalledWith({
+        event: 'sign-in',
+        service: 'frontend',
+        oid
+      })
+    })
+
+    test('a refused sign-in sends sign-in-refused, with the reason', async () => {
+      oidc.callback.mockResolvedValue(tokensFor([]))
+
+      await signIn('/')
+
+      expect(audit).toHaveBeenCalledTimes(1)
+      expect(audit).toHaveBeenCalledWith({
+        event: 'sign-in-refused',
+        service: 'frontend',
+        oid,
+        reason: 'no-role'
+      })
+    })
+
+    test('a sign-in the backend did not record sends nothing', async () => {
+      backend.post.mockResolvedValue({ statusCode: 503, payload: null })
+
+      await signIn('/')
+
+      expect(audit).not.toHaveBeenCalled()
+    })
+
+    test('a sign-out sends sign-out', async () => {
+      const { cookie } = await signIn('/')
+      audit.mockClear()
+
+      await server.inject({ url: '/auth/sign-out', headers: { cookie } })
+
+      expect(audit).toHaveBeenCalledWith({
+        event: 'sign-out',
+        service: 'frontend',
+        oid
+      })
+    })
+
+    test('a sign-out without a session sends nothing', async () => {
+      await server.inject('/auth/sign-out')
+
+      expect(audit).not.toHaveBeenCalled()
+    })
   })
 })
