@@ -1,0 +1,10 @@
+{% extends 'layouts/page.njk' %}
+
+{% block content %}
+  {{ appHeading({
+    text: heading
+  }) }}
+
+  <p data-testid="access-refused-reason">You signed in, but your account is not in the group of people who can use this service.</p>
+  <p>If you think you should have access, ask the person who manages access to this service to add your account.</p>
+{% endblock %}
