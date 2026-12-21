@@ -1,4 +1,5 @@
 import Boom from '@hapi/boom'
+import { audit } from '@defra/cdp-auditing'
 
 import { getBackendClient } from '#/server/common/helpers/backend-client.js'
 import { isSafeRedirect } from '#/server/common/helpers/is-safe-redirect.js'
@@ -6,6 +7,8 @@ import { endSession, roles, startSession } from '#/server/plugins/auth.js'
 
 // Where to go after sign-in, kept in the session while the person signs in
 const redirectKey = 'signInRedirect'
+
+const service = 'frontend'
 
 const allowedRoles = [roles.reader, roles.admin]
 
@@ -37,6 +40,12 @@ export const callbackController = {
 
     if (!allowedRoles.some((role) => tokenRoles.includes(role))) {
       endSession(request)
+      audit({
+        event: 'sign-in-refused',
+        service,
+        oid: tokens.claims.oid,
+        reason: 'no-role'
+      })
       return h.redirect('/access-refused')
     }
 
@@ -46,7 +55,7 @@ export const callbackController = {
 
     const { statusCode } = await getBackendClient().post(
       '/people/sign-ins',
-      { service: 'frontend' },
+      { service },
       { userToken: tokens.accessToken }
     )
 
@@ -58,6 +67,8 @@ export const callbackController = {
       )
     }
 
+    audit({ event: 'sign-in', service, oid: tokens.claims.oid })
+
     return h.redirect(redirect)
   }
 }
@@ -65,7 +76,12 @@ export const callbackController = {
 export const signOutController = {
   options: { auth: false },
   handler(request, h) {
-    endSession(request)
+    const oid = endSession(request)
+
+    // Only a sign-out that ends a session is an event
+    if (oid) {
+      audit({ event: 'sign-out', service, oid })
+    }
 
     return h.view('auth/signed-out', {
       pageTitle: 'You have signed out',

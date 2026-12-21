@@ -297,6 +297,20 @@ describe('#auth', () => {
       expect((await get('/test/whoami', cookie)).statusCode).toBe(302)
     })
 
+    test('adds the object ID, and nothing else about the person, to request logs', async () => {
+      const { cookie } = await signIn()
+      let bindings
+      server.events.once('response', (request) => {
+        bindings = request.logger.bindings()
+      })
+
+      await get('/test/whoami', cookie)
+
+      expect(bindings.user).toEqual({ id: reader.oid })
+      expect(JSON.stringify(bindings)).not.toContain(reader.email)
+      expect(JSON.stringify(bindings)).not.toContain(reader.name)
+    })
+
     test('ends the session at sign-out', async () => {
       const { cookie } = await signIn()
 
