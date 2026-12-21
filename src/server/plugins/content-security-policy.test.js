@@ -1,4 +1,5 @@
 import { createServer } from '#/server/server.js'
+import { signedIn } from '#/test-helpers/auth.js'
 
 describe('#contentSecurityPolicy', () => {
   let server
@@ -13,10 +14,11 @@ describe('#contentSecurityPolicy', () => {
   })
 
   test.each([
-    ['a page', '/', 200],
+    ['a page', '/', 200, signedIn()],
+    ['the sign-in redirect', '/', 302],
     ['an unknown page', '/not-a-page', 404]
-  ])('sets the strict policy on %s', async (_name, url, statusCode) => {
-    const response = await server.inject({ method: 'GET', url })
+  ])('sets the strict policy on %s', async (_name, url, statusCode, auth) => {
+    const response = await server.inject({ method: 'GET', url, auth })
     const policy = response.headers['content-security-policy']
 
     expect(response.statusCode).toBe(statusCode)
@@ -36,7 +38,11 @@ describe('#contentSecurityPolicy', () => {
   })
 
   test('allows no inline code, nonces or other origins', async () => {
-    const response = await server.inject({ method: 'GET', url: '/' })
+    const response = await server.inject({
+      method: 'GET',
+      url: '/',
+      auth: signedIn()
+    })
     const policy = response.headers['content-security-policy']
 
     expect(policy).not.toMatch(/unsafe-|nonce-|sha256-|https?:|data:/)
