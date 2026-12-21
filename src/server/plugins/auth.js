@@ -143,6 +143,11 @@ function sessionScheme(_server, { lifetimeMs, requiredRoles }) {
 }
 
 function withoutSession(request, h) {
+  // A route that only tries sign-in decides for itself, as with @hapi/cookie
+  if (request.auth.mode === 'try') {
+    return h.unauthenticated(Boom.unauthorized(null, 'signed-in-session'))
+  }
+
   if (request.route.settings.plugins.auth?.redirect === false) {
     return h.response().code(401).takeover()
   }

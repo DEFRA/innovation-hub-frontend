@@ -123,6 +123,14 @@ describe('#auth', () => {
       },
       {
         method: 'GET',
+        path: '/test/try-sign-in',
+        options: { auth: { mode: 'try' } },
+        handler: (request) => ({
+          isAuthenticated: request.auth.isAuthenticated
+        })
+      },
+      {
+        method: 'GET',
         path: '/test/protected-file',
         options: { plugins: { auth: { redirect: false } } },
         handler: () => 'file bytes'
@@ -193,6 +201,13 @@ describe('#auth', () => {
       const response = await get('/')
 
       expect(response.headers['set-cookie']).toBeUndefined()
+    })
+
+    test('lets a route that only tries sign-in decide for itself', async () => {
+      const response = await get('/test/try-sign-in')
+
+      expect(response.statusCode).toBe(200)
+      expect(response.result).toEqual({ isAuthenticated: false })
     })
 
     test.each(['/health', '/access-refused'])(
