@@ -6,7 +6,7 @@ import { createServer } from '#/server/server.js'
 import { roles } from '#/server/plugins/auth.js'
 import { getBackendClient } from '#/server/common/helpers/backend-client.js'
 
-const backend = { post: vi.fn() }
+const backend = { get: vi.fn(), post: vi.fn() }
 
 vi.mock('@defra/cdp-auditing', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -61,6 +61,7 @@ describe('#auth routes', () => {
     audit.mockClear()
     getBackendClient.mockReturnValue(backend)
     backend.post.mockResolvedValue({ statusCode: 204, payload: null })
+    backend.get.mockResolvedValue({ statusCode: 404, payload: null })
     oidc.login.mockImplementation(async (_request, h) =>
       h.redirect('http://stub.example/authorize').takeover()
     )
