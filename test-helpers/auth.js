@@ -13,6 +13,7 @@ export function signedIn(personRoles = [roles.reader]) {
       name: 'Test Reader',
       email: 'reader@example.com',
       roles: personRoles
-    }
+    },
+    artifacts: { accessToken: 'made-up-access-token' }
   }
 }

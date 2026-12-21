@@ -4,6 +4,13 @@ import { securityHeaders } from './security-headers.js'
 import { createServer } from '#/server/server.js'
 import { signedIn } from '#/test-helpers/auth.js'
 
+// The home page reads the active content version from the backend
+vi.mock('#/server/common/helpers/backend-client.js', () => ({
+  getBackendClient: () => ({
+    get: async () => ({ statusCode: 404, payload: null })
+  })
+}))
+
 describe('#securityHeaders', () => {
   let server
 

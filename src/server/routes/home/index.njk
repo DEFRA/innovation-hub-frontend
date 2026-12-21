@@ -2,9 +2,24 @@
 
 {% block content %}
   {{ appHeading({
-    text: heading,
-    caption: "innovation-hub-frontend"
+    text: heading
   }) }}
 
-  <div data-testid="app-page-body"></div>
+  <p>This placeholder stands in for the pack's pages until they are rebuilt.</p>
+
+  {% if contentVersion %}
+    <h2>Active content version</h2>
+    <dl data-testid="content-version">
+      <dt>Version</dt>
+      <dd>{{ contentVersion.id }}</dd>
+      <dt>Source</dt>
+      <dd>{{ contentVersion.source }}</dd>
+      <dt>Created</dt>
+      <dd>{{ contentVersion.createdAt | formatDate("d MMMM yyyy") }}</dd>
+    </dl>
+  {% else %}
+    <p data-testid="content-version">No content version is active.</p>
+  {% endif %}
+
+  <p><a href="/auth/sign-out">Sign out</a></p>
 {% endblock %}
