@@ -116,6 +116,12 @@ describe('#auth', () => {
         handler: () => 'posted'
       },
       {
+        // Under /public, which the request logs skip
+        method: 'GET',
+        path: '/public/test/protected-asset',
+        handler: () => 'asset bytes'
+      },
+      {
         method: 'GET',
         path: '/test/protected-file',
         options: { plugins: { auth: { redirect: false } } },
@@ -309,6 +315,15 @@ describe('#auth', () => {
       expect(bindings.user).toEqual({ id: reader.oid })
       expect(JSON.stringify(bindings)).not.toContain(reader.email)
       expect(JSON.stringify(bindings)).not.toContain(reader.name)
+    })
+
+    test('serves a path the request logs skip, such as /public, to a signed-in person', async () => {
+      const { cookie } = await signIn()
+
+      const response = await get('/public/test/protected-asset', cookie)
+
+      expect(response.statusCode).toBe(200)
+      expect(response.payload).toBe('asset bytes')
     })
 
     test('ends the session at sign-out', async () => {
