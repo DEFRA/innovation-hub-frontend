@@ -9,6 +9,9 @@ import { config } from '#/config/config.js'
 
 export const sessionStrategy = 'session'
 
+// Holds the sign-in library's state while the person is at the sign-in provider
+export const signInStateCookie = 'sign-in-state'
+
 export const roles = {
   reader: 'Innovation.Reader',
   admin: 'Innovation.Admin'
@@ -195,7 +198,7 @@ export const auth = {
             loginCallbackUri: '/auth/callback',
             externalBaseUrl: config.get('auth.externalBaseUrl')
           },
-          cookie: 'sign-in-state',
+          cookie: signInStateCookie,
           cookieOptions: {
             password: config.get('auth.stateCookie.password'),
             isSecure: config.get('session.cookie.secure'),
