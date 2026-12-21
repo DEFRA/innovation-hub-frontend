@@ -111,17 +111,18 @@ for a user name, with no password:
 
 The defaults suit the local stack. The ones you might change:
 
-| Setting                     | Default                                                        | What                                                                 |
-| :-------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------- |
-| `PORT`                      | `3000`                                                         | The port this service listens on                                     |
-| `EXTERNAL_BASE_URL`         | `http://localhost:3000`                                        | The address people use, for the sign-in callback                     |
-| `BACKEND_DEVELOPMENT_TOKEN` | none                                                           | The backend's shared development token. Local only: put it in `.env` |
-| `BACKEND_URL`               | `http://localhost:3001`                                        | The backend                                                          |
-| `OIDC_DISCOVERY_URI`        | `http://localhost:8180/entra/.well-known/openid-configuration` | The sign-in provider                                                 |
-| `SESSION_LIFETIME_MS`       | 8 hours                                                        | How long a session lasts before sign-in is needed again              |
-| `MEDIA_BUCKET`              | `innovation-hub-media`                                         | The media bucket                                                     |
-| `MEDIA_LOCAL_ENDPOINT`      | `http://localhost:4566`                                        | Where the media bucket is locally                                    |
-| `SESSION_CACHE_ENGINE`      | `memory` with `npm run dev`, `redis` with `npm start`          | Where sessions are kept                                              |
+| Setting                       | Default                                                        | What                                                                                |
+| :---------------------------- | :------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| `PORT`                        | `3000`                                                         | The port this service listens on                                                    |
+| `EXTERNAL_BASE_URL`           | `http://localhost:3000`                                        | The address people use, for the sign-in callback                                    |
+| `BACKEND_DEVELOPMENT_TOKEN`   | none                                                           | The backend's shared development token. Local only: put it in `.env`                |
+| `BACKEND_URL`                 | `http://localhost:3001`                                        | The backend                                                                         |
+| `OIDC_DISCOVERY_URI`          | `http://localhost:8180/entra/.well-known/openid-configuration` | The sign-in provider                                                                |
+| `SESSION_LIFETIME_MS`         | 8 hours                                                        | How long a session lasts before sign-in is needed again                             |
+| `SESSION_REVOCATION_CACHE_MS` | `60000`                                                        | How long to keep the backend's answer to whether an admin ended a person's sessions |
+| `MEDIA_BUCKET`                | `innovation-hub-media`                                         | The media bucket                                                                    |
+| `MEDIA_LOCAL_ENDPOINT`        | `http://localhost:4566`                                        | Where the media bucket is locally                                                   |
+| `SESSION_CACHE_ENGINE`        | `memory` with `npm run dev`, `redis` with `npm start`          | Where sessions are kept                                                             |
 
 All settings, with their descriptions, are in [src/config/config.js](./src/config/config.js).
 

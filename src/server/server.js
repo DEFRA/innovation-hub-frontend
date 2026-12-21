@@ -17,6 +17,7 @@ import { metrics } from '@defra/cdp-metrics'
 import { csrf } from '#/server/plugins/csrf.js'
 import { securityHeaders } from '#/server/plugins/security-headers.js'
 import { auth, roles } from '#/server/plugins/auth.js'
+import { sessionRevocation } from '#/server/plugins/session-revocation.js'
 
 export async function createServer() {
   const server = hapi.server({
@@ -72,6 +73,7 @@ export async function createServer() {
     nunjucksConfig,
     Scooter,
     csrf,
+    sessionRevocation,
     {
       plugin: auth,
       options: { requiredRoles: [roles.reader, roles.admin] }
