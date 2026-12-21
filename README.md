@@ -8,6 +8,11 @@ Core delivery platform Node.js Frontend Template.
 
 - [Requirements](#requirements)
   - [Node.js](#nodejs)
+- [Local stack](#local-stack)
+  - [Start order](#start-order)
+  - [Ports](#ports)
+  - [Sign-in stub users](#sign-in-stub-users)
+  - [Settings](#settings)
 - [Server-side Caching](#server-side-caching)
 - [Redis](#redis)
 - [Local Development](#local-development)
@@ -39,6 +44,86 @@ To use the correct version of Node.js for this application, via nvm:
 cd innovation-hub-frontend
 nvm use
 ```
+
+## Local stack
+
+The whole platform runs on your machine. The backend
+([innovation-hub-backend](https://github.com/DEFRA/innovation-hub-backend)) runs in Docker with
+the stores, the made-up content and media, and a sign-in stub standing in for Defra's Entra ID.
+This service and the admin service
+([innovation-hub-admin](https://github.com/DEFRA/innovation-hub-admin)) run with `npm run dev`.
+
+### Start order
+
+1. The backend's stack, from the backend repo: `docker compose up --build -d`. Its README's
+   "Local stack" section has the details.
+2. This service: put the backend's shared development token in `.env`, which is never committed,
+   then start it:
+
+   ```bash
+   echo 'BACKEND_DEVELOPMENT_TOKEN=local-development-token' > .env
+   npm run dev
+   ```
+
+3. The admin service, from its repo: `PORT=3002 npm run dev`.
+
+Then open <http://localhost:3000/>: you are sent to the sign-in stub. Sign in as one of the users
+below, and you land on the home page showing the made-up content version.
+
+`npm run dev` reloads the server when `src/server` or `src/config` change, and Vite serves the
+stylesheets and scripts as you edit them.
+
+This repo's own [compose.yml](./compose.yml) starts the same stores and sign-in stub, but not the
+backend, so pages that need content cannot load. It uses the same ports as the backend's stack:
+run one or the other, not both.
+
+### Ports
+
+| Port  | What                                         |
+| :---- | :------------------------------------------- |
+| 3000  | This service (`PORT`)                        |
+| 3001  | Backend                                      |
+| 3002  | Admin service                                |
+| 4566  | Floci, standing in for AWS: the media bucket |
+| 6379  | Redis, for sessions with `npm start`         |
+| 8180  | Sign-in stub                                 |
+| 27017 | MongoDB, used by the backend                 |
+
+To run this service on another port, set `PORT` and the address the sign-in stub returns to:
+
+```bash
+PORT=3005 EXTERNAL_BASE_URL=http://localhost:3005 npm run dev
+```
+
+### Sign-in stub users
+
+Every page except the open ones needs sign-in. Locally, sign-in goes to the stub at
+`http://localhost:8180/entra`, which the default settings already point at. Its sign-in page asks
+for a user name, with no password:
+
+| User name      | Roles                                   | What happens here       |
+| :------------- | :-------------------------------------- | :---------------------- |
+| `reader`       | `Innovation.Reader`                     | Signed in               |
+| `admin`        | `Innovation.Reader`, `Innovation.Admin` | Signed in               |
+| any other name | none                                    | The access-refused page |
+
+### Settings
+
+The defaults suit the local stack. The ones you might change:
+
+| Setting                     | Default                                                        | What                                                                 |
+| :-------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------- |
+| `PORT`                      | `3000`                                                         | The port this service listens on                                     |
+| `EXTERNAL_BASE_URL`         | `http://localhost:3000`                                        | The address people use, for the sign-in callback                     |
+| `BACKEND_DEVELOPMENT_TOKEN` | none                                                           | The backend's shared development token. Local only: put it in `.env` |
+| `BACKEND_URL`               | `http://localhost:3001`                                        | The backend                                                          |
+| `OIDC_DISCOVERY_URI`        | `http://localhost:8180/entra/.well-known/openid-configuration` | The sign-in provider                                                 |
+| `SESSION_LIFETIME_MS`       | 8 hours                                                        | How long a session lasts before sign-in is needed again              |
+| `MEDIA_BUCKET`              | `innovation-hub-media`                                         | The media bucket                                                     |
+| `MEDIA_LOCAL_ENDPOINT`      | `http://localhost:4566`                                        | Where the media bucket is locally                                    |
+| `SESSION_CACHE_ENGINE`      | `memory` with `npm run dev`, `redis` with `npm start`          | Where sessions are kept                                              |
+
+All settings, with their descriptions, are in [src/config/config.js](./src/config/config.js).
 
 ## Server-side Caching
 
@@ -95,27 +180,6 @@ To run the application in `development` mode run:
 
 ```bash
 npm run dev
-```
-
-### Local sign-in
-
-Every page except the open ones needs sign-in. Locally, sign-in goes to the stub in
-[compose.yml](./compose.yml), `entra-stub` at `http://localhost:8180/entra`, which the default
-settings already point at. Run the service on your machine with `npm run dev`, with the stub
-running from this repo's or the backend's Docker Compose. The stub's sign-in page takes any
-user name:
-
-| User name     | Roles                                   |
-| ------------- | --------------------------------------- |
-| `reader`      | `Innovation.Reader`                     |
-| `admin`       | `Innovation.Reader`, `Innovation.Admin` |
-| anything else | none, so access is refused              |
-
-Calls to the backend need the shared development token the local backend accepts. Put it in
-`.env`, which is never committed:
-
-```bash
-BACKEND_DEVELOPMENT_TOKEN=local-development-token
 ```
 
 ### Production
@@ -197,8 +261,12 @@ A local environment with:
 - Floci (replacing Localstack) for AWS services (S3, SQS)
 - Redis
 - MongoDB
-- This service.
+- The sign-in stub
+- This service, in production mode.
 - A commented out backend example.
+
+It does not run the backend. To work on the whole platform, use the backend's stack instead: see
+[Local stack](#local-stack).
 
 ```bash
 docker compose up --build -d
