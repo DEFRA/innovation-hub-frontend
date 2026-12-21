@@ -207,9 +207,13 @@ export const auth = {
       server.auth.default(sessionStrategy)
 
       // hapi-pino makes the request logger before sign-in is checked, so the object ID is added
-      // here, for every log line after it, including the request's own (research R8)
+      // here, for every log line after it, including the request's own (research R8). Paths
+      // hapi-pino does not log, such as /public, get a stand-in logger with no child to make.
       server.ext('onPostAuth', (request, h) => {
-        if (request.auth.isAuthenticated) {
+        if (
+          request.auth.isAuthenticated &&
+          typeof request.logger.child === 'function'
+        ) {
           request.logger = request.logger.child({
             user: { id: request.auth.credentials.oid }
           })
