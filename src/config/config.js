@@ -293,6 +293,26 @@ export const config = convict({
       }
     }
   },
+  media: {
+    bucket: {
+      doc: 'S3 bucket the media is read from',
+      format: String,
+      default: 'innovation-hub-media',
+      env: 'MEDIA_BUCKET'
+    },
+    region: {
+      doc: 'AWS region of the media bucket',
+      format: String,
+      default: 'eu-west-2',
+      env: 'AWS_REGION'
+    },
+    localEndpoint: {
+      doc: 'Local development only: the S3 emulator (Floci) the media is read from',
+      format: String,
+      default: 'http://localhost:4566',
+      env: 'MEDIA_LOCAL_ENDPOINT'
+    }
+  },
   backend: {
     url: {
       doc: 'Base URL of the backend API',
