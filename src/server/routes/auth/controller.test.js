@@ -1,0 +1,202 @@
+import Boom from '@hapi/boom'
+import { load } from 'cheerio'
+
+import { createServer } from '#/server/server.js'
+import { roles } from '#/server/plugins/auth.js'
+import { getBackendClient } from '#/server/common/helpers/backend-client.js'
+
+const backend = { post: vi.fn() }
+
+vi.mock('#/server/common/helpers/backend-client.js', () => ({
+  getBackendClient: vi.fn()
+}))
+
+// A made-up access token: the session only reads its expiry
+function accessToken() {
+  const part = (value) =>
+    Buffer.from(JSON.stringify(value)).toString('base64url')
+  const exp = Math.floor(Date.now() / 1000) + 3600
+
+  return `${part({ alg: 'none' })}.${part({ exp })}.`
+}
+
+function tokensFor(tokenRoles) {
+  return {
+    accessToken: accessToken(),
+    refreshToken: 'made-up-refresh-token',
+    expiresIn: 3600,
+    claims: {
+      oid: '00000000-0000-4000-8000-000000000001',
+      name: 'Test Reader',
+      email: 'reader@example.com',
+      roles: tokenRoles
+    }
+  }
+}
+
+describe('#auth routes', () => {
+  let server
+  let oidc
+
+  beforeAll(async () => {
+    server = await createServer()
+    await server.initialize()
+    oidc = server.plugins['hapi-auth-oidc'].oidc
+    vi.spyOn(oidc, 'login')
+    vi.spyOn(oidc, 'callback')
+    vi.spyOn(oidc, 'ensureValidToken')
+  })
+
+  afterAll(async () => {
+    await server.stop({ timeout: 0 })
+  })
+
+  beforeEach(() => {
+    getBackendClient.mockReturnValue(backend)
+    backend.post.mockResolvedValue({ statusCode: 204, payload: null })
+    oidc.login.mockImplementation(async (_request, h) =>
+      h.redirect('http://stub.example/authorize').takeover()
+    )
+    oidc.callback.mockResolvedValue(tokensFor([roles.reader]))
+    oidc.ensureValidToken.mockImplementation(async (_request, token) => ({
+      token,
+      refreshed: false
+    }))
+  })
+
+  const sessionCookie = (response) =>
+    response.headers['set-cookie']
+      ?.find((value) => value.startsWith('session='))
+      ?.split(';')[0]
+
+  /**
+   * Signs in as the callback's person: sign-in, the provider (stubbed), then the callback.
+   */
+  async function signIn(redirect, method = 'GET') {
+    const query =
+      redirect === undefined ? '' : `?redirect=${encodeURIComponent(redirect)}`
+    const start = await server.inject(`/auth/sign-in${query}`)
+    const cookie = sessionCookie(start)
+    const callback = await server.inject({
+      method,
+      url: '/auth/callback?code=made-up&state=made-up',
+      headers: { cookie }
+    })
+
+    return { start, callback, cookie: sessionCookie(callback) ?? cookie }
+  }
+
+  const home = (cookie) => server.inject({ url: '/', headers: { cookie } })
+
+  test.each(['/auth/sign-in', '/auth/callback', '/auth/sign-out'])(
+    '%s is open',
+    (path) => {
+      expect(server.match('GET', path).settings.auth).toBe(false)
+    }
+  )
+
+  test('sign-in sends the person to the sign-in provider', async () => {
+    const { start } = await signIn('/')
+
+    expect(start.statusCode).toBe(302)
+    expect(start.headers.location).toBe('http://stub.example/authorize')
+  })
+
+  test('a reader is signed in and returned to the page they asked for', async () => {
+    const { callback, cookie } = await signIn('/somewhere?a=1')
+
+    expect(callback.statusCode).toBe(302)
+    expect(callback.headers.location).toBe('/somewhere?a=1')
+    expect((await home(cookie)).statusCode).toBe(200)
+  })
+
+  test('an admin is signed in too', async () => {
+    oidc.callback.mockResolvedValue(tokensFor([roles.reader, roles.admin]))
+    const { cookie } = await signIn('/')
+
+    expect((await home(cookie)).statusCode).toBe(200)
+  })
+
+  test('the callback also accepts a form post, without a CSRF token', async () => {
+    const { callback, cookie } = await signIn('/', 'POST')
+
+    expect(callback.statusCode).toBe(302)
+    expect((await home(cookie)).statusCode).toBe(200)
+  })
+
+  test('signing in starts a new session ID', async () => {
+    const { start, callback } = await signIn('/')
+
+    expect(sessionCookie(callback)).toBeDefined()
+    expect(sessionCookie(callback)).not.toBe(sessionCookie(start))
+  })
+
+  test('the backend records the sign-in with the person’s token', async () => {
+    const tokens = tokensFor([roles.reader])
+    oidc.callback.mockResolvedValue(tokens)
+
+    await signIn('/')
+
+    expect(backend.post).toHaveBeenCalledWith(
+      '/people/sign-ins',
+      { service: 'frontend' },
+      { userToken: tokens.accessToken }
+    )
+  })
+
+  test.each([
+    ['no redirect', undefined],
+    ['another site', 'https://evil.example.com'],
+    ['a protocol-relative URL', '//evil.example.com'],
+    ['a backslash path', '/\\evil.example.com']
+  ])('with %s, returns to the home page', async (_name, redirect) => {
+    const { callback } = await signIn(redirect)
+
+    expect(callback.headers.location).toBe('/')
+  })
+
+  test.each([
+    ['no roles', []],
+    ['another role', ['Other.Role']]
+  ])(
+    'a person with %s is sent to access-refused, with no session',
+    async (_name, tokenRoles) => {
+      oidc.callback.mockResolvedValue(tokensFor(tokenRoles))
+      const { callback, cookie } = await signIn('/')
+
+      expect(callback.headers.location).toBe('/access-refused')
+      expect((await home(cookie)).statusCode).toBe(302)
+      expect(backend.post).not.toHaveBeenCalled()
+    }
+  )
+
+  test('a failed sign-in at the provider shows the error page', async () => {
+    oidc.callback.mockRejectedValue(Boom.unauthorized('state mismatch'))
+    const { callback } = await signIn('/')
+
+    expect(callback.statusCode).toBe(401)
+  })
+
+  test('if the backend cannot record the sign-in, there is no session', async () => {
+    backend.post.mockResolvedValue({ statusCode: 503, payload: null })
+    const { callback, cookie } = await signIn('/')
+
+    expect(callback.statusCode).toBe(502)
+    expect((await home(cookie)).statusCode).toBe(302)
+  })
+
+  test('sign-out ends the session and says so', async () => {
+    const { cookie } = await signIn('/')
+
+    const response = await server.inject({
+      url: '/auth/sign-out',
+      headers: { cookie }
+    })
+    const $ = load(response.result)
+
+    expect(response.statusCode).toBe(200)
+    expect($('h1').text().trim()).toBe('You have signed out')
+    expect($('a[href="/auth/sign-in"]').text()).toBe('Sign in again')
+    expect((await home(cookie)).statusCode).toBe(302)
+  })
+})
