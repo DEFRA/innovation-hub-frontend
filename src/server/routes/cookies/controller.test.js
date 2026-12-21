@@ -48,15 +48,10 @@ describe('#cookiesController', () => {
     expect(session[2]).toBe('8 hours')
   })
 
-  test('lists every cookie a visit through sign-in sets', async () => {
+  test('lists every cookie the server declares, and no others', async () => {
     const listed = (await rows()).map(([name]) => name)
-    const start = await server.inject('/auth/sign-in?redirect=%2F')
-    const set = start.headers['set-cookie'].map(
-      (cookie) => cookie.split('=')[0]
-    )
 
-    expect(set).toContain('sign-in-state')
-    expect(listed).toEqual(expect.arrayContaining(set))
+    expect([...server.states.names].sort()).toEqual([...listed].sort())
   })
 
   test('is open: it needs no session', () => {
