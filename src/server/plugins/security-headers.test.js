@@ -67,7 +67,7 @@ describe('#securityHeaders in the service', () => {
   test.each([
     ['a page', '/', 200, signedIn()],
     ['the sign-in redirect', '/', 302],
-    ['the error page', '/not-a-page', 404],
+    ['the error page', '/not-a-page.html', 404, signedIn()],
     ['the health check', '/health', 200]
   ])('adds noindex to %s', async (_name, url, statusCode, auth) => {
     const response = await server.inject({ method: 'GET', url, auth })
