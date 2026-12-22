@@ -1,0 +1,76 @@
+// ─────────────────────────────────────────────────────────────
+// ACCESSIBILITY STATEMENT · /accessibility
+// ─────────────────────────────────────────────────────────────
+.statement {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.statement .eyebrow {
+  color: var(--muted);
+}
+
+.statement h1 {
+  margin: var(--space-sm) 0 var(--space-xl);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.statement h2 {
+  margin: var(--space-2xl) 0 var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 2px solid var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.statement h3 {
+  margin: var(--space-xl) 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.statement h4 {
+  margin: var(--space-lg) 0 var(--space-xs);
+  font-size: 1.05rem;
+}
+
+.statement ul {
+  padding-left: 1.25rem;
+}
+
+.statement li + li {
+  margin-top: var(--space-xs);
+}
+
+.statement a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.statement a:hover {
+  text-decoration-thickness: 2px;
+}
+
+// Brilliant basics status tips (WCAG 1.4.13): the tip can be hovered without vanishing,
+// and Escape hides it (see DismissTooltips).
+.status-stamp:hover .status-stamp-tip,
+a.basics-card:focus-visible .status-stamp-tip {
+  pointer-events: auto;
+}
+
+.status-stamp-tip::before {
+  content: '';
+  position: absolute;
+  inset: -0.7rem 0 100%;
+} // bridges the gap to the stamp
+.tips-dismissed .status-stamp-tip {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

@@ -1,0 +1,52 @@
+:root {
+  --background: #f7f1e6;
+  --foreground: #171513;
+  --muted: #676058;
+  --line: #171513;
+  --cream: #f7f1e6;
+  --offwhite: #fffdf7;
+  --coral: #f2b5a3;
+  --orange: #f2a23a;
+  --yellow: #ffe456;
+  --cyan: #99e1eb;
+  --blue: #5f9bf2;
+  --green: #9fcf8d;
+  --pink: #efb4cf;
+  --lavender: #c9b7f2;
+  --space-xs: 0.45rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.4rem;
+  --space-2xl: 4rem;
+  --radius-card: 8px;
+  --shadow-card: 7px 7px 0 rgb(23, 21, 19, 0.22);
+  --shadow-card-hover: 12px 12px 0 rgb(23, 21, 19, 0.26);
+  --font-display:
+    'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter Variable', arial, helvetica, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  // Keep focused and anchored content clear of the sticky site header (WCAG 2.4.11).
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(rgb(23, 21, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23, 21, 19, 0.028) 1px, transparent 1px),
+    var(--background);
+  background-size: 38px 38px;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}

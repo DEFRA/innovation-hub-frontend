@@ -1,0 +1,1984 @@
+// ─────────────────────────────────────────────────────────────
+// PERSON STORY · /inspired-by/[person]
+// A snapshot built from the Defra ecosystem poster in Figma. The poster keeps its own
+// identity (teal, GOV.UK-style type on white) inside a pack frame. Below 1180px it reads
+// top to bottom; from 1180px up each piece sits where the poster puts it, on a
+// 1280 × 905 canvas, scaled with a transform to fill the frame's width (StoryFrame sets --poster-zoom;
+// the fixed steps below are the fallback until it runs).
+// ─────────────────────────────────────────────────────────────
+
+.story-poster {
+  position: relative;
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-lg) var(--space-xl);
+  color: var(--story-text);
+  background: var(--story-paper);
+}
+
+.story-intro {
+  padding: var(--space-md) var(--curated-gutter);
+}
+
+// The eyebrow labels the poster directly below it, so it sits close to the frame.
+.story-intro .eyebrow {
+  margin: var(--space-xl) 0 0;
+  color: var(--foreground);
+}
+
+.story-intro h1 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+}
+
+// Matches the ← Back in the area-hero crumbs, so the link looks the same on every page.
+.story-back {
+  display: inline-block;
+  font-size: 0.75rem;
+}
+
+// The frame runs the full content width, so its left edge lines up with the person's name above.
+// The poster sits at its left; any room to the right stays poster-white.
+.story-frame {
+  --story-teal: #2b7c73;
+  --story-text: #323130;
+  --story-ink: #303030;
+
+  // The poster's #8a8a8a is 3.4:1 on white; this is the nearest grey that clears AA.
+  --story-note: #767676;
+  --story-paper: #ffffff;
+  --story-grey-ink: #6f6f6e;
+  --story-olive: #6f6f2b;
+  --story-green: #005623;
+  --story-secondary: #505a5f;
+
+  // GDS Transport is not publicly licensed; Helvetica Neue Light is the closest common width.
+  --story-font-light: 'GDS Transport', 'Helvetica Neue', arial, sans-serif;
+  --story-font-bold: 'Helvetica Neue', helvetica, arial, sans-serif;
+  --story-font-quote: 'Open Sans Variable', arial, sans-serif;
+  margin: 0 var(--curated-gutter) clamp(2.5rem, 7vw, 6rem);
+  overflow: hidden;
+  background: var(--story-paper);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.story-poster h2,
+.story-poster h3,
+.story-poster h4,
+.story-poster p,
+.story-poster ul,
+.story-poster blockquote {
+  margin: 0;
+}
+
+.story-poster ul {
+  padding: 0;
+  list-style: none;
+}
+
+.story-poster img {
+  display: block;
+  max-width: none;
+}
+
+.story-header {
+  display: grid;
+  gap: 14px;
+}
+
+.story-banner {
+  width: fit-content;
+  max-width: 536.141px;
+  padding: 5.32px 12px 6px 11.98px;
+  color: var(--story-paper);
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.15rem, 3.4vw, 26.409px);
+  font-weight: 400;
+  line-height: normal;
+  background: var(--story-teal);
+}
+
+.story-need {
+  max-width: 452.842px;
+  color: #000000;
+  font-family: var(--story-font-quote);
+  font-size: 16.108px;
+  line-height: normal;
+}
+
+.story-step {
+  position: relative;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.story-number {
+  color: var(--story-teal);
+  font-family: Univers, var(--story-font-bold);
+  font-size: 65.603px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.story-step-heading {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.story-step-heading h3 {
+  max-width: 187.801px;
+  margin-top: 10px;
+  color: var(--story-teal);
+  font-family: var(--story-font-light);
+  font-size: 22.614px;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+// Step 1: portrait in a soft circle, with the numeral over its top-left edge.
+.story-figure {
+  position: relative;
+  width: 270px;
+  height: 256px;
+}
+
+.story-figure .story-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 61.387px;
+}
+
+.story-portrait-glow {
+  position: absolute;
+  top: 10px;
+  left: 15.4px;
+  width: 239.736px;
+  height: 239.461px;
+}
+
+.story-portrait-glow img {
+  position: absolute;
+  top: -49.88px;
+  left: -55.5px;
+}
+
+.story-portrait {
+  position: absolute;
+  top: 1.2px;
+  left: 9.1px;
+  width: 254.286px;
+  height: 254.286px;
+  overflow: hidden;
+
+  // The mask image itself is set per story in PersonStoryPage.
+  mask-repeat: no-repeat;
+  mask-position: 0 0;
+  mask-size: 254.286px 254.286px;
+}
+
+.story-portrait img {
+  position: absolute;
+  top: 32.301px;
+  left: -58.646px;
+  width: 345.921px;
+  height: 259.314px;
+  object-fit: cover;
+}
+
+.story-quote {
+  position: relative;
+  padding-left: 26.9px;
+}
+
+.story-quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--story-teal);
+  font-family: var(--story-font-light);
+  font-size: 46.441px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.story-quote p {
+  max-width: 224.822px;
+  padding-top: 14.8px;
+  color: var(--story-teal);
+  font-family: var(--story-font-quote);
+  font-size: 16.108px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.story-quote .story-quote-detail {
+  max-width: 204.461px;
+  margin: 9px 0 0 -1.2px;
+  padding-top: 0;
+  color: var(--story-note);
+  font-family: var(--story-font-light);
+  font-size: 10.518px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+// Step 2: the monitor and the mouse are drawn as one device.
+.story-device {
+  position: relative;
+  width: 121px;
+  height: 135px;
+}
+
+.story-device-monitor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.story-device-mouse {
+  position: absolute;
+  top: 86.52px;
+  left: 86.58px;
+}
+
+.story-stats {
+  display: grid;
+  gap: 11.416px;
+}
+
+.story-stat {
+  display: grid;
+  gap: 5.372px;
+  align-content: start;
+}
+
+.story-stat h4 {
+  max-width: 191px;
+  color: var(--story-teal);
+  font-family: var(--story-font-bold);
+  font-size: 17.155px;
+  font-weight: 700;
+  letter-spacing: 0.0608px;
+  line-height: normal;
+}
+
+.story-stat p {
+  max-width: 215.114px;
+  color: var(--story-text);
+  font-family: var(--story-font-light);
+  font-size: 13.092px;
+  font-weight: 300;
+
+  // GDS Transport's line box is taller than its fallbacks', so light text sets it explicitly.
+  line-height: 1.37;
+}
+
+// Tools: where the data lives today.
+.story-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-lg);
+}
+
+.story-tool {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.story-tool .story-stat {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.story-tool-icon {
+  grid-column: 1;
+  grid-row: 1;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+}
+
+.story-tool-powerbi .story-stat p {
+  max-width: 175px;
+}
+
+// Step 3: what it costs. The monitor sits on the circle, above the caption.
+.story-cost {
+  position: relative;
+  width: 177.199px;
+  height: 164.971px;
+}
+
+.story-cost img {
+  position: absolute;
+  top: 0;
+  left: 3.97px;
+  opacity: 0.86;
+}
+
+.story-cost .story-cost-monitor {
+  top: -26px;
+  left: 38.12px;
+  z-index: 1;
+  opacity: 1;
+}
+
+.story-cost p {
+  position: absolute;
+  top: 66px;
+  left: 0;
+  width: 177.199px;
+  color: var(--story-ink);
+  font-family: var(--story-font-bold);
+  font-size: 18.536px;
+  font-weight: 700;
+  letter-spacing: 0.0657px;
+  line-height: normal;
+  text-align: center;
+  opacity: 0.86;
+}
+
+.story-step-3 .story-stat h4:not(:only-child) {
+  min-height: 48.465px;
+}
+
+// Arrows point down the page when it reads top to bottom.
+.story-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  width: 106px;
+  height: 80px;
+}
+
+.story-arrow img {
+  transform: rotate(90deg);
+}
+
+.story-arrow-step-1 img {
+  transform: rotate(55deg);
+}
+
+.story-fan {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  // The poster is scaled with a transform, not `zoom`: inspectors and element pickers measure
+  // transformed boxes correctly, but some draw zoomed ones at their unscaled positions. A
+  // transform leaves the layout box at full size, so the frame takes its height from the scale.
+  .story-frame {
+    --poster-scale: var(--poster-zoom, 0.84);
+    height: calc(905px * var(--poster-scale) + 4px);
+  }
+
+  .story-poster {
+    display: block;
+    width: 1280.69px;
+    height: 905px;
+    padding: 0;
+
+    // Centres the poster when it is capped narrower than the frame (see StoryFrame).
+    margin-left: max(0px, calc((100% - 1280.69px * var(--poster-scale)) / 2));
+    transform: scale(var(--poster-scale));
+    transform-origin: 0 0;
+  }
+
+  .story-header,
+  .story-step,
+  .story-tools,
+  .story-fan {
+    display: contents;
+  }
+
+  .story-header > *,
+  .story-step > *,
+  .story-tools > li,
+  .story-fan > *,
+  .story-poster > .story-arrow {
+    position: absolute;
+  }
+
+  // Each poster's banner width is a minimum: Arial can set a little wider than in Figma.
+  .story-banner {
+    top: 4.55px;
+    left: 10px;
+    width: fit-content;
+    max-width: none;
+    min-width: 536.141px;
+    height: 40.892px;
+    font-size: 26.409px;
+    white-space: nowrap;
+  }
+
+  .story-need {
+    top: 59.09px;
+    left: 22.1px;
+    width: 452.842px;
+  }
+
+  .story-step-1 .story-figure {
+    top: 236.3px;
+    left: 35.7px;
+  }
+
+  .story-quote-1 {
+    top: 519.48px;
+    left: 29.7px;
+  }
+
+  .story-quote-2 {
+    top: 661.85px;
+    left: 60px;
+  }
+
+  .story-step-2 .story-step-heading {
+    top: 263.5px;
+    left: 381px;
+  }
+
+  .story-step-2 .story-step-heading h3 {
+    width: 176.165px;
+    margin-left: 8.8px;
+  }
+
+  .story-step-2 .story-device {
+    top: 354.4px;
+    left: 431.72px;
+  }
+
+  .story-step-2 .story-stats {
+    top: 530.08px;
+    left: 435.55px;
+    width: 191.61px;
+  }
+
+  .story-tool {
+    display: block;
+  }
+
+  .story-tool .story-stat {
+    width: 215.114px;
+  }
+
+  .story-tool-icon {
+    position: absolute;
+  }
+
+  .story-tool-rpd {
+    top: 87.84px;
+    left: 718.56px;
+  }
+
+  .story-tool-rpd .story-tool-icon {
+    top: 52px;
+    left: 0;
+    width: 77.674px;
+    height: 77.674px;
+  }
+
+  .story-tool-sharepoint {
+    top: 237.11px;
+    left: 718.56px;
+  }
+
+  .story-tool-sharepoint h4 {
+    width: 169.627px;
+  }
+
+  .story-tool-sharepoint .story-tool-icon {
+    top: 87.94px;
+    left: -13.21px;
+    width: 90.88px;
+    height: 90.88px;
+  }
+
+  .story-tool-powerbi {
+    top: 459.75px;
+    left: 718.56px;
+  }
+
+  .story-tool-powerbi .story-tool-icon {
+    top: 84.81px;
+    left: 0.89px;
+    width: 76.107px;
+    height: 76.107px;
+  }
+
+  .story-tool-bacs {
+    top: 664.88px;
+    left: 718.56px;
+  }
+
+  .story-tool-bacs h4 {
+    width: 169.627px;
+  }
+
+  .story-tool-bacs .story-tool-icon {
+    top: 109.05px;
+    left: -2.82px;
+    width: 80.27px;
+    height: 80.27px;
+  }
+
+  .story-step-3 .story-step-heading {
+    top: 181.74px;
+    left: 1023.19px;
+  }
+
+  .story-step-3 .story-step-heading h3 {
+    width: 205px;
+    margin: 3px 0 0 6.4px;
+  }
+
+  .story-step-3 .story-cost {
+    top: 327.28px;
+    left: 1042.88px;
+  }
+
+  .story-step-3 .story-stats {
+    top: 541.46px;
+    left: 1048.86px;
+    width: 191.61px;
+  }
+
+  // Each arrow sits in the box the poster gives it, turned to the poster's angle.
+  .story-arrow {
+    width: var(--box-w);
+    height: var(--box-h);
+  }
+
+  .story-arrow img {
+    transform: rotate(var(--turn));
+  }
+
+  .story-arrow-step-1 {
+    top: 371.06px;
+    left: 299.25px;
+
+    --box-w: 106.45px;
+    --box-h: 104.36px;
+    --turn: -34.63deg;
+  }
+
+  .story-arrow-rpd {
+    top: 149.94px;
+    left: 632.44px;
+
+    --box-w: 73.68px;
+    --box-h: 65.32px;
+    --turn: -37.26deg;
+  }
+
+  .story-arrow-sharepoint {
+    top: 322.6px;
+    left: 632.44px;
+
+    --box-w: 72.76px;
+    --box-h: 30.93px;
+    --turn: 2.74deg;
+  }
+
+  .story-arrow-powerbi {
+    top: 455.88px;
+    left: 632.44px;
+
+    --box-w: 76.6px;
+    --box-h: 49.62px;
+    --turn: 19.29deg;
+  }
+
+  .story-arrow-bacs {
+    top: 620.95px;
+    left: 638.72px;
+
+    --box-w: 74.62px;
+    --box-h: 67.53px;
+    --turn: 38.59deg;
+  }
+
+  .story-arrow-step-2 {
+    top: 386.87px;
+    left: 894.7px;
+
+    --box-w: 118.48px;
+    --box-h: 78.07px;
+    --turn: -20.15deg;
+  }
+}
+
+// Fallback scales until StoryFrame has measured the frame (or without JavaScript).
+@media (min-width: 1280px) {
+  .story-frame {
+    --poster-scale: var(--poster-zoom, 0.92);
+  }
+}
+@media (min-width: 1400px) {
+  .story-frame {
+    --poster-scale: var(--poster-zoom, 1);
+  }
+}
+
+// ── Person story, "steps" layout: a numbered run of steps over a faded illustration ──
+
+.is-steps {
+  overflow: hidden;
+}
+
+.flow-steps {
+  display: grid;
+  gap: var(--space-xl);
+  counter-reset: none;
+}
+
+.flow-step {
+  display: grid;
+  grid-template-columns: 109.587px auto minmax(0, 1fr);
+  grid-template-areas: 'circle tag tag' 'circle number text';
+  column-gap: 10px;
+  row-gap: 6px;
+  align-items: start;
+}
+
+.flow-tag {
+  grid-area: tag;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: var(--w);
+  height: 18.023px;
+  padding: 3.011px 9.41px 3.011px 21px;
+  color: #313131;
+  font-family: Arial, sans-serif;
+  font-size: 10.414px;
+  line-height: normal;
+  white-space: nowrap;
+  background: #f3f3f3;
+}
+
+.flow-tag.is-manual {
+  padding-left: 23.87px;
+}
+
+.flow-tag .flow-tag-icon {
+  position: absolute;
+}
+
+.flow-tag.is-csv .flow-tag-icon {
+  top: -3.03px;
+  left: -0.02px;
+}
+
+.flow-tag.is-manual .flow-tag-icon {
+  top: 0.84px;
+  left: 5.18px;
+  width: 14.949px;
+  height: 14.949px;
+  object-fit: cover;
+}
+
+.flow-step:nth-child(5) .flow-tag.is-manual .flow-tag-icon {
+  left: 4.22px;
+}
+
+.flow-layered {
+  position: relative;
+  display: block;
+}
+
+.flow-layered img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.flow-number {
+  grid-area: number;
+  color: var(--story-teal);
+  font-family: Univers, var(--story-font-bold);
+  font-size: 31.268px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.flow-text {
+  grid-area: text;
+  max-width: var(--w);
+  color: var(--story-teal);
+  font-family: var(--story-font-light);
+  font-size: 12.18px;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+.flow-circle {
+  grid-area: circle;
+  position: relative;
+  display: block;
+  width: 109.587px;
+  height: 109.587px;
+}
+
+.flow-glow {
+  position: absolute;
+  top: -17.92px;
+  left: -20.01px;
+}
+
+.flow-icon-art {
+  position: absolute;
+  display: block;
+}
+
+.flow-arrows {
+  display: none;
+}
+
+.flow-quote {
+  position: relative;
+  padding: 30px 0 0 46px;
+}
+
+.flow-quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--story-teal);
+  font-family: var(--story-font-light);
+  font-size: 77.278px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.flow-quote p {
+  max-width: 455.424px;
+  color: var(--story-teal);
+  font-family: var(--story-font-quote);
+  font-size: clamp(1.25rem, 3.6vw, 26.804px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.flow-illustration {
+  order: 1;
+  width: 100%;
+  height: auto;
+  opacity: 0.51;
+}
+
+@media (min-width: 1180px) {
+  .is-steps .story-banner {
+    min-width: 365px;
+  }
+
+  .flow-steps,
+  .flow-step,
+  .flow-arrows {
+    display: contents;
+  }
+
+  .flow-step > *,
+  .flow-arrows > img {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 1;
+  }
+
+  .flow-text {
+    width: var(--w);
+  }
+
+  .flow-illustration {
+    position: absolute;
+    top: 352.88px;
+    left: -67.23px;
+    z-index: 0;
+    width: 826.929px;
+    height: 619.44px;
+    object-fit: cover;
+  }
+
+  .flow-quote {
+    position: absolute;
+    top: 466.47px;
+    left: 752.12px;
+    z-index: 1;
+    padding: 25.246px 0 0 45.86px;
+  }
+
+  .flow-quote p {
+    width: 455.424px;
+    font-size: 26.804px;
+  }
+}
+
+// ── Person story, "profile" layout: portrait between context, quote and wishlist below ──
+
+.profile-figure {
+  display: grid;
+  justify-items: center;
+  gap: 16.24px;
+  margin: 0;
+}
+
+.profile-portrait {
+  position: relative;
+  width: 311.631px;
+  height: 311.648px;
+  overflow: hidden;
+
+  // The mask image itself is set per story in StoryProfilePoster.
+  mask-repeat: no-repeat;
+  mask-position: 0 0;
+  mask-size: 311.631px 311.648px;
+}
+
+.profile-portrait img {
+  position: absolute;
+}
+
+.profile-portrait-circle {
+  top: 0;
+  left: 0;
+}
+
+.profile-portrait-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset -5px -6px 12px rgb(0, 0, 0, 0.14);
+}
+
+.profile-portrait-image {
+  top: 20.7px;
+  left: -3.31px;
+  width: 323.617px;
+  height: 267.764px;
+  object-fit: cover;
+}
+
+.profile-figure figcaption {
+  max-width: 370.858px;
+  color: var(--story-note);
+  font-family: var(--story-font-light);
+  font-size: 12.014px;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+.profile-context p,
+.profile-gap-finding,
+.profile-gap-quote {
+  color: var(--story-grey-ink);
+  font-family: var(--story-font-quote);
+  font-size: 19.895px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.profile-context {
+  display: grid;
+  gap: 27.1px;
+  max-width: 348.153px;
+}
+
+.profile-gap {
+  display: grid;
+  gap: 21.6px;
+  max-width: 342.098px;
+}
+
+.profile-gap .profile-gap-quote {
+  color: var(--story-olive);
+}
+
+.profile-gap-notes {
+  display: grid;
+  gap: 16.5px;
+  max-width: 328.475px;
+}
+
+.profile-gap-notes p {
+  color: var(--story-grey-ink);
+  font-family: var(--story-font-quote);
+  font-size: 12.11px;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.profile-quote {
+  position: relative;
+  padding: 19.68px 0 0 36.32px;
+}
+
+.profile-quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--story-teal);
+  font-family: var(--story-font-light);
+  font-size: 63.946px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.profile-quote > p {
+  max-width: 426.866px;
+  color: var(--story-teal);
+  font-family: var(--story-font-quote);
+  font-size: clamp(1.2rem, 3.4vw, 22.18px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.profile-wishlist h3 {
+  margin-bottom: 18px;
+
+  // The poster's #9a9a9a is 2.8:1 on white; this grey clears AA for large bold text.
+  color: #8a8a8a;
+  font-family: var(--story-font-bold);
+  font-size: 27.247px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.profile-wishlist ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-lg) 1.52px;
+}
+
+.profile-wishlist li {
+  display: grid;
+  align-content: start;
+  max-width: 302.742px;
+}
+
+.profile-rule {
+  width: 261.872px;
+  max-width: 100%;
+  height: 1.2283px;
+}
+
+.profile-wishlist h4 {
+  margin: 9.98px 0;
+  color: var(--story-teal);
+  font-family: var(--story-font-bold);
+  font-size: 22.009px;
+  font-weight: 700;
+  letter-spacing: 0.1048px;
+  line-height: 1.2;
+}
+
+.profile-wishlist p {
+  max-width: 261.872px;
+  margin-top: 9.98px;
+  color: var(--story-text);
+  font-family: var(--story-font-light);
+  font-size: 18.165px;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+@media (min-width: 1180px) {
+  .is-profile .story-banner {
+    min-width: 454.112px;
+  }
+
+  .is-profile > .profile-figure,
+  .is-profile > .profile-context,
+  .is-profile > .profile-gap,
+  .is-profile > .profile-quote,
+  .is-profile .profile-wishlist > * {
+    position: absolute;
+  }
+
+  .profile-figure {
+    top: 129.25px;
+    left: 476.22px;
+    width: 370.858px;
+    justify-items: start;
+  }
+
+  .profile-portrait {
+    margin-left: 7.24px;
+  }
+
+  .profile-context {
+    top: 208.89px;
+    left: 23.62px;
+    width: 348.153px;
+  }
+
+  .profile-gap {
+    top: 217.97px;
+    left: 922.76px;
+    width: 342.098px;
+  }
+
+  .profile-gap > * {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+
+  .profile-gap-finding {
+    top: 0;
+  }
+
+  .profile-gap .profile-gap-quote {
+    top: 102.94px;
+  }
+
+  .profile-gap-notes {
+    top: 201.33px;
+    width: 328.475px;
+  }
+
+  .profile-quote {
+    top: 498.01px;
+    left: 411.13px;
+  }
+
+  .profile-quote > p {
+    width: 426.866px;
+    font-size: 22.18px;
+  }
+
+  .profile-wishlist h3 {
+    top: 650.89px;
+    left: 52.38px;
+    margin: 0;
+  }
+
+  .profile-wishlist ul {
+    top: 697.21px;
+    left: 52.38px;
+    grid-template-columns: repeat(4, 302.742px);
+  }
+
+  // Titles hold two lines on the poster so the second rule lines up across the row.
+  .profile-wishlist h4 {
+    min-height: 54px;
+  }
+}
+
+// ── Person story, "notes" layout: a portrait and a quote among blocks of notes ──
+
+.notes-portrait {
+  justify-self: center;
+}
+
+// The image is drawn in a box offset from the circle, as in the Figma frame (set per story).
+.notes-portrait-crop {
+  position: absolute;
+  overflow: hidden;
+}
+
+.profile-portrait .notes-portrait-crop img {
+  left: 0;
+  max-width: none;
+}
+
+.notes-block {
+  display: grid;
+  gap: 27.1px;
+  max-width: 372.372px;
+}
+
+.notes-block > p {
+  color: var(--story-grey-ink);
+  font-family: var(--story-font-quote);
+  font-size: 19.895px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.notes-block > p.is-strong {
+  font-weight: 700;
+}
+
+.notes-note {
+  display: grid;
+  gap: 16.6px;
+  max-width: 371.021px;
+  color: var(--story-note);
+  font-family: var(--story-font-light);
+  font-size: 12.115px;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+.notes-block .notes-note {
+  margin-top: -10px;
+}
+
+.notes-quote .notes-note {
+  margin-top: 16px;
+}
+
+.story-poster .notes-note ul {
+  margin-top: -16.6px;
+  padding-left: 18.17px;
+  list-style: disc;
+}
+
+@media (min-width: 1180px) {
+  .is-notes > .notes-portrait,
+  .is-notes > .notes-block,
+  .is-notes > .notes-quote {
+    position: absolute;
+  }
+
+  .is-notes .notes-portrait {
+    margin: 0;
+  }
+
+  .is-notes .notes-note {
+    position: absolute;
+    left: 0;
+    margin: 0;
+  }
+
+  // Policy adviser
+  .story-policy-adviser .story-banner {
+    min-width: 288.846px;
+  }
+
+  .story-policy-adviser .story-need {
+    width: 416.27px;
+  }
+
+  .story-policy-adviser .notes-portrait {
+    top: 206.77px;
+    left: 465.15px;
+  }
+
+  .story-policy-adviser .notes-block-1 {
+    top: 239.17px;
+    left: 47.84px;
+    width: 348.153px;
+  }
+
+  .story-policy-adviser .notes-block-2 {
+    top: 232.84px;
+    left: 892.49px;
+    width: 342.098px;
+  }
+
+  .story-policy-adviser .notes-block-3 {
+    top: 663px;
+    left: 47.84px;
+    width: 372.372px;
+  }
+
+  .story-policy-adviser .notes-block-3 .notes-note {
+    top: 125.64px;
+    width: 331.502px;
+    font-size: 12.014px;
+  }
+
+  .story-policy-adviser .notes-quote {
+    top: 522.23px;
+    left: 420.21px;
+  }
+
+  .story-policy-adviser .notes-quote > p {
+    width: 370.858px;
+  }
+
+  // Analyst
+  .story-analyst .story-banner {
+    min-width: 639.064px;
+  }
+
+  .story-analyst .notes-portrait {
+    top: 179.46px;
+    left: 483.59px;
+  }
+
+  .story-analyst .notes-block-1 {
+    top: 239.27px;
+    left: 47.99px;
+    width: 348.305px;
+  }
+
+  .story-analyst .notes-block-1 .notes-note {
+    top: 151.44px;
+    width: 371.021px;
+  }
+
+  .story-analyst .notes-block-2 {
+    top: 239.36px;
+    left: 893.01px;
+    width: 342.248px;
+  }
+
+  .story-analyst .notes-block-2 .notes-note {
+    top: 98.44px;
+    width: 349.819px;
+  }
+
+  .story-analyst .notes-block-3 {
+    top: 619.37px;
+    left: 47.99px;
+    width: 372.535px;
+  }
+
+  .story-analyst .notes-quote {
+    top: 507.31px;
+    left: 438.7px;
+  }
+
+  .story-analyst .notes-quote > p {
+    width: 371.021px;
+  }
+
+  .story-analyst .notes-quote .notes-note {
+    top: 183.24px;
+    left: 37.86px;
+    width: 371.021px;
+  }
+}
+
+// ── Person story, "scene" layout: a large illustration behind a quote (the three farmers) ──
+
+.is-scene {
+  overflow: hidden;
+}
+
+// On phones the landscape is shorter and its fade runs to the bottom edge, so no white band
+// is left between it and what follows. The poster's own fade is set from 1180px up.
+.scene-landscape {
+  position: relative;
+  margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) 0;
+  aspect-ratio: 1277.569 / 430;
+  overflow: hidden;
+}
+
+.scene-landscape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.scene-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(255, 255, 255, 0.36) 40%,
+    var(--story-paper) 100%
+  );
+}
+
+.scene-portrait {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 360px);
+  overflow: hidden;
+}
+
+.scene-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-copy {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.scene-quote {
+  position: relative;
+  padding: 22.71px 0 0 42.39px;
+}
+
+.scene-quote p + p {
+  margin-top: 35.2px;
+}
+
+.scene-quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--story-teal);
+  font-family: var(--story-font-light);
+  font-size: 74.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scene-quote p {
+  max-width: 557.044px;
+  color: var(--story-teal);
+  font-family: var(--story-font-quote);
+  font-size: clamp(1.25rem, 3.6vw, 25.84px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.scene-notes {
+  display: grid;
+  gap: 18px;
+  max-width: 523.743px;
+}
+
+.scene-notes p {
+  color: #000000;
+  font-family: var(--story-font-quote);
+  font-size: 17.62px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.scene-lead,
+.scene-list {
+  color: var(--story-text);
+  font-family: var(--story-font-light);
+  font-size: clamp(1.1rem, 3.2vw, 22.01px);
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+.story-poster .scene-list {
+  max-width: 411.908px;
+  padding-left: 33px;
+  list-style: disc;
+}
+
+// A white card over the illustration, with the Figma frame's two-layer shadow.
+.scene-copy.is-card {
+  padding: 36px 27px 28px;
+  background: var(--story-paper);
+  box-shadow:
+    0 0.909px 2.726px rgb(0, 0, 0, 0.1),
+    0 4.846px 10.903px rgb(0, 0, 0, 0.13);
+}
+
+// On phones each portrait and scene is cropped to the part its poster shows.
+.story-farmer-a .scene-portrait {
+  aspect-ratio: 549.476 / 470;
+}
+
+.story-farmer-a .scene-portrait img {
+  position: absolute;
+  top: -24%;
+  left: -34.63%;
+  width: 178.81%;
+  height: 156.85%;
+  max-width: none;
+}
+
+.story-farmer-b .scene-landscape {
+  margin-bottom: calc(-1 * var(--space-lg));
+}
+
+.story-farmer-b .scene-portrait {
+  justify-self: start;
+  aspect-ratio: 502.911 / 628.415;
+}
+
+.story-farmer-c .scene-landscape {
+  aspect-ratio: 1275.099 / 955.567;
+}
+
+.story-farmer-c .scene-copy.is-card {
+  position: relative;
+  z-index: 1;
+  margin-top: -120px;
+  margin-inline: var(--space-sm);
+}
+
+@media (min-width: 1180px) {
+  .is-scene > .scene-landscape,
+  .is-scene > .scene-portrait,
+  .is-scene .scene-copy > * {
+    position: absolute;
+  }
+
+  // Copy sits straight on the poster unless it is on a card, which then holds its own pieces.
+  .is-scene .scene-copy {
+    display: contents;
+  }
+
+  .is-scene .scene-copy.is-card {
+    display: block;
+    position: absolute;
+    margin: 0;
+    padding: 0;
+  }
+
+  // The banner sits over the illustration.
+  .is-scene .story-banner {
+    z-index: 1;
+  }
+
+  // Images are drawn in a box with the image offset inside it, as in the Figma frame.
+  .is-scene .scene-landscape img,
+  .is-scene .scene-portrait img {
+    position: absolute;
+    top: var(--crop-y);
+    left: var(--crop-x);
+    width: var(--crop-w);
+    height: var(--crop-h);
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .is-scene .scene-landscape {
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  // The Figma frame fades the landscape out from 36% white to solid white.
+  .is-scene .scene-fade {
+    background: linear-gradient(
+      to bottom,
+      rgb(255, 255, 255, 0.36) 28.884%,
+      var(--story-paper) 71.924%,
+      var(--story-paper) 77.373%
+    );
+  }
+
+  .is-scene .scene-portrait {
+    aspect-ratio: auto;
+  }
+
+  .is-scene .scene-quote p {
+    font-size: 25.84px;
+  }
+
+  .is-scene .scene-lead,
+  .is-scene .scene-list {
+    font-size: 22.01px;
+  }
+
+  // Farmer A
+  .story-farmer-a .story-banner {
+    min-width: 435.948px;
+  }
+
+  .story-farmer-a .scene-landscape {
+    top: -30.28px;
+    left: 5.46px;
+    width: 1277.569px;
+    height: 597.914px;
+  }
+
+  .story-farmer-a .scene-fade {
+    top: 30.28px;
+    bottom: auto;
+    height: 637.271px;
+    width: 1274.542px;
+  }
+
+  .story-farmer-a .scene-portrait {
+    top: 243.7px;
+    left: 730.52px;
+    width: 549.476px;
+    height: 737.176px;
+  }
+
+  .story-farmer-a .scene-quote {
+    top: 385.99px;
+    left: 81.14px;
+  }
+
+  .story-farmer-a .scene-quote p {
+    width: 557.044px;
+  }
+
+  .story-farmer-a .scene-notes {
+    top: 715.98px;
+    left: 123.53px;
+    width: 523.743px;
+    gap: 0;
+  }
+
+  .story-farmer-a .scene-notes p:last-child {
+    position: absolute;
+    top: 66.61px;
+  }
+
+  // Farmer B
+  .story-farmer-b .story-banner {
+    min-width: 436.182px;
+  }
+
+  .story-farmer-b .scene-landscape {
+    top: 402.86px;
+    left: 258.39px;
+    width: 1035.933px;
+    height: 490.705px;
+  }
+
+  .story-farmer-b .scene-portrait {
+    top: 246.87px;
+    left: -142.96px;
+    width: 502.911px;
+    height: 628.415px;
+  }
+
+  .story-farmer-b .scene-quote {
+    top: 77.24px;
+    left: 243.24px;
+  }
+
+  .story-farmer-b .scene-quote p {
+    width: 418.008px;
+    font-size: 25.854px;
+  }
+
+  .story-farmer-b .scene-lead {
+    top: 95.41px;
+    left: 841.48px;
+    width: 439.211px;
+    font-size: 21.476px;
+  }
+
+  .story-farmer-b .scene-list {
+    top: 140.85px;
+    left: 827.84px;
+    width: 357.646px;
+  }
+
+  // Farmer C: the quote and list sit on a card over the scene.
+  .story-farmer-c .story-banner {
+    min-width: 436.138px;
+  }
+
+  .story-farmer-c .scene-landscape {
+    top: -4.54px;
+    left: 5.59px;
+    width: 1275.099px;
+    height: 955.567px;
+  }
+
+  .story-farmer-c .scene-copy.is-card {
+    top: 286.21px;
+    left: 796.09px;
+    width: 546.687px;
+    height: 525.486px;
+  }
+
+  .story-farmer-c .scene-quote {
+    top: 36.35px;
+    left: 27.26px;
+  }
+
+  .story-farmer-c .scene-quote p {
+    width: 378.592px;
+    font-size: 25.852px;
+  }
+
+  .story-farmer-c .scene-list {
+    top: 196.87px;
+    left: 36.35px;
+    width: 411.908px;
+  }
+}
+
+// ── Person story: parts switcher (1 2 3) in the poster's top right corner ──
+
+.story-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.story-header .story-need {
+  grid-column: 1 / -1;
+}
+
+.story-header .story-pager {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.story-pager {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40.892px;
+  padding: 0 4px;
+
+  // A white backing keeps the numbers legible over full-bleed illustrations.
+  background: var(--story-paper);
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.story-pager-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.story-pager a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40.892px;
+  height: 40.892px;
+  color: var(--story-teal);
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.story-pager a:hover,
+.story-pager a:focus-visible {
+  background: color-mix(in srgb, var(--story-teal) 12%, transparent);
+}
+
+.story-pager a[aria-current='page'] {
+  color: var(--story-paper);
+  background: var(--story-teal);
+}
+
+@media (min-width: 1180px) {
+  .story-header .story-pager {
+    top: 4.55px;
+    right: 10px;
+    left: auto;
+    z-index: 2;
+  }
+}
+
+// ── A fixed-size Figma composition, scaled down to fit on phones (ScaleToFit) ──
+
+.scale-to-fit {
+  position: relative;
+  width: 100%;
+  max-width: var(--fit-w);
+  height: calc(var(--fit-h) * var(--fit-scale, 1));
+  overflow: hidden;
+}
+
+.scale-to-fit-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fit-w);
+  height: var(--fit-h);
+  transform: scale(var(--fit-scale, 1));
+  transform-origin: 0 0;
+}
+
+// ── Person story, "icons" layout: a headline over a grid of themes (farmer C, part 2) ──
+
+.icons-title {
+  color: var(--story-green);
+  font-family: var(--story-font-bold);
+  font-size: clamp(1.6rem, 6vw, 47.455px);
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+}
+
+.story-poster .icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2.4rem 1.5rem;
+}
+
+.icons-theme {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.icons-icon {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.icons-theme h3 {
+  color: var(--story-green);
+  font-family: var(--story-font-bold);
+  font-size: 26.834px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.icons-detail p {
+  max-width: 235.015px;
+  color: var(--story-secondary);
+  font-family: var(--story-font-light);
+  font-size: 14.805px;
+  font-weight: 300;
+  line-height: 1.37;
+}
+
+@media (min-width: 1180px) {
+  .is-icons .icons-title {
+    position: absolute;
+    top: 131.07px;
+    left: 74.57px;
+    width: 1129.878px;
+    font-size: 47.455px;
+  }
+
+  .story-poster.is-icons .icons-grid {
+    display: contents;
+  }
+
+  .is-icons .icons-theme {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    display: block;
+    width: 235.015px;
+  }
+
+  .is-icons .icons-icon {
+    position: absolute;
+    top: var(--icon-y);
+    left: var(--icon-x);
+  }
+
+  .is-icons .icons-theme h3 {
+    white-space: nowrap;
+  }
+
+  .is-icons .icons-detail {
+    position: absolute;
+    top: var(--detail-top);
+    left: 0;
+    width: 100%;
+  }
+
+  .story-farmer-c-2 .icons-theme:first-child .icons-detail p {
+    width: 224.846px;
+  }
+}
+
+// ── Person story, "examples" layout: a leader's quote and example screens (farmer C, part 3) ──
+
+.examples-voice-crop {
+  position: relative;
+  width: 547.232px;
+  height: 165.41px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.examples-voice-crop img,
+.examples-voice-patch,
+.examples-voice-crop figcaption {
+  position: absolute;
+}
+
+.examples-voice-patch {
+  background: var(--story-paper);
+}
+
+.examples-voice-crop figcaption {
+  color: #464646;
+  font-family: var(--story-font-light);
+  font-size: 8.96px;
+  font-weight: 300;
+  line-height: normal;
+  text-align: center;
+}
+
+.examples-quote {
+  position: relative;
+  padding: 22.6px 0 0 42.13px;
+}
+
+.examples-quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #7a7a7a;
+  font-family: var(--story-font-bold);
+  font-size: 74.211px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.examples-quote p {
+  max-width: 438.183px;
+  color: #636363;
+  font-family: var(--story-font-quote);
+  font-size: clamp(1.2rem, 3.6vw, 24.612px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.examples-title {
+  max-width: 480.451px;
+  color: var(--story-green);
+  font-family: var(--story-font-bold);
+  font-size: 25.175px;
+  font-weight: 700;
+  letter-spacing: 0.0778px;
+  line-height: 32.117px;
+}
+
+.examples-edge {
+  position: absolute;
+  overflow: hidden;
+  background: var(--story-paper);
+  border-radius: 9.512px;
+}
+
+.examples-crop {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+}
+
+.examples-crop img,
+.examples-layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.examples-patch {
+  background: var(--story-paper);
+}
+
+.examples-card-heading {
+  position: absolute;
+  color: #000000;
+  font-family: var(--story-font-bold);
+  font-size: 13.505px;
+  font-weight: 700;
+  letter-spacing: 0.0434px;
+  line-height: 15.615px;
+}
+
+.examples-card-heading.is-scenario {
+  font-size: 12.906px;
+  letter-spacing: 0.0443px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.examples-tags li {
+  position: absolute;
+  padding: 2.401px;
+  color: #000000;
+  font-family: var(--story-font-light);
+  font-size: 6.428px;
+  font-weight: 300;
+  letter-spacing: 0.018px;
+  line-height: normal;
+  white-space: nowrap;
+  background: #ececec;
+  border-radius: 2.882px;
+}
+
+.story-poster .examples-list {
+  position: absolute;
+  padding-left: 14.196px;
+  list-style: disc;
+  color: #000000;
+  font-family: var(--story-font-light);
+  font-size: 9.464px;
+  font-weight: 300;
+  letter-spacing: 0.0322px;
+  line-height: normal;
+}
+
+.examples-list strong {
+  font-family: var(--story-font-bold);
+  font-weight: 700;
+}
+
+@media (min-width: 1180px) {
+  .is-examples .examples-piece {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+  }
+
+  .is-examples .examples-quote p {
+    width: 438.183px;
+    font-size: 24.612px;
+  }
+
+  // GOV.UK's own typeface sets this on one line; the fallback is a little wider.
+  .is-examples .examples-title {
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
+// ── Floating "back to top" button (/inspired-by) ──
+
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  color: var(--foreground);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 rgb(23, 21, 19, 0.22);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: var(--offwhite);
+  background: var(--foreground);
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-2px);
+}
+
+.back-to-top svg {
+  transition: transform 200ms ease;
+}
+
+// main takes focus after jumping to the top; it is not an interactive control.
+.inspo-page:focus {
+  outline: none;
+}

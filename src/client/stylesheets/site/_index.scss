@@ -1,0 +1,15 @@
+// Today's stylesheet, app/globals.css at 0182c27, one partial per section, in its own order (the order of these lines).
+// The rules are unchanged except: the Google Fonts import is gone (the fonts are self-hosted),
+// the families are named as the font packages register them, the data: arrow is a file, and
+// the two labels come from the copy through data-label (spec 003 research R6).
+@use 'foundations';
+@use 'curated-pack';
+@use 'skip-link-and-pages';
+@use 'inspired-by';
+@use 'person-story';
+@use 'home-signposts';
+@use 'reflow';
+@use 'accessibility-statement';
+@use 'muted-text-contrast';
+@use 'concept-video-takeover';
+@use 'ideas-to-investment';

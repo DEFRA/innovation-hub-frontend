@@ -1,0 +1,961 @@
+// ─────────────────────────────────────────────────────────────
+// WHERE THE IDEAS CAME FROM · /inspired-by (not in the nav)
+// People across the top, threads down to the areas they inspired.
+// Echoes the workshop wall: yellow highlighter, speech bubbles,
+// and the yellow "stitch" under black connector lines.
+// ─────────────────────────────────────────────────────────────
+
+.inspo-page mark,
+.inspo-spark mark {
+  color: inherit;
+  background: linear-gradient(
+    transparent 54%,
+    var(--yellow) 54%,
+    var(--yellow) 92%,
+    transparent 92%
+  );
+  padding: 0 0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.inspo-hero {
+  padding: clamp(2.5rem, 7vw, 6rem) var(--curated-gutter)
+    clamp(2.5rem, 6vw, 5rem);
+}
+
+.inspo-hero .eyebrow {
+  color: var(--foreground);
+}
+
+.inspo-hero h1 {
+  max-width: 13ch;
+  margin: 0.35rem 0 var(--space-xl);
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7.6vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+}
+
+.inspo-hero h1 mark {
+  background: linear-gradient(
+    transparent 58%,
+    var(--yellow) 58%,
+    var(--yellow) 90%,
+    transparent 90%
+  );
+}
+
+.inspo-hero-standfirst {
+  max-width: 620px;
+  margin: 0;
+  font-size: clamp(1.08rem, 1.7vw, 1.28rem);
+  line-height: 1.45;
+}
+
+.inspo-map-section,
+.inspo-lanes {
+  padding: clamp(2.5rem, 7vw, 6rem) var(--curated-gutter);
+}
+
+.inspo-lanes {
+  padding-top: var(--space-md);
+}
+
+.inspo-map-hint {
+  display: none;
+  margin: 0 0 var(--space-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.inspo-section-heading {
+  margin-bottom: var(--space-xl);
+}
+
+.inspo-section-heading .eyebrow {
+  color: var(--foreground);
+}
+
+.inspo-section-heading h2,
+.inspo-why h2 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+// The map scrolls sideways on phones rather than shrinking the portraits to illegibility.
+.inspo-map-scroll {
+  overflow-x: auto;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.inspo-map {
+  display: block;
+  width: 100%;
+  min-width: 46rem;
+  height: auto;
+  overflow: visible;
+}
+
+.inspo-map a {
+  outline: none;
+}
+
+.inspo-thread-stitch {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.inspo-thread-ink {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-width 200ms ease;
+}
+
+.inspo-thread.is-tied .inspo-thread-ink,
+.inspo-thread-ink.is-branch {
+  stroke-dasharray: 6 7;
+  animation: line-drift 14s linear infinite;
+}
+
+.inspo-arrowhead {
+  fill: var(--foreground);
+}
+
+.inspo-map-shadow {
+  fill: rgb(23, 21, 19, 0.22);
+}
+
+.inspo-map-face {
+  fill: var(--offwhite);
+}
+
+.inspo-map-ring,
+.inspo-map-box {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2;
+}
+
+.inspo-map-box.is-branch {
+  stroke-dasharray: 7 5;
+}
+
+.inspo-map-focus {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 3;
+  opacity: 0;
+}
+
+.inspo-map a:focus-visible .inspo-map-focus {
+  opacity: 1;
+}
+
+.inspo-map-name {
+  fill: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.inspo-map-label,
+.inspo-map-caption {
+  fill: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.inspo-map-caption {
+  font-size: 13px;
+}
+
+.inspo-map-area-name {
+  fill: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+// Point at a person and everyone else steps back, leaving only their threads.
+.inspo-map-person,
+.inspo-map-area,
+.inspo-map-branch {
+  transition:
+    opacity 200ms ease,
+    transform 260ms ease;
+}
+
+.inspo-map:has(.inspo-map-person:hover, .inspo-map-person:focus-visible)
+  .inspo-map-person:not(:hover, :focus-visible),
+.inspo-map:has(.inspo-map-person:hover, .inspo-map-person:focus-visible)
+  .inspo-map-branch {
+  opacity: 0.2;
+}
+
+.inspo-map-person:hover .inspo-thread-ink,
+.inspo-map-person:focus-visible .inspo-thread-ink {
+  stroke-width: 3;
+}
+
+.inspo-map-area:hover,
+.inspo-map-area:focus-visible {
+  transform: translate(-3px, -4px);
+}
+
+.inspo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-xl);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.inspo-legend li {
+  display: inline-flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.inspo-key {
+  display: inline-block;
+  width: 2.4rem;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.inspo-key.is-inspired {
+  background:
+    linear-gradient(
+      transparent 3.5px,
+      var(--foreground) 3.5px,
+      var(--foreground) 5.5px,
+      transparent 5.5px
+    ),
+    var(--yellow);
+}
+
+.inspo-key.is-tied,
+.inspo-key.is-branch {
+  height: 0;
+  border-radius: 0;
+  border-top: 2px dashed var(--foreground);
+}
+
+.inspo-key.is-branch {
+  width: 1.6rem;
+  height: 0.7rem;
+  border: 2px dashed var(--foreground);
+  border-top: 0;
+  border-radius: 0 0 999px 999px;
+}
+
+// ── Lanes: person → thread → area ──
+
+.inspo-lane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1.1fr);
+  align-items: center;
+  padding: var(--space-2xl) 0;
+  border-top: 1.5px solid rgb(23, 21, 19, 0.25);
+  scroll-margin-top: 6rem;
+}
+
+.inspo-lane.is-branch {
+  padding-top: var(--space-xl);
+  padding-left: clamp(0rem, 7vw, 7rem);
+  border-top: 1.5px dashed rgb(23, 21, 19, 0.4);
+}
+
+.inspo-branch-note {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--space-xl);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.inspo-branch-note span {
+  font-family: var(--font-mono);
+  margin-right: 0.3rem;
+}
+
+.inspo-people {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inspo-person {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  scroll-margin-top: 6rem;
+}
+
+.inspo-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+
+.inspo-person.is-tied {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  padding-left: 2rem;
+}
+
+.inspo-person.is-tied .inspo-person-role span {
+  border-style: dashed;
+}
+
+.inspo-person-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+  margin: 0.2rem 0 0.45rem;
+  font-size: 0.9rem;
+}
+
+.inspo-person-role span,
+.inspo-area-eyebrow span,
+.inspo-experiments-label,
+.inspo-experiment-number,
+.inspo-note,
+.inspo-connector span {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.inspo-person-role span {
+  padding: 0.18rem 0.6rem;
+  font-size: 0.66rem;
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
+}
+
+.inspo-person .inspo-person-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.inspo-person .inspo-person-name a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.inspo-bubble {
+  position: relative;
+  margin: var(--space-md) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+// The bubble's tail points back up at the speaker.
+.inspo-bubble::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 1.4rem;
+  width: 14px;
+  height: 14px;
+  background: var(--offwhite);
+  border-top: 2px solid var(--foreground);
+  border-left: 2px solid var(--foreground);
+  transform: rotate(45deg);
+}
+
+.inspo-bubble p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.inspo-person.is-tied .inspo-bubble p {
+  font-size: 1.2rem;
+}
+
+.inspo-note {
+  display: inline-block;
+  margin: var(--space-md) 0 0;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.72rem;
+  background: var(--yellow);
+  border: 1.5px solid var(--foreground);
+  transform: rotate(-2deg);
+}
+
+.inspo-connector {
+  position: relative;
+  align-self: stretch;
+  min-height: 4rem;
+}
+
+.inspo-connector::before,
+.inspo-connector::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  right: 0.9rem;
+  transform: translateY(-50%);
+}
+
+.inspo-connector::before {
+  height: 9px;
+  background: var(--yellow);
+  border-radius: 999px;
+}
+
+.inspo-connector::after {
+  height: 2px;
+  background: var(--foreground);
+}
+
+.inspo-connector i {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  border-left: 11px solid var(--foreground);
+  border-block: 6px solid transparent;
+  transform: translateY(-50%);
+}
+
+.inspo-connector span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.62rem;
+  white-space: nowrap;
+  background: var(--offwhite);
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
+  transform: translate(-55%, -50%);
+}
+
+.is-branch .inspo-connector::before {
+  background: transparent;
+}
+
+.is-branch .inspo-connector::after {
+  height: 0;
+  background: none;
+  border-top: 2px dashed var(--foreground);
+}
+
+.inspo-area {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  background: var(--area-accent);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.inspo-area:hover {
+  transform: translate(-4px, -6px) rotate(-0.6deg);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.is-branch .inspo-area {
+  border-style: dashed;
+}
+
+.inspo-area-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0 0 var(--space-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.inspo-area-eyebrow span {
+  padding: 0.18rem 0.6rem;
+  font-size: 0.68rem;
+  color: var(--offwhite);
+  background: var(--foreground);
+  border-radius: 999px;
+}
+
+.inspo-area h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.inspo-area h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.inspo-area h3 a:hover,
+.inspo-area h3 a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+
+.inspo-spark {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+}
+
+.inspo-spark p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.inspo-experiments-label {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.68rem;
+}
+
+.inspo-experiments {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--foreground);
+}
+
+.inspo-experiments li {
+  border-bottom: 1.5px solid var(--foreground);
+}
+
+.inspo-experiments a,
+.inspo-experiments li > span {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  min-height: 48px;
+  padding: 0.55rem 0.5rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.inspo-experiments a:hover,
+.inspo-experiments a:focus-visible {
+  color: var(--offwhite);
+  background: var(--foreground);
+}
+
+.inspo-experiment-number {
+  font-size: 0.75rem;
+}
+
+.inspo-experiment-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+// ── Why it matters: sets the context straight after the hero ──
+
+.inspo-why {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--curated-gutter);
+}
+
+.inspo-why-intro {
+  display: contents;
+}
+
+.inspo-why .eyebrow {
+  grid-column: 1;
+  color: var(--foreground);
+}
+
+.inspo-why h2 {
+  grid-column: 1;
+}
+
+.inspo-why-intro > p:not(.eyebrow) {
+  grid-column: 1;
+  max-width: 560px;
+  margin: var(--space-lg) 0 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+
+// Three outcomes from the vision, each with the faces of the people who raised it.
+.inspo-vision {
+  display: grid;
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inspo-vision > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-md) var(--space-lg);
+  align-items: center;
+  padding: clamp(1rem, 2vw, 1.4rem) clamp(1.1rem, 2.2vw, 1.6rem);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.inspo-vision-number {
+  width: fit-content;
+  padding: 0.18rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--offwhite);
+  background: var(--foreground);
+  border-radius: 999px;
+}
+
+.inspo-vision-outcome {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.inspo-vision-people {
+  display: flex;
+  margin: 0;
+  padding: 0 0 0 0.7rem;
+  list-style: none;
+}
+
+.inspo-vision-people li {
+  width: 3rem;
+  aspect-ratio: 1;
+  margin-left: -0.7rem;
+  overflow: hidden;
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: 999px;
+}
+
+.inspo-vision-people img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inspo-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--curated-gutter) clamp(2.5rem, 7vw, 6rem);
+}
+
+.inspo-back-link {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 42px;
+  padding: 0.3rem 1rem;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.inspo-back-link:hover,
+.inspo-back-link:focus-visible {
+  color: var(--offwhite);
+  background: var(--foreground);
+}
+
+@media (max-width: 1180px) {
+  .inspo-lane {
+    grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
+  }
+
+  .inspo-why {
+    grid-template-columns: 1fr;
+  }
+
+  .inspo-why-intro {
+    display: grid;
+  }
+
+  .inspo-vision {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  .inspo-connector span {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .inspo-map-hint {
+    display: block;
+  }
+
+  .inspo-lane,
+  .inspo-lane.is-branch {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  // The thread turns to run down the page.
+  .inspo-connector {
+    min-height: 5.5rem;
+  }
+
+  .inspo-connector::before,
+  .inspo-connector::after {
+    top: 0.6rem;
+    bottom: 0.9rem;
+    left: 3.75rem;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .inspo-connector::before {
+    width: 9px;
+    height: auto;
+  }
+
+  .inspo-connector::after {
+    width: 2px;
+    height: auto;
+  }
+
+  .is-branch .inspo-connector::after {
+    width: 0;
+    height: auto;
+    border-top: 0;
+    border-left: 2px dashed var(--foreground);
+  }
+
+  .inspo-connector i {
+    top: auto;
+    right: auto;
+    bottom: 0.4rem;
+    left: 3.75rem;
+    border: 0;
+    border-top: 11px solid var(--foreground);
+    border-inline: 6px solid transparent;
+    transform: translateX(-50%);
+  }
+
+  .inspo-connector span {
+    display: inline-block;
+    left: 5rem;
+    transform: translateY(-50%);
+  }
+}
+
+// Phones: each person reads as a compact header (small portrait beside their role and name) with
+// the speech bubble running the full width underneath, so quotes are not squeezed into a narrow
+// column. Everything steps down a size, and the thread lines up under the portraits' centres.
+@media (max-width: 620px) {
+  .inspo-vision > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .inspo-vision-people {
+    grid-column: 1 / -1;
+  }
+
+  .inspo-vision-outcome {
+    font-size: 1.2rem;
+  }
+
+  .inspo-lane {
+    padding: var(--space-xl) 0;
+  }
+
+  .inspo-lane.is-branch {
+    padding-top: var(--space-lg);
+  }
+
+  .inspo-branch-note {
+    margin-bottom: var(--space-lg);
+  }
+
+  .inspo-people {
+    gap: var(--space-lg);
+  }
+
+  .inspo-person,
+  .inspo-person.is-tied {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-areas: 'portrait role' 'portrait name' 'bubble bubble' 'note note';
+    column-gap: var(--space-md);
+    row-gap: 0;
+    align-items: center;
+    padding-left: 0;
+  }
+
+  .inspo-person-copy {
+    display: contents;
+  }
+
+  .inspo-portrait {
+    grid-area: portrait;
+    box-shadow: 4px 4px 0 rgb(23, 21, 19, 0.22);
+  }
+
+  .inspo-person-role {
+    grid-area: role;
+    align-self: end;
+    margin: 0 0 0.3rem;
+    font-size: 0.82rem;
+  }
+
+  .inspo-person .inspo-person-name {
+    grid-area: name;
+    align-self: start;
+    font-size: 1.5rem;
+  }
+
+  .inspo-bubble {
+    grid-area: bubble;
+    margin-top: var(--space-md);
+    padding: 0.8rem 1rem;
+  }
+
+  // The tail points back up at the portrait's centre.
+  .inspo-bubble::before {
+    left: calc(2.25rem - 7px);
+  }
+
+  .inspo-bubble p,
+  .inspo-person.is-tied .inspo-bubble p {
+    font-size: 1.2rem;
+    line-height: 1.12;
+  }
+
+  .inspo-note {
+    grid-area: note;
+    justify-self: start;
+  }
+
+  .inspo-connector {
+    min-height: 4.5rem;
+  }
+
+  .inspo-connector::before,
+  .inspo-connector::after,
+  .inspo-connector i {
+    left: 2.25rem;
+  }
+
+  .inspo-connector span {
+    left: 3.5rem;
+  }
+
+  .inspo-area {
+    padding: 1.1rem;
+  }
+
+  .inspo-area h3 {
+    font-size: 2rem;
+  }
+
+  .inspo-spark {
+    margin: var(--space-md) 0;
+    padding: 0.8rem 1rem;
+  }
+
+  .inspo-spark p {
+    font-size: 1.12rem;
+    line-height: 1.18;
+  }
+
+  .inspo-experiments a,
+  .inspo-experiments li > span {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    padding-inline: 0.25rem;
+  }
+
+  .inspo-experiment-title {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspo-thread-ink {
+    animation: none !important;
+  }
+
+  .inspo-area:hover,
+  .inspo-map-area:hover {
+    transform: none;
+  }
+}

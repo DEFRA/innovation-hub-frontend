@@ -1,0 +1,434 @@
+// ─────────────────────────────────────────────────────────────
+// HOMEPAGE · signpost to /inspired-by
+// One card link: the pitch on the left, three people's questions as speech bubbles on the
+// right, the other faces in a strip beneath. Echoes the yellow highlighter on /inspired-by.
+// ─────────────────────────────────────────────────────────────
+
+.stories-signpost {
+  padding: clamp(3rem, 8vw, 6rem) var(--curated-gutter) 0;
+}
+
+.stories-signpost-card {
+  --signpost-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  color: var(--foreground);
+  text-decoration: none;
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.stories-signpost-card:hover,
+.stories-signpost-card:focus-visible {
+  transform: translate(-4px, -6px) rotate(-0.4deg);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stories-signpost-copy {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: center;
+}
+
+.stories-signpost-copy .eyebrow {
+  margin: 0;
+  color: var(--foreground);
+}
+
+.stories-signpost h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.stories-signpost mark {
+  color: inherit;
+  background: linear-gradient(
+    transparent 58%,
+    var(--yellow) 58%,
+    var(--yellow) 90%,
+    transparent 90%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.stories-signpost-text {
+  max-width: 34rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.stories-signpost-action {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  width: fit-content;
+  min-height: 46px;
+  padding: 0.4rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  background: var(--foreground);
+  border-radius: 999px;
+}
+
+.stories-signpost-action b {
+  transition: transform 260ms var(--signpost-ease);
+}
+
+.stories-signpost-card:hover .stories-signpost-action b,
+.stories-signpost-card:focus-visible .stories-signpost-action b {
+  transform: translateX(5px);
+}
+
+// Speech bubbles: portrait, then a bubble whose tail points back at it.
+.stories-signpost-voices {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.stories-voice {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  transition: transform 320ms var(--signpost-ease);
+}
+
+// The middle voice sits indented, so the three read as a conversation rather than a list.
+.stories-voice:nth-child(2) {
+  margin-left: clamp(1.5rem, 4vw, 3rem);
+}
+
+.stories-voice img,
+.stories-signpost-faces img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: 999px;
+}
+
+.stories-voice img {
+  box-shadow: 4px 4px 0 rgb(23, 21, 19, 0.22);
+}
+
+.stories-voice-bubble {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem 1.1rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  background: var(--background);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+}
+
+.stories-voice-bubble::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 14px;
+  height: 14px;
+  background: var(--background);
+  border-bottom: 2px solid var(--foreground);
+  border-left: 2px solid var(--foreground);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.stories-voice-role {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+// Each voice nudges up on hover, one after another.
+.stories-signpost-card:hover .stories-voice,
+.stories-signpost-card:focus-visible .stories-voice {
+  transform: translateY(-4px);
+}
+
+.stories-signpost-card:hover .stories-voice:nth-child(2),
+.stories-signpost-card:focus-visible .stories-voice:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.stories-signpost-card:hover .stories-voice:nth-child(3),
+.stories-signpost-card:focus-visible .stories-voice:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+.stories-signpost-faces {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-sm);
+  padding-left: 0.75rem;
+}
+
+.stories-signpost-faces img {
+  width: 3rem;
+  margin-left: -0.75rem;
+  border-width: 1px;
+}
+
+.stories-signpost-count {
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .stories-signpost-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .stories-voice {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .stories-voice:nth-child(2) {
+    margin-left: 1rem;
+  }
+
+  .stories-voice-bubble {
+    font-size: 1.05rem;
+  }
+
+  .stories-signpost-faces img {
+    width: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories-signpost-card:hover,
+  .stories-signpost-card:focus-visible,
+  .stories-signpost-card:hover .stories-voice,
+  .stories-signpost-card:focus-visible .stories-voice {
+    transform: none;
+  }
+}
+
+// Compact progression for the agent-ready service idea.
+.agent-phases {
+  margin: var(--space-lg) 0 0;
+}
+
+.agent-phases figcaption {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.agent-phases figcaption strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.agent-phases ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.agent-phases li {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1.5px solid var(--foreground);
+  border-radius: var(--radius-card);
+  background: var(--offwhite);
+}
+
+.agent-phases li.is-first {
+  background: var(--offwhite);
+}
+
+.agent-phase-heading {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.agent-phase-number {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.agent-phase-scope {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.agent-phases .is-first .agent-phase-scope {
+  font-weight: 600;
+}
+
+.agent-phases h3 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.idea-statement .agent-phases li p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.agent-phase-connector {
+  position: absolute;
+  left: 100%;
+  top: 2rem;
+  width: var(--space-lg);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.idea-statement .agent-phases .agent-phase-condition {
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+@media (max-width: 620px) {
+  .agent-phases ol {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-phase-heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+  }
+
+  .agent-phase-connector {
+    left: var(--space-md);
+    top: 100%;
+    width: auto;
+    height: var(--space-lg);
+    transform: rotate(90deg);
+  }
+}
+
+// Four or more phases (39) stack at every width, with the arrows pointing down, as on mobile.
+.agent-phases.is-stacked ol {
+  grid-template-columns: 1fr;
+}
+
+.agent-phases.is-stacked .agent-phase-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.agent-phases.is-stacked .agent-phase-connector {
+  left: var(--space-md);
+  top: 100%;
+  width: auto;
+  height: var(--space-lg);
+  transform: rotate(90deg);
+}
+
+.idea-statement .agent-idea-context p {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: var(--space-md) 0 0;
+}
+
+// The same phase cards on the front of a section 06 card. The card styles every li, p and strong
+// inside it, so undo the arrow bullets and large type here.
+.smallest-card .agent-phases {
+  margin-top: var(--space-xl);
+}
+
+.smallest-card .agent-phases ol {
+  max-width: none;
+}
+
+.smallest-card .agent-phases li {
+  padding: var(--space-md);
+  font-size: inherit;
+}
+
+.smallest-card .agent-phases li::before {
+  content: none;
+}
+
+.smallest-card .agent-phases h3 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.smallest-card .agent-phases li p {
+  max-width: none;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.smallest-card .agent-phases .agent-phase-condition {
+  max-width: 60ch;
+  margin: var(--space-lg) 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+// Supporting detail makes the agent evaluation steps understandable without technical shorthand.
+.example-diagram-node .example-step-detail {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-weight: 400;
+}

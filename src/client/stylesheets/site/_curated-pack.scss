@@ -1,0 +1,290 @@
+// ─────────────────────────────────────────────────────────────
+// CURATED PACK · editorial decision maps
+// ─────────────────────────────────────────────────────────────
+
+.curated-pack {
+  --curated-gutter: clamp(1rem, 4vw, 3rem);
+  min-height: 100vh;
+}
+
+// Double class so these beat .site-header (same file, later). Translucent cream
+// over coral/green/lavender washes dropped muted numbers to ~5.2:1 — still AA,
+// but tight for 9–10px type. Opaque offwhite + foreground clears 17:1.
+.site-header.curated-header {
+  gap: var(--space-xl);
+  background: var(--offwhite);
+  border-bottom: 2px solid var(--foreground);
+  backdrop-filter: none;
+}
+
+.curated-header nav {
+  flex: 1;
+  justify-content: flex-end;
+  gap: clamp(0.5rem, 1.6vw, 1.4rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.curated-header nav::-webkit-scrollbar {
+  display: none;
+}
+
+// Nav labels are navigation, not metadata, so they drop the mono-uppercase rule.
+// All caps removes word shapes, which slows scanning and is harder for dyslexic readers,
+// so labels use sentence case in the body font. The area numbers stay mono.
+// Double class so this beats the older .site-header nav rule later in the file.
+.site-header.curated-header nav {
+  // Tighter than the generic .site-header nav gap, so the area names and How we got here fit on one row.
+  gap: clamp(0.5rem, 1.4vw, 1.4rem);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: none;
+}
+
+.curated-header nav a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.42rem;
+  align-items: baseline;
+  flex: none;
+  padding: 0.35rem 0;
+  color: var(--foreground);
+}
+
+// Export is an action, not an area, so it reads as a button at the far right of the nav.
+.curated-header nav a.nav-export {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.curated-header nav a.nav-export:hover,
+.curated-header nav a.nav-export:focus-visible {
+  color: var(--offwhite);
+  background: var(--foreground);
+}
+
+// Muted (#676058) fails AA on area washes (3.4–4.2:1); use foreground on chrome.
+.curated-header nav a span:first-child {
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+// Below ~1380px the names no longer fit beside the wordmark. (Export left the nav to make room
+// for "Ideas to investment".) Rather than hide them (bare
+// numbers tell people nothing), the nav takes its own row on tablets.
+// Phones use a disclosure button with the full area names in a vertical list.
+@media (max-width: 1380px) {
+  .site-header.curated-header {
+    flex-wrap: wrap;
+    row-gap: var(--space-xs);
+  }
+
+  .site-header.curated-header nav {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 1.25rem;
+    row-gap: 0;
+    overflow: visible;
+  }
+
+  // On its own row, Export still sits at the far right.
+  .curated-header nav a.nav-export {
+    margin-left: auto;
+  }
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .site-header.curated-header {
+    flex-direction: row;
+    align-items: center;
+    column-gap: var(--space-sm);
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1.5px solid var(--foreground);
+    border-radius: 999px;
+    background: var(--offwhite);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle:hover,
+  .mobile-menu-toggle[aria-expanded='true'] {
+    background: var(--foreground);
+    color: var(--offwhite);
+  }
+
+  // display:none also removes closed links from keyboard and screen-reader navigation.
+  .site-header.curated-header nav {
+    display: none;
+  }
+
+  .site-header.curated-header nav[data-open='true'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-block: var(--space-xs);
+    border-top: 1.5px solid var(--foreground);
+    max-height: 65dvh;
+    overflow-y: auto;
+  }
+
+  .site-header.curated-header nav a {
+    min-height: 48px;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-card);
+    white-space: normal;
+  }
+
+  // Fill the current area so it stays distinct from the hover outline.
+  .site-header.curated-header nav a.nav-export {
+    margin-left: 0;
+  }
+
+  .site-header.curated-header nav a[aria-current='page'] {
+    background: var(--foreground);
+    color: var(--offwhite);
+    border-color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .site-header.curated-header nav a span:first-child {
+    color: inherit;
+  }
+
+  // Keep the keyboard focus ring visible inside the scrollable menu.
+  .site-header.curated-header nav a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .site-header.curated-header nav a[aria-current='page']:focus-visible {
+    outline-color: var(--offwhite);
+  }
+}
+
+.curated-header nav a[aria-current='page'] {
+  border-color: var(--foreground);
+}
+
+.curated-hero {
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+  align-items: center;
+  gap: var(--space-2xl);
+  min-height: auto;
+
+  // Was clamp(4rem, 10vw, 8.5rem) top — that pushed the hero below the fold on laptops
+  padding: clamp(1.5rem, 4vw, 3rem) var(--curated-gutter)
+    clamp(2.5rem, 6vw, 5rem);
+  overflow: hidden;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.curated-hero-title,
+.curated-hero-intro {
+  position: relative;
+  z-index: 1;
+}
+
+.curated-hero-title {
+  animation: curated-hero-rise 320ms var(--hero-ease) both;
+}
+
+.curated-hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-display);
+
+  // Was clamp(4.5rem, 10.4vw, 10.8rem) — too tall for laptop first-view
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 0.82;
+}
+
+.curated-hero-intro {
+  display: grid;
+  gap: var(--space-md);
+  align-self: center;
+  max-width: 26rem;
+  padding: var(--space-xl);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transform: rotate(-1deg);
+  transition:
+    transform 280ms var(--hero-ease),
+    box-shadow 280ms var(--hero-ease);
+  animation: curated-hero-card-in 320ms var(--hero-ease) 80ms both;
+}
+
+.curated-hero-intro:hover,
+.curated-hero-intro:focus-within {
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.curated-hero-intro > p {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.curated-hero-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-top: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.curated-hero-jump b {
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 260ms var(--hero-ease);
+}
+
+.curated-hero-jump:hover b,
+.curated-hero-jump:focus-visible b {
+  transform: translateY(3px);
+}
+
+.curated-hero-jump:focus-visible {
+  // currentColor keeps the ring visible on dark panels as well as light ones.
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+}
