@@ -1,0 +1,28 @@
+// A colour from the site's palette, named by content (an area's, a canvas's, a pipeline group's),
+// on the element that paints it
+// Quoted: they are names of the site's own colours (--coral and so on), not CSS colour keywords
+$names:
+  'coral', 'orange', 'yellow', 'cyan', 'blue', 'green', 'pink', 'lavender',
+  'cream', 'offwhite';
+
+@each $name in $names {
+  // The publication's area pages
+  .pub-area-group.tone-#{$name} {
+    --pub-wash: var(--#{$name});
+  }
+
+  // The canvases' ledger rows
+  .inv-ledger-row.tone-#{$name} {
+    --row: var(--#{$name});
+  }
+
+  // The pipeline check's place swatches
+  .pc-place.tone-#{$name} {
+    --swatch: var(--#{$name});
+  }
+
+  // The areas on the stories map
+  .inspo-map-box.tone-#{$name} {
+    fill: var(--#{$name});
+  }
+}

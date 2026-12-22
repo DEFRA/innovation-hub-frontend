@@ -1,0 +1,38 @@
+@use 'sass:math';
+
+// Where a counter sits on the impact matrix. Scores come in half points, so each scale has a class
+// per half point, named with -5 for the half: matrix-impact-8-5 is an impact of 8.5.
+
+@function half-name($halves) {
+  $whole: math.div($halves - $halves % 2, 2);
+
+  @if $halves % 2 == 0 {
+    @return '#{$whole}';
+  }
+
+  @return '#{$whole}-5';
+}
+
+// Deliverability 1 to 3 across the bottom, kept off the edges so counters stay in the frame
+@for $halves from 2 through 6 {
+  .impact-counter.matrix-deliverability-#{half-name($halves)} {
+    left: 17% + math.div($halves - 2, 4) * 66%;
+  }
+}
+
+// Impact (S + E + R) 3 to 9 up the side
+@for $halves from 6 through 18 {
+  .impact-counter.matrix-impact-#{half-name($halves)} {
+    bottom: 8% + math.div($halves - 6, 12) * 84%;
+  }
+}
+
+// Counters on the same point fan out side by side, centred on it: up to eight, so half steps
+// from -3.5 to 3.5
+@for $halves from -7 through 7 {
+  $name: if($halves < 0, 'minus-#{half-name(-$halves)}', half-name($halves));
+
+  .impact-counter.matrix-offset-#{$name} {
+    --offset: #{math.div($halves, 2)};
+  }
+}
