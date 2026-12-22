@@ -1,12 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-// PERSON STORY · /inspired-by/[person]
-// A snapshot built from the Defra ecosystem poster in Figma. The poster keeps its own
-// identity (teal, GOV.UK-style type on white) inside a pack frame. Below 1180px it reads
-// top to bottom; from 1180px up each piece sits where the poster puts it, on a
-// 1280 × 905 canvas, scaled with a transform to fill the frame's width (StoryFrame sets --poster-zoom;
-// the fixed steps below are the fallback until it runs).
-// ─────────────────────────────────────────────────────────────
-
 .story-poster {
   position: relative;
   display: grid;
@@ -142,7 +133,6 @@
   line-height: 1.37;
 }
 
-// Step 1: portrait in a soft circle, with the numeral over its top-left edge.
 .story-figure {
   position: relative;
   width: 270px;
@@ -232,7 +222,6 @@
   line-height: 1.37;
 }
 
-// Step 2: the monitor and the mouse are drawn as one device.
 .story-device {
   position: relative;
   width: 121px;
@@ -283,7 +272,6 @@
   line-height: 1.37;
 }
 
-// Tools: where the data lives today.
 .story-tools {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -314,7 +302,6 @@
   max-width: 175px;
 }
 
-// Step 3: what it costs. The monitor sits on the circle, above the caption.
 .story-cost {
   position: relative;
   width: 177.199px;
@@ -412,7 +399,6 @@
     position: absolute;
   }
 
-  // Each poster's banner width is a minimum: Arial can set a little wider than in Figma.
   .story-banner {
     top: 4.55px;
     left: 10px;
@@ -632,8 +618,6 @@
   }
 }
 
-// ── Person story, "steps" layout: a numbered run of steps over a faded illustration ──
-
 .is-steps {
   overflow: hidden;
 }
@@ -826,8 +810,6 @@
     font-size: 26.804px;
   }
 }
-
-// ── Person story, "profile" layout: portrait between context, quote and wishlist below ──
 
 .profile-figure {
   display: grid;
@@ -1079,13 +1061,10 @@
   }
 }
 
-// ── Person story, "notes" layout: a portrait and a quote among blocks of notes ──
-
 .notes-portrait {
   justify-self: center;
 }
 
-// The image is drawn in a box offset from the circle, as in the Figma frame (set per story).
 .notes-portrait-crop {
   position: absolute;
   overflow: hidden;
@@ -1156,7 +1135,6 @@
     margin: 0;
   }
 
-  // Policy adviser
   .story-policy-adviser .story-banner {
     min-width: 288.846px;
   }
@@ -1203,7 +1181,6 @@
     width: 370.858px;
   }
 
-  // Analyst
   .story-analyst .story-banner {
     min-width: 639.064px;
   }
@@ -1256,8 +1233,6 @@
     width: 371.021px;
   }
 }
-
-// ── Person story, "scene" layout: a large illustration behind a quote (the three farmers) ──
 
 .is-scene {
   overflow: hidden;
@@ -1366,7 +1341,6 @@
   list-style: disc;
 }
 
-// A white card over the illustration, with the Figma frame's two-layer shadow.
 .scene-copy.is-card {
   padding: 36px 27px 28px;
   background: var(--story-paper);
@@ -1433,7 +1407,6 @@
     z-index: 1;
   }
 
-  // Images are drawn in a box with the image offset inside it, as in the Figma frame.
   .is-scene .scene-landscape img,
   .is-scene .scene-portrait img {
     position: absolute;
@@ -1450,7 +1423,6 @@
     aspect-ratio: auto;
   }
 
-  // The Figma frame fades the landscape out from 36% white to solid white.
   .is-scene .scene-fade {
     background: linear-gradient(
       to bottom,
@@ -1473,7 +1445,6 @@
     font-size: 22.01px;
   }
 
-  // Farmer A
   .story-farmer-a .story-banner {
     min-width: 435.948px;
   }
@@ -1520,7 +1491,6 @@
     top: 66.61px;
   }
 
-  // Farmer B
   .story-farmer-b .story-banner {
     min-width: 436.182px;
   }
@@ -1562,7 +1532,6 @@
     width: 357.646px;
   }
 
-  // Farmer C: the quote and list sit on a card over the scene.
   .story-farmer-c .story-banner {
     min-width: 436.138px;
   }
@@ -1664,8 +1633,6 @@
   }
 }
 
-// ── A fixed-size Figma composition, scaled down to fit on phones (ScaleToFit) ──
-
 .scale-to-fit {
   position: relative;
   width: 100%;
@@ -1683,8 +1650,6 @@
   transform: scale(var(--fit-scale, 1));
   transform-origin: 0 0;
 }
-
-// ── Person story, "icons" layout: a headline over a grid of themes (farmer C, part 2) ──
 
 .icons-title {
   color: var(--story-green);
@@ -1772,8 +1737,6 @@
     width: 224.846px;
   }
 }
-
-// ── Person story, "examples" layout: a leader's quote and example screens (farmer C, part 3) ──
 
 .examples-voice-crop {
   position: relative;
@@ -1929,8 +1892,6 @@
     white-space: nowrap;
   }
 }
-
-// ── Floating "back to top" button (/inspired-by) ──
 
 .back-to-top {
   position: fixed;

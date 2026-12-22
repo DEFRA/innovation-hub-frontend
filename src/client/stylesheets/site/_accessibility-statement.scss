@@ -1,6 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-// ACCESSIBILITY STATEMENT · /accessibility
-// ─────────────────────────────────────────────────────────────
 .statement {
   max-width: 46rem;
   margin: 0 auto;
@@ -58,8 +55,6 @@
   text-decoration-thickness: 2px;
 }
 
-// Brilliant basics status tips (WCAG 1.4.13): the tip can be hovered without vanishing,
-// and Escape hides it (see DismissTooltips).
 .status-stamp:hover .status-stamp-tip,
 a.basics-card:focus-visible .status-stamp-tip {
   pointer-events: auto;

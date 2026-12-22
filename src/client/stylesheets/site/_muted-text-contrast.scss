@@ -27,8 +27,8 @@
 .curated-open-question,
 .evidence-stack-sources li:nth-child(2),
 .evidence-stack-sources li:nth-child(3),
-.experiment-industrialised-api-creation .assembly-line-diagram,
-.experiment-information-architecture .is-policy-example .example-system-diagram,
+.look-green-assembly-line .assembly-line-diagram,
+.look-cyan-system-diagram .is-policy-example .example-system-diagram,
 .experiment-test-section,
 .framing-grid article:nth-child(even),
 .gacha-chute,
@@ -92,7 +92,6 @@
   --muted: #b8b0a3;
 }
 
-// /assess/personas: the 0.72 opacity label fell to 4.03:1 on the blue cards.
 .persona-experiment-footer span:first-child {
   opacity: 0.85;
 }
@@ -107,11 +106,6 @@
   color: #34302c;
 }
 
-// ------------------------------------------------------------------
-// Service passport (42)
-// ------------------------------------------------------------------
-
-// Section 03: the common questions, as eight closed topics.
 .passport-questions {
   max-width: 68rem;
   margin-top: clamp(2rem, 5vw, 3.5rem);
@@ -430,7 +424,6 @@
   }
 }
 
-// The concept screen itself: GOV.UK-style Defra layout. Arial, Defra green, GOV.UK tag colours.
 .dp-screen {
   --dp-green: #00703c;
   --dp-text: #0b0c0c;
