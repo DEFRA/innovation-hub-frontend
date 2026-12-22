@@ -6,7 +6,7 @@ export const media = {
     register(server) {
       server.route({
         method: 'GET',
-        path: '/media/{key*}',
+        path: '/media/{name}',
         ...mediaController
       })
     }

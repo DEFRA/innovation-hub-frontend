@@ -13,18 +13,48 @@ const passedOn = [
   ['LastModified', 'last-modified']
 ]
 
+// A media file's name, as the backend gives it: the SHA-256 of its contents and its extension.
+// Only these are served, from under media/ in the bucket, so nothing else there, such as an
+// uploaded content package under imports/, can be read.
+const mediaName = /^[0-9a-f]{64}\.[a-z0-9]{1,10}$/
+
 /**
- * Streams an image or video from the media bucket to a signed-in person. Range and
- * If-None-Match are passed to S3, so video can be seeked, downloads resumed, and an unchanged
- * file is not sent again. Without a session the answer is 401 with no body: media is loaded by
- * the page, not visited.
+ * A media file opened on its own can run nothing: no sources but inline styles, which SVG needs,
+ * and the sandbox stops script whatever the file holds.
+ */
+export const mediaContentSecurityPolicy =
+  "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+
+// Blankie, which sets the site's policy, only does so for HTML, so this route sets its own on
+// every answer, errors included.
+function addMediaPolicy(request, h) {
+  const { response } = request
+  const headers = response.isBoom ? response.output.headers : response.headers
+  headers['content-security-policy'] = mediaContentSecurityPolicy
+  return h.continue
+}
+
+/**
+ * Streams a media file from the media bucket to a signed-in person. Range and If-None-Match are
+ * passed to S3, so video can be seeked, downloads resumed, and an unchanged file is not sent
+ * again. HTML files are sent as downloads, never shown. Without a session the answer is 401 with
+ * no body: media is loaded by the page, not visited.
  */
 export const mediaController = {
   options: {
-    plugins: { auth: { redirect: false } },
+    plugins: {
+      auth: { redirect: false },
+      blankie: false
+    },
+    ext: { onPreResponse: { method: addMediaPolicy } },
     cache: { privacy: 'private' }
   },
   async handler(request, h) {
+    const { name } = request.params
+    if (!mediaName.test(name)) {
+      return Boom.notFound()
+    }
+
     const { range, 'if-none-match': ifNoneMatch } = request.headers
     let object
 
@@ -32,7 +62,7 @@ export const mediaController = {
       object = await getMediaStore().send(
         new GetObjectCommand({
           Bucket: config.get('media.bucket'),
-          Key: request.params.key,
+          Key: `media/${name}`,
           Range: range,
           IfNoneMatch: ifNoneMatch
         })
@@ -69,6 +99,12 @@ export const mediaController = {
           value instanceof Date ? value.toUTCString() : String(value)
         )
       }
+    }
+
+    if (
+      object.ContentType?.split(';')[0].trim().toLowerCase() === 'text/html'
+    ) {
+      response.header('content-disposition', 'attachment')
     }
 
     return response
