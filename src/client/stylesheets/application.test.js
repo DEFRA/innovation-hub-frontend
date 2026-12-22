@@ -35,17 +35,36 @@ describe('#application stylesheet build', () => {
     expect(css).toMatch(new RegExp(`@font-face\\{font-family:"?${family}"?;`))
   })
 
-  test('serves every font file from the service itself', () => {
+  test('serves every font and icon from the service itself', () => {
     const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map(([, url]) => url)
 
     expect(urls.length).toBeGreaterThan(0)
     for (const url of urls) {
-      expect(url).toMatch(/^\/public\/assets\/[\w-]+\.woff2?$/)
+      expect(url).toMatch(/^\/public\/assets\/[\w-]+\.(woff2?|svg)$/)
       expect(assets).toContain(path.basename(url))
     }
   })
 
   test('loads nothing from elsewhere and inlines nothing', () => {
     expect(css).not.toMatch(/https?:|data:|govuk/)
+  })
+
+  test('holds no copy: labels come from the page through data-label', () => {
+    const quoted = [...css.matchAll(/content:\s*("[^"]*"|'[^']*')/g)].map(
+      ([, value]) => value
+    )
+
+    expect(quoted.length).toBeGreaterThan(0)
+    for (const value of quoted) {
+      expect(value).not.toMatch(/\p{L}/u)
+    }
+    expect(css).toContain('content:attr(data-label)')
+  })
+
+  test("holds today's site rules, after the service's own", () => {
+    expect(css).toMatch(/\.site-header\.curated-header\{/)
+    expect(css.indexOf('.app-header{')).toBeLessThan(
+      css.indexOf('.site-header.curated-header{')
+    )
   })
 })

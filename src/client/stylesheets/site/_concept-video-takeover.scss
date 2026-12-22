@@ -1,0 +1,110 @@
+// ─────────────────────────────────────────────────────────────
+// Concept video takeover (ConceptVideoTakeover.tsx). Opens from a link in running text and fills
+// the screen like an /inspired-by story page: grid background, back link, eyebrow, white card.
+// ─────────────────────────────────────────────────────────────
+.concept-video-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+  cursor: pointer;
+}
+
+.concept-video-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.concept-video-link:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+  background: var(--yellow);
+}
+
+html.has-takeover {
+  overflow: hidden;
+}
+
+.video-takeover {
+  --curated-gutter: clamp(1rem, 4vw, 3rem);
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 var(--space-xl);
+  overflow: auto;
+  border: 0;
+  color: var(--foreground);
+  background:
+    linear-gradient(rgb(23, 21, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23, 21, 19, 0.028) 1px, transparent 1px),
+    var(--background);
+  background-size: 38px 38px;
+}
+
+.video-takeover::backdrop {
+  background: var(--background);
+}
+
+.video-takeover[open] {
+  display: flex;
+  flex-direction: column;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .video-takeover[open] {
+    animation: video-takeover-in 220ms ease-out;
+  }
+}
+@keyframes video-takeover-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.video-takeover-back {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.video-takeover-back:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+  background: var(--yellow);
+}
+
+.video-takeover-frame {
+  // As wide as the screen allows, but short enough that the whole video and its caption fit.
+  width: min(
+    calc(100% - 2 * var(--curated-gutter)),
+    calc((100dvh - 15rem) * 16 / 9)
+  );
+  margin: 0 var(--curated-gutter);
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.video-takeover-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--foreground);
+}
+
+.video-takeover-frame figcaption {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-top: 2px solid var(--foreground);
+}
