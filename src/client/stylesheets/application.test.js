@@ -35,12 +35,14 @@ describe('#application stylesheet build', () => {
     expect(css).toMatch(new RegExp(`@font-face\\{font-family:"?${family}"?;`))
   })
 
-  test('serves every font and icon from the service itself', () => {
+  test('serves every font and icon from the service itself: fonts open, icons behind sign-in', () => {
     const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map(([, url]) => url)
 
-    expect(urls.length).toBeGreaterThan(0)
+    expect(urls.some((url) => url.endsWith('.svg'))).toBe(true)
     for (const url of urls) {
-      expect(url).toMatch(/^\/public\/assets\/[\w-]+\.(woff2?|svg)$/)
+      expect(url).toMatch(
+        /^(\/public\/assets\/[\w-]+\.woff2?|\/assets\/[\w-]+\.svg)$/
+      )
       expect(assets).toContain(path.basename(url))
     }
   })

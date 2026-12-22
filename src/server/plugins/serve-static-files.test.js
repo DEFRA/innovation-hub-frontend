@@ -20,6 +20,7 @@ const font = Object.values(manifest)
   .map(({ file }) => file)
   .find((file) => file.endsWith('.woff2'))
   .replace(/^assets\//, '')
+const icon = built('src/client/assets/icons/arrow.svg')
 
 describe('#serveStaticFiles', () => {
   let server
@@ -58,6 +59,7 @@ describe('#serveStaticFiles', () => {
 
     test.each([
       ['a script', () => `/public/assets/${script}`],
+      ["the stylesheet's icons", () => `/public/assets/${icon}`],
       ['a source map', () => `/public/assets/${script}.map`],
       ['the manifest', () => '/public/.vite/manifest.json'],
       ['a file outside the built assets', () => '/public/../package.json'],
@@ -72,7 +74,8 @@ describe('#serveStaticFiles', () => {
   describe('protected, under /assets', () => {
     test.each([
       ['a script', () => script],
-      ['the stylesheet', () => stylesheet]
+      ['the stylesheet', () => stylesheet],
+      ["the stylesheet's icons", () => icon]
     ])(
       'answers 401 with no body for %s without a session',
       async (_name, file) => {
@@ -89,6 +92,13 @@ describe('#serveStaticFiles', () => {
 
       expect(response.statusCode).toBe(statusCodes.ok)
       expect(response.headers['content-type']).toMatch(/^text\/css/)
+    })
+
+    test("serves the stylesheet's icons to a signed-in person", async () => {
+      const response = await get(`/assets/${icon}`, signedIn())
+
+      expect(response.statusCode).toBe(statusCodes.ok)
+      expect(response.headers['content-type']).toMatch(/^image\/svg\+xml/)
     })
 
     test('serves the script to a signed-in person', async () => {
