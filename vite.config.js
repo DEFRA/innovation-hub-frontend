@@ -18,7 +18,11 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         application: 'src/client/javascripts/application.js',
-        applicationCss: 'src/client/stylesheets/application.scss'
+        applicationCss: 'src/client/stylesheets/application.scss',
+        // The publication and the style guide each load their own sheet after the site's: they
+        // set @page and html rules no other page should have
+        publicationCss: 'src/client/stylesheets/publication.scss',
+        styleguideCss: 'src/client/stylesheets/styleguide.scss'
       }
     },
     sourcemap: true

@@ -1,0 +1,756 @@
+// Publication: a print-ready version of the pack, to save as a PDF.
+// The look follows the original publication: full-bleed A4 sheets in mm and pt, a mono label over
+// a thick rule, big display type, and boxed copy. Each area has a --pub-wash colour set on its
+// wrapper. On screen the sheets are a column of pages. Long text flows onto further pages, and
+// box-decoration-break keeps the margins and colour on every one of them.
+
+.pub {
+  min-height: 100vh;
+  padding: var(--space-md) 0 var(--space-2xl);
+  overflow-x: auto;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body);
+}
+
+.pub [hidden] {
+  display: none !important;
+}
+
+// Controls (screen only)
+.pub-toolbar {
+  position: sticky;
+  top: var(--space-sm);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  font-size: 0.8125rem;
+}
+
+.pub-toolbar p {
+  margin: 0 0 0 auto;
+}
+
+.pub-toolbar a,
+.pub-toolbar button {
+  padding: 0.35rem 0.8rem;
+  color: var(--foreground);
+  background: var(--offwhite);
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pub-toolbar a:hover,
+.pub-toolbar button:hover,
+.pub-toolbar button[aria-pressed='true'] {
+  color: var(--offwhite);
+  background: var(--foreground);
+}
+
+.pub-toolbar .pub-print {
+  background: var(--yellow);
+  font-weight: 600;
+}
+
+.pub-toolbar .pub-print:hover {
+  color: var(--offwhite);
+  background: var(--foreground);
+}
+
+.pub-toolbar a:focus-visible,
+.pub-toolbar button:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.pub-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.pub-scope > span {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+// Pages
+.pub-pages {
+  display: grid;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-top: var(--space-lg);
+  counter-reset: pub-page;
+}
+
+.pub-area-group {
+  display: contents;
+}
+
+.pub-page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm;
+  color: var(--foreground);
+  background:
+    linear-gradient(rgb(255, 255, 255, 0.18), rgb(255, 255, 255, 0)),
+    var(--offwhite);
+  border: 1px solid rgb(23, 21, 19, 0.18);
+  box-shadow: 0 1.2rem 3rem rgb(23, 21, 19, 0.22);
+  counter-increment: pub-page;
+  break-after: page;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.pub-page.is-wash {
+  background:
+    linear-gradient(rgb(255, 255, 255, 0.18), rgb(255, 255, 255, 0)),
+    var(--pub-wash, var(--yellow));
+}
+
+// Faint grid over every page, and the page number at the foot.
+.pub-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(23, 21, 19, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23, 21, 19, 0.02) 1px, transparent 1px);
+  background-size: 14mm 14mm;
+  mix-blend-mode: multiply;
+}
+
+.pub-page::after {
+  content: counter(pub-page, decimal-leading-zero);
+  position: absolute;
+  right: 18mm;
+  bottom: 11mm;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+}
+
+.pub-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pub-page h1,
+.pub-page h2,
+.pub-page h3,
+.pub-page p {
+  text-wrap: pretty;
+}
+
+.pub-eyebrow,
+.pub-copy h3,
+.pub-strip,
+.pub-stamp,
+.pub-facts dt {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pub-eyebrow {
+  margin: 0 0 8mm;
+  padding-bottom: 4mm;
+  border-bottom: 1.2mm solid currentcolor;
+  font-size: 10pt;
+}
+
+// Cover
+.pub-cover {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(rgb(255, 255, 255, 0.18), rgb(255, 255, 255, 0)),
+    var(--yellow);
+}
+
+.pub-cover h1 {
+  max-width: 150mm;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 46pt;
+  font-weight: 800;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.pub-cover-subtitle {
+  max-width: 150mm;
+  margin: 12mm 0 0;
+  font-family: var(--font-display);
+  font-size: 17pt;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.pub-cover-mark {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 82pt;
+  font-weight: 800;
+  line-height: 0.8;
+}
+
+.pub-cover-mark i {
+  position: relative;
+  flex: 1;
+  align-self: center;
+  height: 0;
+  margin: 0 8mm;
+  border-top: 0.35mm solid currentcolor;
+  opacity: 0.58;
+}
+
+.pub-cover-mark i::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -1.3mm;
+  width: 2.4mm;
+  height: 2.6mm;
+  background: currentcolor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.pub-cover-note {
+  max-width: 120mm;
+  margin: 9mm 0 0;
+  font-size: 13pt;
+  line-height: 1.4;
+}
+
+// Hero: label over a rule, the title, and the large number
+.pub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10mm;
+  align-items: start;
+}
+
+.pub-hero h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36pt;
+  font-weight: 800;
+  line-height: 0.94;
+}
+
+.pub-bignum {
+  font-family: var(--font-display);
+  font-size: 64pt;
+  font-weight: 800;
+  line-height: 0.78;
+}
+
+.pub-standfirst {
+  margin: 5mm 0 0;
+  font-family: var(--font-display);
+  font-size: 14pt;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pub-stamp {
+  display: inline-block;
+  margin: 0 0 4mm;
+  padding: 0.6mm 3mm;
+  font-size: 7pt;
+  border: 0.4mm solid currentcolor;
+  border-radius: 99px;
+}
+
+.pub-illustration {
+  display: block;
+  width: 76mm;
+  height: 52mm;
+  margin: 8mm 0;
+}
+
+.pub-illustration.is-right {
+  margin-left: auto;
+}
+
+.pub-illustration .line-illustration {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2;
+}
+
+.pub-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 3mm 6mm;
+  margin: 0 0 6mm;
+  padding: 4mm 0;
+  border-top: 0.7mm solid currentcolor;
+  border-bottom: 0.7mm solid currentcolor;
+  font-size: 7.3pt;
+  line-height: 1.25;
+}
+
+.pub-strip > div {
+  display: grid;
+  gap: 1mm;
+}
+
+.pub-strip dt,
+.pub-strip dd {
+  margin: 0;
+}
+
+.pub-strip dt {
+  opacity: 0.85;
+} // 0.62 fell to 3.4:1 on the coloured strips (WCAG 1.4.3)
+
+// Boxed copy
+.pub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+}
+
+.pub-copy {
+  padding-top: 4mm;
+  border-top: 0.55mm solid currentcolor;
+  break-inside: avoid;
+}
+
+.pub-copy h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 3mm;
+  align-items: center;
+  margin: 0 0 3mm;
+  font-size: 7.8pt;
+}
+
+.pub-copy h4 {
+  margin: 3.5mm 0 1.2mm;
+  font-family: var(--font-display);
+  font-size: 10.4pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pub-copy > h4:first-of-type,
+.pub-copy > h3 + h4 {
+  margin-top: 0;
+}
+
+.pub-copy p,
+.pub-copy li {
+  margin: 0 0 2.8mm;
+  font-size: 9.2pt;
+  line-height: 1.38;
+}
+
+.pub-copy ul {
+  display: grid;
+  gap: 2mm;
+  margin: 0 0 2.8mm;
+  padding-left: 5mm;
+}
+
+.pub-copy li {
+  margin: 0;
+}
+
+.pub-copy blockquote {
+  margin: 0 0 3mm;
+  padding: 3mm 4mm;
+  background: rgb(255, 253, 247, 0.55);
+  border-left: 1.2mm solid currentcolor;
+}
+
+.pub-copy blockquote p {
+  margin-bottom: 1.5mm;
+  font-weight: 650;
+}
+
+.pub-copy blockquote footer {
+  font-size: 8pt;
+  opacity: 0.7;
+}
+
+.pub-copy .pub-lead {
+  font-size: 9.8pt;
+  font-weight: 650;
+}
+
+.pub-copy .pub-small {
+  font-size: 8pt;
+  opacity: 0.75;
+}
+
+.pub-copy .pub-gap {
+  padding: 2.5mm 3mm;
+  border: 0.35mm dashed currentcolor;
+}
+
+.pub-copy .pub-prose h3 {
+  display: block;
+  margin: 3.5mm 0 1.2mm;
+  font-family: var(--font-display);
+  font-size: 10.4pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pub-copy .pub-prose > * + * {
+  margin-top: 0;
+}
+
+.pub-copy .pub-prose p:last-child,
+.pub-copy .pub-prose ul:last-child {
+  margin-bottom: 0;
+}
+
+.pub-copy .pub-notes {
+  margin-top: 1mm;
+  padding-top: 2mm;
+  border-top: 0.3mm solid currentcolor;
+}
+
+.pub-copy .pub-notes li {
+  font-size: 8.6pt;
+  font-weight: 400;
+}
+
+.pub-copy.is-evidence {
+  padding: 4mm;
+  background: rgb(255, 253, 247, 0.6);
+}
+
+.pub-copy.is-idea,
+.pub-copy.is-hypothesis,
+.pub-copy.is-test {
+  padding: 4mm;
+  border: 0.7mm solid currentcolor;
+}
+
+.pub-copy.is-idea p,
+.pub-copy.is-hypothesis p {
+  font-weight: 650;
+}
+
+.pub-copy.is-scenario {
+  padding: 5mm;
+  color: var(--offwhite);
+  background: var(--foreground);
+  break-inside: auto;
+}
+
+.pub-copy.is-scenario blockquote {
+  background: rgb(255, 253, 247, 0.12);
+}
+
+.pub-copy.is-scenario h4 {
+  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  text-transform: uppercase;
+}
+
+.pub-copy.is-scenario .pub-example + .pub-example {
+  margin-top: 4mm;
+  padding-top: 4mm;
+  border-top: 0.3mm solid rgb(255, 253, 247, 0.35);
+}
+
+.pub-outcome {
+  padding: 2.5mm 3mm;
+  background: rgb(255, 253, 247, 0.14);
+}
+
+.pub-question-box {
+  margin-top: 4mm;
+  padding-top: 3mm;
+  border-top: 0.4mm dashed currentcolor;
+}
+
+.pub-question-box h4 {
+  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  text-transform: uppercase;
+}
+
+.pub-copy .pub-soon {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.pub-draft {
+  padding: 0.5mm 2.2mm;
+  font-size: 6.2pt;
+  letter-spacing: 0.02em;
+  background: var(--yellow);
+  border: 0.3mm dashed currentcolor;
+  border-radius: 99px;
+}
+
+.pub-facts {
+  margin: 0 0 3mm;
+}
+
+.pub-facts > div {
+  margin-bottom: 2.6mm;
+}
+
+.pub-facts dt {
+  margin: 0 0 0.6mm;
+  font-size: 6.8pt;
+  opacity: 0.62;
+}
+
+.pub-facts dd {
+  margin: 0;
+  font-size: 9pt;
+  line-height: 1.35;
+}
+
+.pub-facts small {
+  display: block;
+  margin-top: 0.8mm;
+  font-size: 8.2pt;
+}
+
+.pub-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5mm;
+  margin: 0 0 2.8mm;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.pub-stats li {
+  padding: 3mm;
+  border: 0.4mm solid currentcolor;
+  break-inside: avoid;
+}
+
+.pub-stats strong {
+  display: block;
+  margin-bottom: 1mm;
+  font-family: var(--font-display);
+  font-size: 15pt;
+  line-height: 1.05;
+}
+
+.pub-stats span {
+  font-size: 8pt;
+  line-height: 1.3;
+}
+
+// Intro, area openers, back cover
+.pub-title {
+  margin: 0 0 8mm;
+  font-family: var(--font-display);
+  font-size: 30pt;
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.pub-statement {
+  margin: 8mm 0 0;
+  padding: 7mm;
+  color: var(--offwhite);
+  background: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pub-starts {
+  padding-left: 5mm;
+}
+
+.pub-group {
+  margin-top: 9mm;
+}
+
+.pub-group-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20pt;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pub-group-note {
+  margin: 2mm 0 5mm;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+
+.pub-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(rgb(255, 255, 255, 0.18), rgb(255, 255, 255, 0)),
+    var(--green);
+}
+
+.pub-back h2 {
+  margin: 0 0 9mm;
+  font-family: var(--font-display);
+  font-size: 40pt;
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.pub-back p:last-child {
+  max-width: 150mm;
+  margin: 0 0 14mm;
+  font-size: 12pt;
+  line-height: 1.4;
+}
+
+// Continuation page
+.pub-cont-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10mm;
+  margin-bottom: 10mm;
+  border-bottom: 0.8mm solid currentcolor;
+}
+
+.pub-cont-head h2 {
+  max-width: 130mm;
+  margin: 0 0 5mm;
+  font-family: var(--font-display);
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 0.96;
+  text-align: right;
+}
+// Pages that continue an area's list start without a title, so the label's rule runs the full width.
+.pub-area .pub-cont-head .pub-eyebrow {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.pub-cont-head .pub-eyebrow {
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.pub-area .pub-cont-head {
+  margin-bottom: 8mm;
+}
+
+.pub-diagram {
+  margin: 0 0 6mm;
+  zoom: 0.7;
+}
+
+.pub-diagram .evidence-stack-diagram {
+  margin: 0;
+}
+
+.pub-cols {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 6mm;
+  align-items: start;
+}
+
+.pub-col {
+  display: grid;
+  gap: 5mm;
+  align-content: start;
+  min-width: 0;
+}
+
+.pub-cont-grid {
+  margin-top: 6mm;
+}
+
+.pub-cont-intro {
+  margin-bottom: 6mm;
+}
+// A lone box on the headline page spans the width.
+.pub-grid > .pub-copy:only-child {
+  grid-column: 1 / -1;
+}
+
+// Print: the sheets are the pages.
+@page {
+  size: a4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .pub {
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .pub-toolbar {
+    display: none;
+  }
+
+  .pub-pages {
+    display: block;
+    margin: 0;
+  }
+
+  .pub-page {
+    box-shadow: none;
+    border: 0;
+  }
+
+  .pub-eyebrow,
+  .pub-copy h3,
+  .pub-cont-head h2 {
+    break-after: avoid;
+  }
+}

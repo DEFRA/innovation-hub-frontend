@@ -1,0 +1,430 @@
+// Styles used ONLY by the /styleguide route.
+// Everything is prefixed `sg-` so nothing here can collide with app/globals.css.
+// The page deliberately reuses real site classes (.experiment-card, .filter-chip,
+// .eyebrow ...) wherever it is demonstrating them, so the specimens stay truthful.
+
+.sg-page {
+  padding: 0 0 var(--space-2xl);
+}
+
+// --- page hero -------------------------------------------------------
+
+.sg-hero {
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem)
+    clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sg-hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  font-weight: 800;
+  line-height: 0.87;
+}
+
+.sg-hero p {
+  max-width: 620px;
+  margin: var(--space-lg) 0 0;
+  font-size: 1.24rem;
+  line-height: 1.45;
+}
+
+// Table of contents, rendered as the site's pill buttons.
+.sg-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+// --- section shell ---------------------------------------------------
+
+.sg-section {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.18fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3rem);
+  border-bottom: 1.5px solid rgb(23, 21, 19, 0.22);
+  scroll-margin-top: 5.5rem;
+}
+
+.sg-section > .section-number {
+  padding-left: 0;
+}
+
+.sg-section h2 {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  line-height: 0.95;
+}
+
+.sg-section h3 {
+  margin: var(--space-xl) 0 var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sg-section h3:first-of-type {
+  margin-top: var(--space-lg);
+}
+
+.sg-lede {
+  max-width: 760px;
+  margin: 0 0 var(--space-lg);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.sg-note {
+  max-width: 760px;
+  margin: var(--space-md) 0 0;
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--foreground);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+// --- colour swatches -------------------------------------------------
+
+.sg-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-md);
+}
+
+.sg-swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+// The chip itself shows the colour; text sits underneath on paper.
+.sg-swatch-chip {
+  height: 84px;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.sg-swatch-body {
+  padding: var(--space-sm);
+  background: var(--offwhite);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.sg-swatch-body strong {
+  display: block;
+  font-weight: 600;
+}
+
+.sg-swatch-body span {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+// Proof that foreground text is legible on every card colour.
+.sg-swatch-proof {
+  display: block;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1.5px solid rgb(23, 21, 19, 0.22);
+  color: var(--foreground);
+  text-transform: none;
+}
+
+// --- type specimens --------------------------------------------------
+
+.sg-specimen {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md) 0;
+  border-bottom: 1.5px solid rgb(23, 21, 19, 0.16);
+}
+
+.sg-specimen:last-child {
+  border-bottom: 0;
+}
+
+.sg-specimen-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.sg-specimen-sample {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+// --- spacing scale ---------------------------------------------------
+
+.sg-space-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-md);
+  align-items: center;
+  padding: 0.4rem 0;
+}
+
+.sg-space-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.sg-space-bar {
+  height: 20px;
+  background: var(--foreground);
+  border-radius: 2px;
+}
+
+// --- elevation -------------------------------------------------------
+
+.sg-elevation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+  padding-bottom: var(--space-md);
+}
+
+.sg-elevation-tile {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  padding: var(--space-sm);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.sg-shadow-1 {
+  box-shadow: var(--shadow-card);
+}
+
+.sg-shadow-2 {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.sg-shadow-3 {
+  box-shadow: 10px 10px 0 rgb(23, 21, 19, 0.24);
+}
+
+.sg-shadow-4 {
+  box-shadow: 18px 18px 0 rgb(23, 21, 19, 0.26);
+}
+
+// --- generic demo surface --------------------------------------------
+
+.sg-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-lg);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.sg-demo.is-inverted {
+  background: var(--foreground);
+  color: var(--offwhite);
+}
+
+// Card specimens need breathing room: cards lift and tilt on hover.
+.sg-card-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: clamp(1rem, 2.3vw, 2rem);
+  padding: var(--space-md) 0 var(--space-lg);
+}
+
+// --- illustration inventory ------------------------------------------
+
+.sg-illu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-md);
+}
+
+.sg-illu-tile {
+  padding: var(--space-sm);
+  background: var(--offwhite);
+  border: 1.5px solid var(--foreground);
+  border-radius: var(--radius-card);
+}
+
+.sg-illu-tile figcaption {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+// --- reference tables ------------------------------------------------
+
+.sg-table-wrap {
+  overflow-x: auto;
+}
+
+.sg-table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.sg-table caption {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.sg-table th,
+.sg-table td {
+  padding: 0.6rem 0.8rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1.5px solid rgb(23, 21, 19, 0.18);
+  line-height: 1.45;
+}
+
+.sg-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sg-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sg-table code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+// --- do / don't ------------------------------------------------------
+
+.sg-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+.sg-rule {
+  padding: var(--space-md);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+}
+
+.sg-rule p:first-child {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sg-rule p:last-child {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sg-rule.is-do {
+  background: var(--green);
+}
+
+.sg-rule.is-dont {
+  background: var(--coral);
+}
+
+// --- curated experiment page specimens -------------------------------
+
+.sg-curated-hero-demo {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 42rem;
+  padding: var(--space-xl) var(--space-lg);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.sg-curated-hero-title {
+  max-width: 10ch;
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+.sg-curated-panel {
+  max-width: 42rem;
+  padding: var(--space-lg);
+  background: var(--offwhite);
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.sg-curated-panel .smallest-card {
+  margin: 0;
+}
+
+.sg-curated-panel .evidence-narrative {
+  margin: 0;
+}
+
+.sg-curated-rules {
+  max-width: 760px;
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+}
+
+.sg-curated-rules li + li {
+  margin-top: 0.45rem;
+}
+
+// --- responsive ------------------------------------------------------
+
+@media (max-width: 900px) {
+  .sg-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .sg-space-row {
+    grid-template-columns: 5.5rem 1fr;
+  }
+}

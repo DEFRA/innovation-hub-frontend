@@ -7,6 +7,7 @@ describe('#application stylesheet build', () => {
   let outDir
   let css
   let assets
+  let pageSheets
 
   beforeAll(async () => {
     outDir = await mkdtemp(path.join(tmpdir(), 'stylesheet-build-'))
@@ -16,10 +17,22 @@ describe('#application stylesheet build', () => {
       build: { outDir, emptyOutDir: true }
     })
     assets = await readdir(path.join(outDir, 'assets'))
-    const stylesheet = assets.find(
-      (file) => file.startsWith('applicationCss-') && file.endsWith('.css')
-    )
-    css = await readFile(path.join(outDir, 'assets', stylesheet), 'utf8')
+    const read = (entry) =>
+      readFile(
+        path.join(
+          outDir,
+          'assets',
+          assets.find(
+            (file) => file.startsWith(`${entry}-`) && file.endsWith('.css')
+          )
+        ),
+        'utf8'
+      )
+    css = await read('applicationCss')
+    pageSheets = {
+      publication: await read('publicationCss'),
+      styleguide: await read('styleguideCss')
+    }
   })
 
   afterAll(async () => {
@@ -68,5 +81,30 @@ describe('#application stylesheet build', () => {
     expect(css.indexOf('.app-header{')).toBeLessThan(
       css.indexOf('.site-header.curated-header{')
     )
+  })
+
+  describe.each(['publication', 'styleguide'])(
+    "the %s page's own sheet",
+    (page) => {
+      test('is built, and loads nothing from elsewhere and inlines nothing', () => {
+        expect(pageSheets[page].length).toBeGreaterThan(0)
+        expect(pageSheets[page]).not.toMatch(/https?:|data:|govuk/)
+      })
+
+      test('holds no copy', () => {
+        const quoted = [
+          ...pageSheets[page].matchAll(/content:\s*("[^"]*"|'[^']*')/g)
+        ].map(([, value]) => value)
+
+        for (const value of quoted) {
+          expect(value).not.toMatch(/\p{L}/u)
+        }
+      })
+    }
+  )
+
+  test("keeps the publication's page rules out of the site's sheet", () => {
+    expect(pageSheets.publication).toContain('@page')
+    expect(css).not.toContain('@page')
   })
 })
