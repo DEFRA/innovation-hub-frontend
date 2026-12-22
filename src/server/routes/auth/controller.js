@@ -11,7 +11,8 @@ const redirectKey = 'signInRedirect'
 
 const service = 'frontend'
 
-const allowedRoles = [roles.reader, roles.admin]
+// Only readers may use this service; the admin role on its own is not enough
+const allowedRoles = [roles.reader]
 
 /**
  * Shown when sign-in cannot start or finish, with a link to try again that keeps the page the
@@ -56,8 +57,8 @@ export const signInController = {
 
 /**
  * The sign-in provider returns here, by redirect or, with form_post, by a form it posts, which
- * carries no CSRF token of ours: the library checks the sign-in state instead. A person with
- * neither role is refused and gets no session. Otherwise the session starts under a new session
+ * carries no CSRF token of ours: the library checks the sign-in state instead. A person without
+ * the reader role is refused and gets no session. Otherwise the session starts under a new session
  * ID, the backend records the sign-in, and the person goes back to the page they asked for.
  */
 export const callbackController = {

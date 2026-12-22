@@ -266,12 +266,22 @@ describe('#auth', () => {
       expect(response.result.credentials.email).toBe('reader@example.com')
     })
 
-    test('accepts an admin', async () => {
+    test('accepts a person with the reader and admin roles', async () => {
       const { cookie } = await signIn({
-        claims: { ...reader, roles: [roles.admin] }
+        claims: { ...reader, roles: [roles.reader, roles.admin] }
       })
 
       expect((await get('/test/whoami', cookie)).statusCode).toBe(200)
+    })
+
+    test('ends a session with only the admin role', async () => {
+      const { cookie } = await signIn({
+        claims: { ...reader, roles: [roles.admin] }
+      })
+      const response = await get('/test/whoami', cookie)
+
+      expect(response.statusCode).toBe(302)
+      expect(response.headers.location).toMatch(/^\/auth\/sign-in/)
     })
 
     test('ends a session older than the session lifetime', async () => {

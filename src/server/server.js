@@ -76,7 +76,9 @@ export async function createServer() {
     sessionRevocation,
     {
       plugin: auth,
-      options: { requiredRoles: [roles.reader, roles.admin] }
+      // Only readers may use this service; admins use the admin service, and need the reader
+      // role as well to use this one
+      options: { requiredRoles: [roles.reader] }
     },
     router // Register all the controllers/routes defined in src/server/router.js
   ])
