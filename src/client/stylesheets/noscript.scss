@@ -1,0 +1,14 @@
+// For a reader without JavaScript, linked inside <noscript> after the site's stylesheet: shows
+// what the scripts would reveal, laid out one part after another (spec 003 research R7)
+@use 'helpers/menu';
+
+@media (max-width: 620px) {
+  // The menu button needs a script, so the navigation is shown open instead
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  .site-header.curated-header nav {
+    @include menu.open-menu;
+  }
+}

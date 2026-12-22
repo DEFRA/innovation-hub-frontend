@@ -31,7 +31,8 @@ describe('#application stylesheet build', () => {
     css = await read('applicationCss')
     pageSheets = {
       publication: await read('publicationCss'),
-      styleguide: await read('styleguideCss')
+      styleguide: await read('styleguideCss'),
+      noscript: await read('noscriptCss')
     }
   })
 
@@ -83,7 +84,7 @@ describe('#application stylesheet build', () => {
     )
   })
 
-  describe.each(['publication', 'styleguide'])(
+  describe.each(['publication', 'styleguide', 'noscript'])(
     "the %s page's own sheet",
     (page) => {
       test('is built, and loads nothing from elsewhere and inlines nothing', () => {
@@ -106,5 +107,11 @@ describe('#application stylesheet build', () => {
   test("keeps the publication's page rules out of the site's sheet", () => {
     expect(pageSheets.publication).toContain('@page')
     expect(css).not.toContain('@page')
+  })
+
+  test('the noscript sheet shows the small-screen navigation open and hides its menu button', () => {
+    expect(pageSheets.noscript).toMatch(
+      /@media \(width<=620px\)\{\.mobile-menu-toggle\{display:none\}\.site-header\.curated-header nav\{[^}]*display:flex/
+    )
   })
 })

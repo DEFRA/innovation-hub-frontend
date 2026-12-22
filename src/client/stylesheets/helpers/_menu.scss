@@ -1,0 +1,11 @@
+// The small-screen navigation laid out as an open menu: the menu button opens it, and without
+// JavaScript the noscript sheet shows it this way from the start
+@mixin open-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-xs);
+  border-top: 1.5px solid var(--foreground);
+  max-height: 65dvh;
+  overflow-y: auto;
+}
