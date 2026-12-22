@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { build } from 'vite'
 
+import { allTokenClasses } from '#/server/common/helpers/style-tokens.js'
+
 describe('#application stylesheet build', () => {
   let outDir
   let css
@@ -113,5 +115,13 @@ describe('#application stylesheet build', () => {
     expect(pageSheets.noscript).toMatch(
       /@media \(width<=620px\)\{\.mobile-menu-toggle\{display:none\}\.site-header\.curated-header nav\{[^}]*display:flex/
     )
+  })
+
+  test('has a rule for every class the style tokens can name', () => {
+    const missing = allTokenClasses().filter(
+      (name) => !new RegExp(`\\.${name}\\{`).test(css)
+    )
+
+    expect(missing).toEqual([])
   })
 })

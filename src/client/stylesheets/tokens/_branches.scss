@@ -1,0 +1,10 @@
+@use 'sass:math';
+
+// The hub area's branch arrows: arrow i of n sits at the centre of its row, for up to eight rows
+@for $count from 1 through 8 {
+  @for $position from 1 through $count {
+    .hub-arrow.branch-#{$position}-of-#{$count} {
+      top: math.div(($position - 0.5) * 100%, $count);
+    }
+  }
+}

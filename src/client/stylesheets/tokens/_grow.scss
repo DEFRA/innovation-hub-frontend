@@ -1,0 +1,6 @@
+// A share of a bar, in whole counts: a segment with grow-12 takes 12 parts of the row
+@for $count from 1 through 40 {
+  .grow-#{$count} {
+    flex-grow: $count;
+  }
+}
