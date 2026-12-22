@@ -1,9 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-// HOMEPAGE · signpost to /inspired-by
-// One card link: the pitch on the left, three people's questions as speech bubbles on the
-// right, the other faces in a strip beneath. Echoes the yellow highlighter on /inspired-by.
-// ─────────────────────────────────────────────────────────────
-
 .stories-signpost {
   padding: clamp(3rem, 8vw, 6rem) var(--curated-gutter) 0;
 }
@@ -237,7 +231,6 @@
   }
 }
 
-// Compact progression for the agent-ready service idea.
 .agent-phases {
   margin: var(--space-lg) 0 0;
 }
@@ -356,7 +349,6 @@
   }
 }
 
-// Four or more phases (39) stack at every width, with the arrows pointing down, as on mobile.
 .agent-phases.is-stacked ol {
   grid-template-columns: 1fr;
 }
@@ -424,7 +416,6 @@
   line-height: 1.5;
 }
 
-// Supporting detail makes the agent evaluation steps understandable without technical shorthand.
 .example-diagram-node .example-step-detail {
   margin: var(--space-sm) 0 0;
   font-family: var(--font-body);

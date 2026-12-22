@@ -1,19 +1,9 @@
-// ─────────────────────────────────────────────────────────────
-// FROM IDEAS TO INVESTMENT · /investment and /investment/pipeline-check
-// A decision brief, built to be scanned before it is read: the funnel first, each chapter
-// opens with its takeaway, detail sits in disclosures, and a contents rail marks the place.
-// Ratings and recommendations are told apart with ink (filled, outlined, dashed), never with
-// colour: colour only tells canvases apart.
-// ─────────────────────────────────────────────────────────────
-
-// Shared with the pipeline check page
 .investment-hero .area-hero-crumbs span {
   font-family: var(--font-mono);
   font-weight: 500;
   text-transform: uppercase;
 }
 
-// Pipeline check: title only — no hero copy column; let the long headline breathe.
 .investment-hero.is-solo-title {
   grid-template-columns: 1fr;
   align-items: start;
@@ -481,7 +471,6 @@
   line-height: 1.5;
 }
 
-// Why Defra must modernise: five forces as a ruled, numbered strip (an editorial list, not tags).
 .inv-drivers {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -704,7 +693,6 @@
   font-size: 1.3rem;
 }
 
-// 03: a vertical path through the screening.
 .inv-flow {
   display: grid;
   margin: 0;
@@ -799,7 +787,6 @@
   border-radius: 999px;
 }
 
-// 04: one bar for all 36, then reasons as rows.
 .inv-split-bar {
   display: grid;
   gap: var(--space-sm);
@@ -840,7 +827,6 @@
   background: var(--foreground);
 }
 
-// Mirrors .inv-bar's segments (same grow, minimum width and borders) so the box sits exactly under "Kept".
 .inv-bar-step {
   display: flex;
   margin-top: calc(-1 * var(--space-sm));
@@ -1075,7 +1061,6 @@
   background: var(--foreground);
 }
 
-// 05: the canvases as a ruled ledger. One row each: name, the idea, where it landed. A row opens to its detail.
 .inv-ledger-head,
 .inv-ledger-row > summary {
   display: grid;
@@ -1324,7 +1309,6 @@
   text-transform: uppercase;
 }
 
-// S E R D in four cells; D, the other axis, inverted.
 .inv-scores {
   display: inline-flex;
   overflow: hidden;
@@ -1356,7 +1340,6 @@
   font-weight: 500;
 }
 
-// 07: tiers A to D, each idea a compact row with its team behind a disclosure.
 .inv-tiers {
   display: grid;
   gap: var(--space-xl);
@@ -1825,7 +1808,6 @@ a.investment-rating:focus-visible {
   font-size: 0.82rem;
 }
 
-// Pipeline check page
 .investment-pipeline-summary {
   display: grid;
   gap: var(--space-md);
@@ -1866,7 +1848,6 @@ a.investment-rating:focus-visible {
   max-width: 60rem;
 }
 
-// Pipeline check index, after the ddts-pipeline-validation table: one table per pack area, a row opens to its finding.
 .pt {
   padding-top: clamp(2rem, 4vw, 3rem);
 }

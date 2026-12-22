@@ -160,7 +160,6 @@ main:focus {
   padding: clamp(3rem, 8vw, 7rem) var(--curated-gutter);
 }
 
-// Slightly less top padding so "Read this first" sits closer to the hero
 .curated-briefing {
   padding-top: clamp(2rem, 5vw, 4rem);
 }
@@ -897,19 +896,18 @@ main:focus {
   width: 100%;
 }
 
-// Investigation: one reusable mechanism feeding three equally weighted questions.
-.area-any-investigation .area-hero h1 {
+.look-hero-large-narrow-title .area-hero h1 {
   line-height: 0.94;
   max-width: 14ch;
   font-size: clamp(3.4rem, 7vw, 6.5rem);
 }
 
-.area-any-investigation .area-hero-copy p {
+.look-hero-large-narrow-title .area-hero-copy p {
   max-width: 42ch;
   line-height: 1.6;
 }
 
-.area-any-investigation .area-composition {
+.look-hero-large-narrow-title .area-composition {
   padding-block: clamp(2.5rem, 5vw, 5rem);
 }
 
@@ -1111,7 +1109,6 @@ main:focus {
   transform: translateY(-50%);
 }
 
-// Branch arrows get their `top` inline from the number of flavours; the stack arrow is for one column.
 .hub-arrow.is-stack {
   display: none;
 }
@@ -1130,18 +1127,17 @@ main:focus {
   }
 }
 
-// Policy stages retain the printed-deck palette and the sequence diagram's yellow stitch.
-.area-policy-before-commitment .area-hero h1 {
+.look-hero-large-wide-copy .area-hero h1 {
   line-height: 0.94;
   font-size: clamp(3.4rem, 7vw, 6.5rem);
 }
 
-.area-policy-before-commitment .area-hero-copy p {
+.look-hero-large-wide-copy .area-hero-copy p {
   max-width: 58ch;
   line-height: 1.6;
 }
 
-.area-policy-before-commitment .area-composition {
+.look-hero-large-wide-copy .area-composition {
   padding-block: clamp(2.5rem, 5vw, 5rem);
 }
 
@@ -1274,7 +1270,6 @@ main:focus {
   transform: translateX(-50%);
 }
 
-// stretch = all three cards share the tallest one’s height
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1304,7 +1299,6 @@ main:focus {
   box-shadow: var(--shadow-card-hover);
 }
 
-// flex column + margin-top:auto on .stage-action keeps the CTA aligned across cards
 .stage-card-main {
   display: flex;
   flex: 1;
@@ -1397,7 +1391,6 @@ main:focus {
   transform: none;
 }
 
-// Hidden for now — stage 3 “Two ways to answer” (Sandbox / Simulation alternatives)
 .nested-alternatives {
   display: none;
   padding: clamp(1.25rem, 2vw, 2rem);
@@ -1477,7 +1470,6 @@ main:focus {
   }
 }
 
-// Four stages don't fit side by side on mid-width screens: show them two by two, without the line.
 @media (max-width: 1300px) and (min-width: 901px) {
   .stage-map-line {
     display: none;
@@ -1512,20 +1504,17 @@ main:focus {
 }
 
 // Themed areas: readable categories and a clear hierarchy of ideas.
-.area-brilliant-basics .area-hero h1,
-.area-ddts-modernisation .area-hero h1 {
+.look-hero-large .area-hero h1 {
   line-height: 0.94;
   font-size: clamp(3.4rem, 7vw, 6.5rem);
 }
 
-.area-brilliant-basics .area-hero-copy p,
-.area-ddts-modernisation .area-hero-copy p {
+.look-hero-large .area-hero-copy p {
   max-width: 42ch;
   line-height: 1.6;
 }
 
-.area-brilliant-basics .area-composition,
-.area-ddts-modernisation .area-composition {
+.look-hero-large .area-composition {
   padding-block: clamp(2.5rem, 5vw, 5rem);
 }
 
@@ -1597,7 +1586,6 @@ main:focus {
   align-items: start;
 }
 
-// The single group of DDTS modernisation has nothing above it to divide from, so no top rule.
 .basics-group.is-unnumbered {
   border-top: 0;
 }
@@ -1863,7 +1851,6 @@ a.basics-card:focus-visible .status-stamp-tip {
   }
 }
 
-// Wild cards: two inspiration pieces, dealt like loose cards rather than ranked options.
 .wild-grid {
   --wild-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: grid;
@@ -2176,67 +2163,36 @@ a.basics-card:focus-visible .status-stamp-tip {
   padding: var(--space-xl);
 }
 
-// Information architecture, Service passport, Architecture as code, Self-serve data and Waste Observatory: their drawings reach the top-right corner, so drop them below the big number.
-:is(
-    .experiment-information-architecture,
-    .experiment-service-passport,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-waste-observatory
-  )
-  .curated-detail-mark
-  .line-illustration {
+.look-drawing-below-number .curated-detail-mark .line-illustration {
   padding: clamp(4.5rem, 8vw, 7rem) var(--space-xl) var(--space-md);
 }
 
-// Keep the agent, statement-of-work, policy response and security drawings and experiment number in separate rows at every viewport.
-:is(
-    .experiment-ready-for-the-agents,
-    .experiment-agreed-outcomes-to-statements-of-work,
-    .experiment-policy-response-assistant,
-    .experiment-offensive-agent-readiness-assessment
-  )
-  .curated-detail-mark {
+.look-drawing-own-row .curated-detail-mark {
   display: flex;
   flex-direction: column;
 }
 
-:is(
-    .experiment-ready-for-the-agents,
-    .experiment-agreed-outcomes-to-statements-of-work,
-    .experiment-policy-response-assistant,
-    .experiment-offensive-agent-readiness-assessment
-  )
-  .curated-detail-mark
-  > span {
+.look-drawing-own-row .curated-detail-mark > span {
   position: static;
   align-self: flex-end;
   margin: var(--space-md) var(--space-lg) 0;
   line-height: 1;
 }
 
-:is(
-    .experiment-ready-for-the-agents,
-    .experiment-agreed-outcomes-to-statements-of-work,
-    .experiment-policy-response-assistant,
-    .experiment-offensive-agent-readiness-assessment
-  )
-  .curated-detail-mark
-  .line-illustration {
+.look-drawing-own-row .curated-detail-mark .line-illustration {
   height: auto;
   min-height: 0;
   padding: var(--space-md) var(--space-xl) var(--space-xl);
 }
 
 // Long display title: keep lines inside the text column so the mark card does not cover the wording
-.experiment-agreed-outcomes-to-statements-of-work .curated-detail-heading h1,
-.experiment-offensive-agent-readiness-assessment .curated-detail-heading h1 {
+.look-long-title .curated-detail-heading h1 {
   font-size: clamp(3rem, 6.5vw, 6.5rem);
   line-height: 0.88;
   letter-spacing: -0.05em;
 }
 
-.experiment-agreed-outcomes-to-statements-of-work .curated-detail-mark {
+.look-mark-upright .curated-detail-mark {
   transform: none;
 }
 
@@ -2366,7 +2322,6 @@ a.basics-card:focus-visible .status-stamp-tip {
   }
 }
 
-// Accordions (section 02 and "More about this experiment"): one shared shape, cyan when open.
 .curated-evidence details,
 .curated-explore {
   overflow: hidden;
@@ -2495,7 +2450,6 @@ summary:hover .accordion-icon {
   border-radius: 999px;
 }
 
-// Section 02 body: the "who" answers the section heading, so it leads; quotes support it.
 .evidence-body {
   padding: clamp(1.5rem, 3vw, 2.4rem);
 }
@@ -2510,7 +2464,6 @@ summary:hover .accordion-icon {
   line-height: 1.2;
 }
 
-// No gap under the lead when there are no quotes after it (e.g. experiment 28).
 .evidence-who:last-child {
   margin-bottom: 0;
 }
@@ -2752,7 +2705,6 @@ summary:hover .accordion-icon {
   border-radius: var(--radius-card);
 }
 
-// Size figures to their own card (cqi = % of card width) so "10,487" can't overflow.
 .value-stats strong {
   display: block;
   margin-bottom: var(--space-lg);
@@ -2891,7 +2843,6 @@ summary:hover .accordion-icon {
   color: inherit;
 }
 
-// Arrows sit behind the next node where they meet (z-index 0 inside the node’s stacking context)
 .example-diagram-node i {
   position: absolute;
   right: 50%;
@@ -2956,12 +2907,10 @@ summary:hover .accordion-icon {
   margin-top: var(--space-xl);
 }
 
-// Inquiry Engine (03): the animation sits under its diagram, so it spans the same width.
 .has-inquiry-stack .example-video-frame {
   width: 100%;
 }
 
-// 03, 14 and 39: videos inside the example area span its full width; the area's grid gap spaces them.
 .is-policy-example .example-video-frame {
   width: 100%;
   margin-block: 0;
@@ -2972,7 +2921,6 @@ summary:hover .accordion-icon {
   margin-top: var(--space-md);
 }
 
-// 10: the video opens the card, above the text, so drop the top margin; the grid gap spaces the text below.
 .scenario-section .example-narrative > .example-video-frame:first-child {
   margin-top: 0;
 }
@@ -3120,137 +3068,50 @@ summary:hover .accordion-icon {
   flex: 1;
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body {
+.look-flip-two-columns .flip-front .flip-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md) var(--space-xl);
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > strong {
+.look-flip-two-columns .flip-front .flip-body > strong {
   grid-column: 1 / -1;
   max-width: 28ch;
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > h3 {
+.look-flip-two-columns .flip-front .flip-body > h3 {
   margin: var(--space-md) 0 0;
   padding-top: var(--space-md);
   border-top: 1.5px solid var(--foreground);
   font: 700 clamp(1.25rem, 2vw, 1.6rem) / 1.15 var(--font-display);
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > h3:nth-of-type(1),
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > ul:nth-of-type(1) {
+.look-flip-two-columns .flip-front .flip-body > h3:nth-of-type(1),
+.look-flip-two-columns .flip-front .flip-body > ul:nth-of-type(1) {
   grid-column: 1;
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > h3:nth-of-type(2),
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > ul:nth-of-type(2) {
+.look-flip-two-columns .flip-front .flip-body > h3:nth-of-type(2),
+.look-flip-two-columns .flip-front .flip-body > ul:nth-of-type(2) {
   grid-column: 2;
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > h3 {
+.look-flip-two-columns .flip-front .flip-body > h3 {
   grid-row: 2;
 }
 
-:is(
-    .experiment-delivery-framework,
-    .experiment-architecture-as-code,
-    .experiment-self-serve-data-capabilities,
-    .experiment-citizen-science-data-partnership,
-    .experiment-charity-hackathon-with-discovery
-  )
-  .flip-front
-  .flip-body
-  > ul {
+.look-flip-two-columns .flip-front .flip-body > ul {
   grid-row: 3;
   margin-top: 0;
   align-content: start;
 }
 
-// Self-serve data adds a third, full-width "What to look for" block under the two experiments.
-.experiment-self-serve-data-capabilities
-  .flip-front
-  .flip-body
-  > h3:nth-of-type(3) {
+.look-flip-third-block .flip-front .flip-body > h3:nth-of-type(3) {
   grid-column: 1 / -1;
   grid-row: 4;
 }
 
-.experiment-self-serve-data-capabilities
-  .flip-front
-  .flip-body
-  > ul:nth-of-type(3) {
+.look-flip-third-block .flip-front .flip-body > ul:nth-of-type(3) {
   grid-column: 1 / -1;
   grid-row: 5;
 }
@@ -3411,46 +3272,17 @@ summary:hover .accordion-icon {
     display: none;
   }
 
-  :is(
-      .experiment-delivery-framework,
-      .experiment-architecture-as-code,
-      .experiment-self-serve-data-capabilities,
-      .experiment-citizen-science-data-partnership,
-      .experiment-charity-hackathon-with-discovery
-    )
-    .flip-front
-    .flip-body {
+  .look-flip-two-columns .flip-front .flip-body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  :is(
-      .experiment-delivery-framework,
-      .experiment-architecture-as-code,
-      .experiment-self-serve-data-capabilities,
-      .experiment-citizen-science-data-partnership,
-      .experiment-charity-hackathon-with-discovery
-    )
-    .flip-front
-    .flip-body
-    > h3,
-  :is(
-      .experiment-delivery-framework,
-      .experiment-architecture-as-code,
-      .experiment-self-serve-data-capabilities,
-      .experiment-citizen-science-data-partnership,
-      .experiment-charity-hackathon-with-discovery
-    )
-    .flip-front
-    .flip-body
-    > ul {
+  .look-flip-two-columns .flip-front .flip-body > h3,
+  .look-flip-two-columns .flip-front .flip-body > ul {
     grid-column: 1;
     grid-row: auto;
   }
 
-  .experiment-self-serve-data-capabilities
-    .flip-front
-    .flip-body
-    > :is(h3, ul):nth-of-type(3) {
+  .look-flip-third-block .flip-front .flip-body > :is(h3, ul):nth-of-type(3) {
     grid-column: 1;
     grid-row: auto;
   }
@@ -3608,7 +3440,6 @@ summary:hover .accordion-icon {
   color: var(--foreground);
 }
 
-// Brilliant basics pages show evidence bullets and quotes together; give the quotes room.
 .evidence-narrative + .evidence-quotes {
   margin-top: var(--space-xl);
 }
@@ -3685,8 +3516,6 @@ summary:hover .accordion-icon {
   color: var(--muted);
 }
 
-// ---- Brilliant basics pages: main's content in the curated template ----
-
 // Drafted content, visible until approved: yellow pill with a dashed rule so it reads as provisional.
 .draft-tag {
   display: inline-block;
@@ -3753,19 +3582,18 @@ summary:hover .accordion-icon {
   margin-top: 0.35rem;
 }
 
-// Delivery Framework: the five step-changes are the content, so the list reads at body size, not as a footnote.
-.experiment-delivery-framework .idea-statement .idea-note {
+.look-note-at-body-size .idea-statement .idea-note {
   max-width: 60ch;
   font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.55;
   color: var(--foreground);
 }
 
-.experiment-delivery-framework .idea-statement .idea-note li + li {
+.look-note-at-body-size .idea-statement .idea-note li + li {
   margin-top: var(--space-sm);
 }
 
-.experiment-delivery-framework .idea-statement .idea-note strong {
+.look-note-at-body-size .idea-statement .idea-note strong {
   font-weight: 700;
 }
 
@@ -3814,7 +3642,6 @@ summary:hover .accordion-icon {
   line-height: 1.5;
 }
 
-// main's evidence paragraph under the "who" lead.
 .evidence-body > .evidence-narrative {
   padding-top: var(--space-lg);
 }
@@ -4053,8 +3880,6 @@ summary:hover .accordion-icon {
   color: inherit;
 }
 
-// Read this first: four cards across only on wide screens. On 12-14 inch laptops and tablets
-// they were about 270px wide and taller than the screen, so show them as a 2 x 2 grid.
 @media (max-width: 1520px) {
   .curated-briefing-grid article {
     grid-column: span 6;
@@ -4468,7 +4293,6 @@ summary:hover .accordion-icon {
     margin-left: 0;
   }
 
-  // Sized so a 12-letter word ("Personalised", "Architecture") fits a phone; hyphens are the safety net.
   .curated-detail-heading h1 {
     font-size: clamp(2.5rem, 12.5vw, 6rem);
     hyphens: auto;
@@ -6034,9 +5858,6 @@ button {
   pointer-events: none;
 }
 
-// A curated header that slides away while reading down (used on /inspired-by). It eases back in
-// over 320ms when the reader scrolls up, and leaves a little faster than it arrives. Keyboard
-// focus inside it always brings it back.
 .site-header.curated-header.hides-on-scroll {
   // Sticky on phones too (other curated headers scroll away there), like .detail-header.
   position: sticky;
@@ -6292,7 +6113,6 @@ button {
   fill: var(--foreground);
 }
 
-// Evidence Thread example: foundation → graph → Inquiry Engine → answers
 .evidence-stack-diagram {
   margin: 0 0 var(--space-xl);
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -6546,7 +6366,6 @@ button {
   margin-top: var(--space-lg);
 }
 
-// Domain examples: same “What this could look like” label as the policy mapper scene
 .curated-scenario .example-scene-label {
   display: block;
   width: fit-content;
@@ -6568,7 +6387,6 @@ button {
   margin-top: var(--space-md);
 }
 
-// Evidence Thread: diagram card and domain-example card sit as siblings
 .curated-scenario .scenario-section.has-stack-diagram {
   display: grid;
   gap: var(--space-xl);
@@ -6608,7 +6426,6 @@ button {
   }
 }
 
-// Inquiry Engine: five source chips, capability dimensions, four question branches
 .inquiry-stack-sources {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
@@ -6701,12 +6518,11 @@ button {
   box-shadow: var(--shadow-card);
 }
 
-// Assembly line (industrialised API and UI creation): numbered steps on the same stack
 .assembly-line-diagram {
   background: var(--cyan);
 }
 
-.experiment-industrialised-api-creation .assembly-line-diagram {
+.look-green-assembly-line .assembly-line-diagram {
   background: var(--green);
 }
 
@@ -7247,7 +7063,6 @@ button {
   opacity: 1;
 }
 
-// Narrated video (39): browser controls, full opacity so the burned-in captions stay crisp.
 .example-video-frame.is-narrated .example-video {
   opacity: 1;
   background: var(--foreground);
@@ -7296,8 +7111,7 @@ button {
   list-style: none;
 }
 
-// Self-serve data: the "What this changes" list matches the cream blockquote panels used elsewhere.
-.experiment-self-serve-data-capabilities
+.look-cream-changes-list
   .scenario-section
   .scenario-card
   .example-narrative
@@ -7987,7 +7801,6 @@ button {
   }
 }
 
-// Assessment / investment field guide
 .assess-page {
   --assess-pad: clamp(1rem, 4vw, 3rem);
 }
@@ -9075,7 +8888,6 @@ button {
   }
 }
 
-// Assessment by delivery model
 .team-assess-page {
   --team-pad: clamp(1rem, 4vw, 3rem);
 }
@@ -9545,7 +9357,6 @@ button {
   }
 }
 
-// Assessment by primary transformation mission
 .mission-page {
   --mission-pad: clamp(1rem, 4vw, 3rem);
 }
@@ -10008,7 +9819,6 @@ button {
   }
 }
 
-// Experiment themes
 .theme-page {
   --theme-pad: clamp(1rem, 4vw, 3rem);
 }
@@ -10328,7 +10138,6 @@ button {
   }
 }
 
-// Experiments by people
 .persona-page {
   --persona-pad: clamp(1rem, 4vw, 3rem);
 }
@@ -11022,38 +10831,26 @@ button {
   }
 }
 
-// Focused refinements for the restored main-branch examples.
-.experiment-evidence-thread .curated-detail-heading h1 {
+.look-feature-title .curated-detail-heading h1 {
   font-size: clamp(3.4rem, 7vw, 7rem);
   line-height: 0.94;
   letter-spacing: -0.04em;
 }
 
-.experiment-evidence-thread .curated-role-note {
+.look-feature-title .curated-role-note {
   max-width: 48ch;
   line-height: 1.6;
 }
 
-.experiment-evidence-thread .detail-crumbs {
+.look-feature-title .detail-crumbs {
   font-size: 0.8125rem;
 }
 
-.experiment-evidence-thread .curated-detail-mark {
+.look-feature-title .curated-detail-mark {
   transform: none;
 }
 
-.experiment-evidence-thread
-  .curated-scenario
-  .domain-selector
-  button:focus-visible,
-.experiment-organisational-memory
-  .curated-scenario
-  .domain-selector
-  button:focus-visible,
-.experiment-policy-impact-mapper
-  .curated-scenario
-  .domain-selector
-  button:focus-visible {
+.look-scenario-focus .curated-scenario .domain-selector button:focus-visible {
   outline: 3px solid var(--foreground);
   outline-offset: 4px;
 }
@@ -11083,10 +10880,7 @@ button {
   padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-// Information architecture lives on the yellow basics wash; match the policy mapper’s cyan diagram plate
-.experiment-information-architecture
-  .is-policy-example
-  .example-system-diagram {
+.look-cyan-system-diagram .is-policy-example .example-system-diagram {
   background: var(--cyan);
 }
 
@@ -11213,7 +11007,6 @@ button {
   color: var(--offwhite);
 }
 
-// Inquiry Engine: tabs sit between the shared diagram and the scene
 .is-policy-example .domain-selector.is-after-diagram {
   margin: var(--space-xl) 0 0;
 }
@@ -11223,9 +11016,8 @@ button {
   margin-top: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .experiment-evidence-thread .curated-detail-body *,
-  .experiment-organisational-memory .curated-scenario *,
-  .experiment-policy-impact-mapper .curated-scenario * {
+  .look-still-body .curated-detail-body *,
+  .look-still-scenario .curated-scenario * {
     animation: none !important;
     transition: none !important;
   }
@@ -11260,7 +11052,6 @@ button {
   line-height: 1.6;
 }
 
-// With no "where" pill the note is the answer itself, so it reads at the same size as the other rows.
 .curated-detail .value-panel dd.is-note-only small {
   margin-top: 0;
   font-size: inherit;
@@ -11341,7 +11132,6 @@ button {
   text-transform: none;
 }
 
-// Shared "How to test it and what to watch for" panel (first designed on Synthetic policy lab).
 .curated-detail .curated-explore p {
   max-width: 60ch;
   color: var(--foreground);

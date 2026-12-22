@@ -11,7 +11,6 @@ h4 {
   overflow-wrap: break-word;
 }
 
-// The assess heroes' 4.2rem floor is wider than a 320px screen for words like "experiments."
 @media (max-width: 480px) {
   .team-assess-hero h1,
   .mission-hero h1,
@@ -43,7 +42,6 @@ h4 {
   overflow-wrap: anywhere;
 }
 
-// /assess: the badge wraps under the heading on narrow screens instead of overflowing.
 .assess-hero-heading {
   flex-wrap: wrap;
 }
@@ -71,12 +69,10 @@ h4 {
   }
 }
 
-// /area/connected-record: relationship labels stay inside the map at 200% text.
 .sequence-connector span {
   max-width: min(17rem, calc(50% - 2rem));
 }
 
-// /assess expanded rows: let the copy and the three signals wrap rather than overflow.
 .assessment-row-body {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
@@ -90,8 +86,6 @@ h4 {
   overflow-wrap: anywhere;
 }
 
-// /assess gates: each meaning is always shown. It used to appear only on hover, which keyboard
-// and touch users can't do (WCAG 2.1.1). Hover still inverts the tile.
 .assessment-gates li p {
   opacity: 1;
   transform: none;
