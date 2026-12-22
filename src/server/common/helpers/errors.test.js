@@ -3,6 +3,7 @@ import { vi } from 'vitest'
 import { catchAll } from './errors.js'
 import { createServer } from '../../server.js'
 import { statusCodes } from '../constants/status-codes.js'
+import { signedIn } from '#/test-helpers/auth.js'
 
 describe('#errors', () => {
   let server
@@ -19,7 +20,9 @@ describe('#errors', () => {
   test('Should provide expected Not Found page', async () => {
     const { result, statusCode } = await server.inject({
       method: 'GET',
-      url: '/non-existent-path'
+      // Not an address the content could hold, so no route answers it
+      url: '/non-existent-path.html',
+      auth: signedIn()
     })
 
     expect(result).toEqual(

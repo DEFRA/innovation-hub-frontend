@@ -23,7 +23,7 @@ describe('#contentSecurityPolicy', () => {
   test.each([
     ['a page', '/', 200, signedIn()],
     ['the sign-in redirect', '/', 302],
-    ['an unknown page', '/not-a-page', 404]
+    ['an unknown page', '/not-a-page.html', 404, signedIn()]
   ])('sets the strict policy on %s', async (_name, url, statusCode, auth) => {
     const response = await server.inject({ method: 'GET', url, auth })
     const policy = response.headers['content-security-policy']
