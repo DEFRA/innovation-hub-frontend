@@ -9,6 +9,8 @@
     <link href="{{ getAssetPath('src/client/stylesheets/application.scss') }}" rel="stylesheet">
     {# A page's own stylesheet, after the site's, as the publication and the style guide need #}
     {% block stylesheets %}{% endblock %}
+    {# Lays out the page for a reader without JavaScript: what scripts would reveal, shown #}
+    <noscript><link href="{{ getAssetPath('src/client/stylesheets/noscript.scss') }}" rel="stylesheet"></noscript>
   </head>
   <body>
     <a href="#main-content" class="app-skip-link">Skip to main content</a>

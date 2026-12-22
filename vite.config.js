@@ -22,7 +22,9 @@ export default defineConfig({
         // The publication and the style guide each load their own sheet after the site's: they
         // set @page and html rules no other page should have
         publicationCss: 'src/client/stylesheets/publication.scss',
-        styleguideCss: 'src/client/stylesheets/styleguide.scss'
+        styleguideCss: 'src/client/stylesheets/styleguide.scss',
+        // Linked inside <noscript>: lays out what scripts would otherwise reveal
+        noscriptCss: 'src/client/stylesheets/noscript.scss'
       }
     },
     sourcemap: true

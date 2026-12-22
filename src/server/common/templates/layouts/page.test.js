@@ -17,10 +17,17 @@ const stylesheets = (html) =>
   )
 
 describe('#page layout', () => {
-  test("links only the site's stylesheet by default", () => {
+  test("links the site's stylesheet, and the noscript sheet last", () => {
     expect(stylesheets(render(''))).toEqual([
-      '/public/src/client/stylesheets/application.scss'
+      '/public/src/client/stylesheets/application.scss',
+      '/public/src/client/stylesheets/noscript.scss'
     ])
+  })
+
+  test('links the noscript sheet inside <noscript>, so only readers without JavaScript load it', () => {
+    expect(render('')).toContain(
+      '<noscript><link href="/public/src/client/stylesheets/noscript.scss" rel="stylesheet"></noscript>'
+    )
   })
 
   test("links a page's own stylesheet after the site's", () => {
@@ -30,7 +37,8 @@ describe('#page layout', () => {
 
     expect(stylesheets(html)).toEqual([
       '/public/src/client/stylesheets/application.scss',
-      '/public/src/client/stylesheets/publication.scss'
+      '/public/src/client/stylesheets/publication.scss',
+      '/public/src/client/stylesheets/noscript.scss'
     ])
   })
 })

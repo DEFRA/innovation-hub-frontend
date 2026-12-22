@@ -1,3 +1,5 @@
+@use 'helpers/menu';
+
 // ─────────────────────────────────────────────────────────────
 // CURATED PACK · editorial decision maps
 // ─────────────────────────────────────────────────────────────
@@ -129,13 +131,7 @@
   }
 
   .site-header.curated-header nav[data-open='true'] {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    padding-block: var(--space-xs);
-    border-top: 1.5px solid var(--foreground);
-    max-height: 65dvh;
-    overflow-y: auto;
+    @include menu.open-menu;
   }
 
   .site-header.curated-header nav a {
