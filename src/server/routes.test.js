@@ -22,7 +22,7 @@ const openRoutes = [
 const sampleUrl = (path) =>
   path
     .replace('{file*}', 'made-up.js')
-    .replace('{key*}', 'fixtures/sample.jpg')
+    .replace('{name}', `${'a'.repeat(64)}.jpg`)
     .replace(/\{\w+\*?\}/g, 'made-up')
 
 describe('every route', () => {
