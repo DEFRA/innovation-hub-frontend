@@ -118,7 +118,7 @@ describe('#auth routes', () => {
     expect((await home(cookie)).statusCode).toBe(200)
   })
 
-  test('an admin is signed in too', async () => {
+  test('a person with the reader and admin roles is signed in too', async () => {
     oidc.callback.mockResolvedValue(tokensFor([roles.reader, roles.admin]))
     const { cookie } = await signIn('/')
 
@@ -165,7 +165,8 @@ describe('#auth routes', () => {
 
   test.each([
     ['no roles', []],
-    ['another role', ['Other.Role']]
+    ['another role', ['Other.Role']],
+    ['only the admin role', [roles.admin]]
   ])(
     'a person with %s is sent to access-refused, with no session',
     async (_name, tokenRoles) => {
