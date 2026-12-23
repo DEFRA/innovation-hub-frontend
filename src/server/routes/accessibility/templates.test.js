@@ -15,10 +15,10 @@ vi.mock('#/server/common/helpers/backend-client.js', () => ({
   getBackendClient: vi.fn()
 }))
 
-// Made-up copy, worded after the GOV.UK model statement
+// Made-up copy, laid out as the GOV.UK model statement is
 const text = {
   metaTitle: 'Accessibility statement / Made-up pack',
-  metaDescription: 'Accessibility statement for the {{siteName}} website.',
+  metaDescription: 'Made-up statement for {{siteName}}.',
   eyebrow: 'Accessibility',
   title: 'Accessibility statement for {{siteName}}',
   howAccessibleHeading: 'How accessible this website is',
@@ -27,26 +27,26 @@ const text = {
   notYetTestedIntro: 'We have not yet tested:',
   feedbackHeading: 'Feedback and contact information',
   feedbackText: 'Email {{contactEmail}}. We reply in {{responseDays}} days.',
-  reportingHeading: 'Reporting accessibility problems with this website',
+  reportingHeading: 'Made-up reporting heading',
   reportingText: 'Contact {{contactEmail}}.',
   enforcementHeading: 'Enforcement procedure',
-  technicalHeading: 'Technical information about this website’s accessibility',
+  technicalHeading: 'Made-up technical heading',
   technicalText: '{{organisation}} is committed to made-up access.',
   complianceHeading: 'Compliance status',
   complianceFull: 'Made-up fully compliant.',
   compliancePartial: 'Made-up partially compliant.',
   nonAccessibleHeading: 'Non-accessible content',
   nonAccessibleIntro: 'The made-up content below fails.',
-  nonComplianceHeading: 'Non-compliance with the accessibility regulations',
+  nonComplianceHeading: 'Made-up non-compliance heading',
   nonComplianceItem:
     '{{issue}} This fails criterion {{criterion}}. Fixed by {{fixBy}}.',
-  improvingHeading: 'What we’re doing to improve accessibility',
+  improvingHeading: 'Made-up improving heading',
   improvingText: 'Before the next review we plan to complete {{notYetTested}}.',
   notYetTestedJoin: ', and ',
-  preparationHeading: 'Preparation of this accessibility statement',
+  preparationHeading: 'Made-up preparation heading',
   preparedText: 'Prepared on {{preparedOn}}, reviewed on {{lastReviewedOn}}.',
   testedText: 'Tested on {{lastTestedOn}} by {{testedBy}}.',
-  testingMethodText: 'We tested all {{pagesTested}} pages, using {{tools}}:',
+  testingMethodText: 'Made-up testing of {{pagesTested}} pages with {{tools}}:',
   toolsJoin: ' and '
 }
 
@@ -146,7 +146,7 @@ describe('/accessibility', () => {
     expect($('main').attr('class')).toBe('statement')
     expect($('h1').text()).toBe('Accessibility statement for Made-up pack')
     expect($('meta[name="description"]').attr('content')).toBe(
-      'Accessibility statement for the Made-up pack website.'
+      'Made-up statement for Made-up pack.'
     )
     expect(
       $('main h2')
@@ -155,11 +155,11 @@ describe('/accessibility', () => {
     ).toEqual([
       'How accessible this website is',
       'Feedback and contact information',
-      'Reporting accessibility problems with this website',
+      'Made-up reporting heading',
       'Enforcement procedure',
-      'Technical information about this website’s accessibility',
-      'What we’re doing to improve accessibility',
-      'Preparation of this accessibility statement'
+      'Made-up technical heading',
+      'Made-up improving heading',
+      'Made-up preparation heading'
     ])
     expect($('main h3').first().text()).toBe('Compliance status')
     expect(
@@ -180,11 +180,11 @@ describe('/accessibility', () => {
     expect(feedback.find('a').attr('href')).toBe(
       'mailto:access@made-up.example'
     )
-    expect($('h2:contains("improve") + p').text()).toBe(
+    expect($('h2:contains("improving") + p').text()).toBe(
       'Before the next review we plan to complete the made-up download, and screen readers.'
     )
-    expect($('main p:contains("We tested all")').text()).toBe(
-      'We tested all 12 pages, using made-up checker and another:'
+    expect($('main p:contains("Made-up testing")').text()).toBe(
+      'Made-up testing of 12 pages with made-up checker and another:'
     )
   })
 
@@ -215,9 +215,7 @@ describe('/accessibility', () => {
     expect($('h3:contains("Compliance") + p').text()).toBe(
       'Made-up partially compliant.'
     )
-    expect($('main h4').text()).toBe(
-      'Non-compliance with the accessibility regulations'
-    )
+    expect($('main h4').text()).toBe('Made-up non-compliance heading')
     expect($('h4 + ul li').text()).toBe(
       'A made-up issue. This fails criterion 1.1.1. Fixed by June 2027.'
     )
