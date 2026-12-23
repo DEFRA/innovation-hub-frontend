@@ -12,9 +12,7 @@
 <header class="site-header curated-header{% if params.hideOnScroll %} hides-on-scroll{% endif %}" data-module="site-header">
   <a class="wordmark" href="/" aria-label="{{ text.headerHomeLabel }}">{{ text.headerWordmark }}</a>
   <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="area-navigation" data-open-text="{{ text.menuButtonCloseText }}" data-closed-text="{{ text.menuButtonText }}">
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path></svg>
-    {{ text.menuButtonText }}
-  </button>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path></svg>{{ text.menuButtonText }}</button>
   <nav id="area-navigation" aria-label="{{ text.navLabel }}" data-open="false">
     {% for area in params.site.navigation %}
     <a href="/area/{{ area.key }}"{% if params.current == area.key %} aria-current="page"{% endif %} title="{{ area.label }}"><span aria-hidden="true">{{ area.number }}</span><span>{{ area.label }}</span></a>
