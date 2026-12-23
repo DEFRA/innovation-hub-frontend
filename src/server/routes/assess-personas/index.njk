@@ -1,0 +1,79 @@
+{#
+  /assess/personas: the people with a data question, each with the ideas that answer it. The
+  roster links to each person's section on the page.
+#}
+{% extends "layouts/static.njk" %}
+
+{% block content %}
+<section class="persona-hero">
+  <div class="persona-hero-grid">
+    <h1>{{ text.heroTitle }}</h1>
+    <div>
+      <p>{{ text.heroIntro }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="persona-roster" aria-labelledby="persona-roster-title">
+  <div class="persona-roster-heading">
+    <h2 id="persona-roster-title">{{ text.rosterHeading }}</h2>
+  </div>
+  <div class="persona-roster-grid">
+    {% for persona in personas %}
+    <a href="#persona-{{ persona.key }}" class="persona-roster-link">
+      <span class="persona-roster-number">{{ persona.number }}</span>
+      <img src="{{ persona.portrait }}" alt="" width="146" height="146">
+      <span class="persona-roster-group">{{ persona.group }}</span>
+      <strong>{{ persona.name }}</strong>
+      <small>{{ (text.rosterMatchCountOne if persona.directCount == 1 else text.rosterMatchCountOther) | fillPlaceholders({ answerCount: persona.directCount }) }}</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="persona-sections">
+  {% for persona in personas %}
+  <section class="persona-section" id="persona-{{ persona.key }}">
+    <header class="persona-profile">
+      <div class="persona-profile-portrait">
+        <span>{{ persona.number }}</span>
+        <img src="{{ persona.portrait }}" alt="{{ text.profilePortraitAlt | fillPlaceholders({ personaName: persona.name }) }}" width="146" height="146">
+      </div>
+      <div class="persona-profile-copy">
+        <p>{{ text.profileGroupLine | fillPlaceholders({ group: persona.group, descriptor: persona.descriptor }) }}</p>
+        <h2>{{ persona.name }}</h2>
+        <blockquote>{{ text.profileQuestion | fillPlaceholders({ question: persona.question }) }}</blockquote>
+      </div>
+    </header>
+    <div class="persona-match-group">
+      <div class="persona-match-heading">
+        <h3>{{ text.answersHeading }}</h3>
+        <p>{{ text.answersIntro }}</p>
+      </div>
+      <div class="persona-answer-grid">
+        {% for idea in persona.answers %}
+        {%- set number = idea.number | ideaNumber %}
+        <a class="persona-experiment colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer" aria-label="{{ text.experimentLinkAriaLabel | fillPlaceholders({ experimentNumber: number, experimentTitle: idea.title }) }}">
+          <div class="persona-experiment-topline">
+            <span>{{ text.experimentLabel | fillPlaceholders({ experimentNumber: number }) }}</span>
+            <span>{{ idea.horizon }}</span>
+          </div>
+          <h4>{{ idea.title }}</h4>
+          <p>{{ idea.note }}</p>
+          <div class="persona-experiment-footer">
+            <span>{{ text.experimentLinkText }}</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="persona-note">
+  <h2>{{ text.noteHeading }}</h2>
+  <p>{{ text.noteText }}</p>
+</section>
+{% endblock %}

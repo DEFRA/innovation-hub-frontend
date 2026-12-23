@@ -609,7 +609,7 @@ export function madeUpExperimentView(
   })
 }
 
-/** A made-up original idea, as the assessment pages list it. */
+/** A made-up original idea, as the assessment pages list it, with its illustration's address. */
 export const madeUpOriginal = (id, data = {}) =>
   madeUpItem(
     'originalExperiment',
@@ -630,7 +630,8 @@ export const madeUpOriginal = (id, data = {}) =>
         valueChain: ['A made-up step', 'A made-up result']
       },
       ...data
-    }
+    },
+    { 'media/illustrations/made-up.svg': `/media/drawing-original-${id}.svg` }
   )
 
 /** What the assessment pages share: their header, the calls, missions, teams and horizons. */
