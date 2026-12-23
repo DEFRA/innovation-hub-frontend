@@ -1,0 +1,267 @@
+{#
+  An experiment's page: its hero, its numbered sections, its details, how to test it, and the
+  pager to the experiments either side in its area. Which parts show, and their headings, follow
+  the experiment's own fields.
+#}
+{% extends "layouts/curated.njk" %}
+{% from "back-link/macro.njk" import appBackLink %}
+{% from "illustration/macro.njk" import appIllustration %}
+{% from "prose/macro.njk" import appProse, appProseInline %}
+{% from "phase-cards/macro.njk" import appPhaseCards %}
+{% from "flip-card/macro.njk" import appFlipCard %}
+
+{#- The experiment's prose, with its placeholders, media and the words for videos -#}
+{% macro blocks(content) %}{{ appProse({} | assign(prose, { blocks: content })) }}{% endmacro %}
+
+{% macro section(number, title, class) %}
+<section class="curated-numbered-section {{ class }}">
+  <div class="curated-section-index"><span>{{ number }}</span><h2>{{ title }}</h2></div>
+  <div class="curated-section-content">{{ caller() }}</div>
+</section>
+{% endmacro %}
+
+{#- The smallest experiment: its first step, then its detail, or its phases as cards -#}
+{% macro smallest(s) %}
+<strong>{{ s.first }}</strong>
+{% if s.steps %}
+{% for paragraph in s.steps.intro %}<p>{{ paragraph }}</p>{% endfor %}
+{{ appPhaseCards({ cards: s.steps.cards, connected: true, condition: s.steps.condition }) }}
+{% elif s.detail %}
+{{ blocks(s.detail) }}
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+{%- set e = experiment -%}
+<section class="curated-detail-hero colour-{{ area.colour }}">
+  <div class="detail-crumbs">
+    {{ appBackLink({ href: '/', text: text.backLinkText }) }}
+  </div>
+  <div class="curated-detail-heading">
+    <div>
+      <p class="eyebrow">{{ e.eyebrow }}</p>
+      {% if e.wild %}<p class="curated-wild-stamp">{{ text.wildCardStamp }}</p>{% endif %}
+      <h1>{{ e.title }}</h1>
+      <p class="curated-role-note">{{ e.roleNote }}</p>
+    </div>
+    <div class="curated-detail-mark">
+      <span aria-hidden="true">{{ e.number }}</span>
+      {{ appIllustration(e.illustration) }}
+    </div>
+  </div>
+</section>
+
+<div class="curated-detail-body">
+  {% call section('01', text.problemHeading, 'curated-problem') %}
+  <p class="problem-lead">{{ appProseInline(e.problem.lead.content, prose) }}</p>
+  {% if e.problem.more.length %}<div class="problem-support">{{ blocks(e.problem.more) }}</div>{% endif %}
+  {% endcall %}
+
+  {% call section('02', headings.evidence, 'curated-evidence') %}
+  {%- set evidence = e.evidence -%}
+  <details open>
+    <summary>
+      <span class="evidence-summary-label">{{ text.evidenceSummary }}</span>
+      <i class="accordion-icon" aria-hidden="true"></i>
+    </summary>
+    <div class="evidence-body">
+      <p class="evidence-who">{{ evidence.who }}</p>
+      {% for group in evidence.findings %}
+      <div class="evidence-finding-group">
+        <h3>{{ group.title }}</h3>
+        {% if group.body %}<div class="evidence-narrative">{{ blocks(group.body) }}</div>{% endif %}
+        {#- Cards like quotes, without quotation marks: figures and summaries, not anyone's words -#}
+        <div class="evidence-quotes evidence-findings">
+          {% for item in group.items %}
+          <div class="evidence-finding">
+            <p>{% if item.figure %}<strong>{{ item.figure }}</strong>{% endif %}{{ item.text }}</p>
+            <footer><cite>{{ item.source }}</cite></footer>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      {% if evidence.narrative %}<div class="evidence-narrative">{{ blocks(evidence.narrative) }}</div>{% endif %}
+      {% if evidence.quotes.length %}
+      {#- After groups of findings, the quotes are one more titled group -#}
+      {% if evidence.findings %}<div class="evidence-finding-group"><h3>{{ text.quotesHeading }}</h3>{% endif %}
+      <div class="evidence-quotes">
+        {% for quote in evidence.quotes %}
+        <blockquote>
+          <p><span class="quote-open">“</span>{{ quote.text }}<span class="quote-close">”</span></p>
+          {% if quote.role %}<footer><cite>{{ quote.role }}</cite></footer>{% endif %}
+        </blockquote>
+        {% endfor %}
+      </div>
+      {% if evidence.findings %}</div>{% endif %}
+      {% endif %}
+      {% if evidence.gap %}<p class="evidence-gap"><span class="evidence-gap-label">{{ text.evidenceGapLabel }}</span>{{ evidence.gap }}</p>{% endif %}
+    </div>
+  </details>
+  {% endcall %}
+
+  {% call section('03', text.ideaHeading, 'curated-idea') %}
+  {%- set idea = e.idea -%}
+  <div class="idea-statement">
+    <p>{{ appProseInline(idea.lead.content, prose) }}</p>
+    {% if idea.cards.style == 'phases' %}
+    {#- Phases in order: the other paragraphs set the scene, and only the first phase is the experiment -#}
+    <div class="agent-idea-context">{{ blocks(idea.more) }}</div>
+    {{ appPhaseCards({ cards: idea.cards.cards, title: idea.cards.title, connected: true, scopes: idea.cards.scopes, condition: idea.cards.condition }) }}
+    {% else %}
+    {% if idea.more.length == 1 %}
+    <p class="idea-note"><span class="idea-note-label">{{ headings.ideaNote }}</span>{{ appProseInline(idea.more[0].content, prose) }}</p>
+    {% elif idea.more.length > 1 %}
+    <div class="idea-note">
+      <span class="idea-note-label">{{ headings.ideaNote }}</span>
+      <ul>{% for paragraph in idea.more %}<li>{{ appProseInline(paragraph.content, prose) }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {#- Separate parts or parallel aims, not steps in order: no arrows between them -#}
+    {% if idea.cards %}{{ appPhaseCards({ cards: idea.cards.cards, title: idea.cards.title }) }}{% endif %}
+    {% endif %}
+  </div>
+  {% if e.figure %}
+  <figure class="idea-figure">
+    <a href="{{ e.figure.src }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ e.figure.src }}" alt="{{ e.figure.alt }}" width="{{ e.figure.width }}" height="{{ e.figure.height }}" loading="lazy">
+      <span class="visually-hidden"> {{ text.figureOpensInNewTab }}</span>
+    </a>
+    {% if e.figure.caption %}<figcaption>{{ e.figure.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  {% if e.questions %}
+  {#- Every topic starts closed, so the reader sees the short headings first -#}
+  <section class="passport-questions" aria-labelledby="passport-questions-title">
+    <div class="passport-questions-head">
+      <h3 id="passport-questions-title">{{ e.questions.title }}</h3>
+      <p>{{ e.questions.intro }}</p>
+      <p class="passport-questions-count">{{ e.questions.countLine }}</p>
+    </div>
+    <div class="passport-question-groups">
+      {% for group in e.questions.groups %}
+      <details>
+        <summary>
+          <span class="passport-group-number" aria-hidden="true">{{ group.number }}</span>
+          <span class="passport-group-title">{{ group.title }}</span>
+          <span class="passport-group-count">{{ group.count }}</span>
+          <i class="accordion-icon" aria-hidden="true"></i>
+        </summary>
+        <ul>{% for question in group.questions %}<li>{{ question }}</li>{% endfor %}</ul>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endcall %}
+
+  {% call section('04', text.benefitsHeading, 'curated-value') %}
+  {%- set value = e.value -%}
+  <div class="value-panel">
+    <dl>
+      <div class="value-where">
+        <dt>{{ text.whereLabel }}</dt>
+        <dd{% if not value.tags.length %} class="is-note-only"{% endif %}>
+          {% if value.tags.length %}<div class="value-where-tags">{% for tag in value.tags %}<strong>{{ tag }}</strong>{% endfor %}</div>{% endif %}
+          <small>{{ value.whereNote }}</small>
+        </dd>
+      </div>
+      <div><dt>{{ text.whoLabel }}</dt><dd>{{ value.who }}</dd></div>
+      <div><dt>{{ text.whatLabel }}</dt><dd>{{ value.what }}</dd></div>
+      <div><dt>{{ headings.why }}</dt><dd>{{ value.howMuch }}</dd></div>
+    </dl>
+    {% if value.stats.length %}
+    <p class="value-context-label">{{ text.statsContextNote }}</p>
+    <div class="value-stats">
+      {% for stat in value.stats %}<div><strong>{{ stat.figure }}</strong><span>{{ stat.label }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+    {% if value.points %}
+    <div class="value-points">
+      <h3>{{ text.pointsHeading }}</h3>
+      <ul>{% for point in value.points %}<li>{{ point }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+  {% endcall %}
+
+  {% call section('06', headings.smallest, 'curated-smallest') %}
+  {% if e.makeOrBreak %}
+  {#- The front shows the experiment; the back, the question it exists to answer and when to stop -#}
+  {% call appFlipCard({ index: e.number, text: text, back: e.makeOrBreak }) %}{{ smallest(e.smallest) }}{% endcall %}
+  {% else %}
+  <div class="smallest-card">{{ smallest(e.smallest) }}</div>
+  {% endif %}
+  {% endcall %}
+
+  {% call section('07', text.connectionsHeading, 'curated-connections') %}
+  {%- set connections = e.connections -%}
+  <div class="connection-grid">
+    {% if connections.inPack.length %}
+    <div>
+      <h3>{{ text.inPackHeading }}</h3>
+      <ul>
+        {% for idea in connections.inPack %}
+        <li>
+          {% if idea.href %}
+          <a href="{{ idea.href }}"><span class="connection-id">{{ idea.number }}</span><span class="connection-label">{{ idea.title }}</span><b class="connection-arrow" aria-hidden="true">↗</b></a>
+          {% else %}
+          <span{% if idea.soon %} class="is-coming-soon"{% endif %}><span class="connection-id">{{ idea.number }}</span><span class="connection-label">{{ idea.title }}</span>{% if idea.soon %}<span class="connection-soon">{{ text.comingSoonText }}</span>{% endif %}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if connections.defraWork.length %}
+    <div class="connection-defra">
+      <h3>{{ text.defraWorkHeading }}</h3>
+      <ul>{% for work in connections.defraWork %}<li><span class="connection-label">{{ work }}</span></li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+  {% if connections.note %}<p class="connection-note">{{ connections.note }}</p>{% endif %}
+  {% endcall %}
+
+  <section class="curated-metadata" aria-label="{{ text.metadataLabel }}">
+    <div>
+      <span>{{ text.runAloneLabel }}</span>
+      <strong>{{ text.standaloneText if e.meta.standalone else text.notStandaloneText }}</strong>
+      <small>{{ e.meta.standaloneNote }}</small>
+    </div>
+    <div class="curated-metadata-missions">
+      <span>{{ text.priorityOutcomesLabel }}</span>
+      <ul>
+        {% for outcome in e.outcomes %}<li><strong>{{ outcome.name }}</strong><small>{{ outcome.text }}</small></li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {% if e.explore.length %}
+  <details class="curated-explore">
+    <summary><span>{{ text.exploreSummary }}</span><i class="accordion-icon" aria-hidden="true"></i></summary>
+    <div>
+      {% for part in e.explore %}
+      <section{% if part.caution %} class="is-caution"{% endif %}>
+        <h3>{{ part.heading }}</h3>
+        <div class="explore-body">{{ blocks(part.blocks) }}</div>
+      </section>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</div>
+
+<footer class="curated-detail-pager">
+  {% if previous %}
+  <a href="/experiment/{{ previous.slug }}"><span>{{ text.pagerPreviousLabel }}</span><b>{{ text.pagerPreviousLink | fillPlaceholders({ previousTitle: previous.title }) }}</b></a>
+  {% else %}
+  <a href="/area/{{ area.key }}"><span>{{ text.pagerReturnLabel }}</span><b>{{ text.pagerReturnFirstLink | fillPlaceholders({ areaName: area.name }) }}</b></a>
+  {% endif %}
+  {% if next %}
+  <a href="/experiment/{{ next.slug }}"><span>{{ text.pagerNextLabel }}</span><b>{{ text.pagerNextLink | fillPlaceholders({ nextTitle: next.title }) }}</b></a>
+  {% else %}
+  <a href="/area/{{ area.key }}"><span>{{ text.pagerReturnLabel }}</span><b>{{ text.pagerReturnLastLink | fillPlaceholders({ areaName: area.name }) }}</b></a>
+  {% endif %}
+</footer>
+{% endblock %}

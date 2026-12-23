@@ -1,0 +1,46 @@
+{#
+  A two-sided card: the front shows the experiment, from the caller, and the back its
+  make-or-break question. Both faces are in the page. The turn buttons are hidden until the
+  flip-card script shows them and turns the card; until then, and without JavaScript, the back
+  follows the front.
+
+  params.index   the experiment's number
+  params.text    the page's copy: flipFrontLabel, flipBackLabel, flipHint, flipTurnOverText,
+                 flipTurnOverLabel, flipTurnBackText, flipTurnBackLabel, makeOrBreakLabel,
+                 whyFirstLabel and stopIfLabel
+  params.back    the make-or-break question: { question, why, stopIf }
+#}
+{% macro turnIcon() -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+{%- endmacro %}
+
+{% macro appFlipCard(params) %}
+{%- set text = params.text -%}
+<div class="flip-card" data-module="flip-card">
+  <div class="flip-shadow" aria-hidden="true"></div>
+  <div class="flip-inner">
+    <article class="flip-face flip-front smallest-card" aria-label="{{ text.flipFrontLabel }}">
+      <span class="flip-index is-top" aria-hidden="true">{{ params.index }}</span>
+      <div class="flip-body">{{ caller() }}</div>
+      <div class="flip-foot">
+        <span class="flip-hint">{{ text.flipHint }}</span>
+        <button class="flip-turn" type="button" aria-label="{{ text.flipTurnOverLabel }}" hidden>{{ turnIcon() }}{{ text.flipTurnOverText }}</button>
+      </div>
+    </article>
+    <article class="flip-face flip-back" aria-label="{{ text.flipBackLabel }}">
+      <div class="flip-frame">
+        <span class="flip-index is-top" aria-hidden="true">{{ params.index }}</span>
+        <p class="flip-label">{{ text.makeOrBreakLabel }}</p>
+        <p class="flip-question">{{ params.back.question }}</p>
+        <dl class="flip-rows">
+          <div><dt>{{ text.whyFirstLabel }}</dt><dd>{{ params.back.why }}</dd></div>
+          <div><dt>{{ text.stopIfLabel }}</dt><dd>{{ params.back.stopIf }}</dd></div>
+        </dl>
+        <div class="flip-foot">
+          <button class="flip-turn" type="button" aria-label="{{ text.flipTurnBackLabel }}" hidden>{{ turnIcon() }}{{ text.flipTurnBackText }}</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+{% endmacro %}

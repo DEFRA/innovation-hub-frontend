@@ -1,10 +1,9 @@
+import { ideaNumber } from '#/config/nunjucks/filters/idea-number.js'
+
 /**
  * What each area template lays out, from the area and the content read with it. Each takes the
  * area item and the page's content, and gives what its view needs.
  */
-
-/** An experiment's number as the pack shows it: two digits at least. */
-export const ideaNumber = (id) => String(id).padStart(2, '0')
 
 /**
  * An experiment's card. One shown from another area keeps that area's colour and says where it

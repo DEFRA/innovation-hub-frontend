@@ -12,13 +12,13 @@ vi.mock('#/server/common/helpers/backend-client.js', () => ({
 
 // What the backend says about made-up addresses in the active version
 const answers = {
-  '/content/paths/experiment/an-old-name': {
+  '/content/paths/made-up-page/an-old-name': {
     statusCode: 200,
-    payload: { redirectTo: '/experiment/a-new-name' }
+    payload: { redirectTo: '/made-up-page/a-new-name' }
   },
-  '/content/paths/experiment/a-new-name': {
+  '/content/paths/made-up-page/a-new-name': {
     statusCode: 200,
-    payload: { kind: 'experiment', key: 'a-new-name', data: {}, media: {} }
+    payload: { kind: 'page', key: 'a-new-name', data: {}, media: {} }
   }
 }
 
@@ -45,19 +45,19 @@ describe('#addressesController', () => {
   const open = (url, auth = signedIn()) => server.inject({ url, auth })
 
   test('sends an old address on to its current address with a 301', async () => {
-    const response = await open('/experiment/an-old-name')
+    const response = await open('/made-up-page/an-old-name')
 
     expect(response.statusCode).toBe(301)
-    expect(response.headers.location).toBe('/experiment/a-new-name')
+    expect(response.headers.location).toBe('/made-up-page/a-new-name')
     expect(backend.get).toHaveBeenCalledExactlyOnceWith(
-      '/content/paths/experiment/an-old-name',
+      '/content/paths/made-up-page/an-old-name',
       { userToken: 'made-up-access-token' }
     )
   })
 
   test.each([
-    ['an unknown address', '/experiment/never-was'],
-    ['a current address, whose page comes later', '/experiment/a-new-name']
+    ['an unknown address', '/made-up-page/never-was'],
+    ['a current address, whose page comes later', '/made-up-page/a-new-name']
   ])('answers %s with the not-found page', async (_case, url) => {
     const response = await open(url)
     const $ = load(response.result)
@@ -68,9 +68,9 @@ describe('#addressesController', () => {
   })
 
   test.each([
-    ['capitals', '/Experiment/An-Old-Name'],
+    ['capitals', '/Made-Up-Page/An-Old-Name'],
     ['a file name', '/wp-login.php'],
-    ['an encoded character', '/experiment/an%20old%20name'],
+    ['an encoded character', '/made-up-page/an%20old%20name'],
     ['a very long address', `/${'a'.repeat(250)}`]
   ])(
     'answers an address with %s as not found, without asking the backend',
@@ -85,7 +85,7 @@ describe('#addressesController', () => {
   test('answers 502 when the backend fails', async () => {
     backend.get.mockResolvedValue({ statusCode: 500, payload: null })
 
-    expect((await open('/experiment/an-old-name')).statusCode).toBe(502)
+    expect((await open('/made-up-page/an-old-name')).statusCode).toBe(502)
   })
 
   test('answers 502 rather than send a person off the site', async () => {
@@ -94,18 +94,18 @@ describe('#addressesController', () => {
       payload: { redirectTo: '//elsewhere.example' }
     })
 
-    const response = await open('/experiment/an-old-name')
+    const response = await open('/made-up-page/an-old-name')
 
     expect(response.statusCode).toBe(502)
     expect(response.headers.location).toBeUndefined()
   })
 
   test('sends a signed-out person to sign-in first, returning to the old address', async () => {
-    const response = await server.inject({ url: '/experiment/an-old-name' })
+    const response = await server.inject({ url: '/made-up-page/an-old-name' })
 
     expect(response.statusCode).toBe(302)
     expect(response.headers.location).toBe(
-      '/auth/sign-in?redirect=%2Fexperiment%2Fan-old-name'
+      '/auth/sign-in?redirect=%2Fmade-up-page%2Fan-old-name'
     )
     expect(backend.get).not.toHaveBeenCalled()
   })

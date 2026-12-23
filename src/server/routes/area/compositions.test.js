@@ -1,18 +1,8 @@
-import { compositions, experimentCard, ideaNumber } from './compositions.js'
+import { compositions, experimentCard } from './compositions.js'
 import {
   madeUpAreaView,
   madeUpCuratedExperiment as experiment
 } from '#/test-helpers/content-view.js'
-
-describe('#ideaNumber', () => {
-  test('gives at least two digits', () => {
-    expect([ideaNumber(7), ideaNumber(42), ideaNumber(101)]).toEqual([
-      '07',
-      '42',
-      '101'
-    ])
-  })
-})
 
 describe('#experimentCard', () => {
   test('gives the card’s slug, number, words and drawing', () => {
