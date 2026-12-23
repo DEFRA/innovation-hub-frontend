@@ -1,0 +1,31 @@
+{#
+  Existing information feeding one investigative capability, which answers different kinds of
+  question. Its words are the diagram-inquiry-stack page item's.
+#}
+{% from "diagrams/stack-parts.njk" import stackJoin, stackBranches %}
+
+{% macro appInquiryStack(page) %}
+{%- set t = page.text -%}
+<figure class="evidence-stack-diagram inquiry-stack-diagram">
+  <p class="eyebrow">{{ t.eyebrow }}</p>
+  <div class="evidence-stack">
+    <section class="evidence-stack-layer is-foundation" role="group" aria-label="{{ t.foundationAriaLabel }}">
+      <h3>{{ t.foundationTitle }}</h3>
+      <ul class="evidence-stack-sources inquiry-stack-sources">{% for source in t.foundationSources %}<li>{{ source }}</li>{% endfor %}</ul>
+    </section>
+    {{ stackJoin() }}
+    <section class="evidence-stack-layer is-capability is-inquiry-core" role="group" aria-label="{{ t.engineAriaLabel }}">
+      <h3>{{ t.engineTitle }}</h3>
+      <ul class="inquiry-stack-dimensions">{% for dimension in t.engineDimensions %}<li>{{ dimension }}</li>{% endfor %}</ul>
+    </section>
+    {{ stackJoin() }}
+    {{ stackBranches({
+      label: t.branchesAriaLabel,
+      questions: t.branchQuestions,
+      answers: t.branchAnswers,
+      horizons: t.branchHorizons,
+      class: 'inquiry-stack-branches'
+    }) }}
+  </div>
+</figure>
+{% endmacro %}

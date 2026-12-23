@@ -1,0 +1,25 @@
+{#- What the stack diagrams share: the join between layers, and the questions with their answers -#}
+
+{% macro stackJoin() -%}
+<div class="evidence-stack-join" aria-hidden="true"><span></span></div>
+{%- endmacro %}
+
+{#
+  params.label      names the group
+  params.questions  each branch's question, in order
+  params.answers    each branch's answer
+  params.horizons   a line under each question, if any
+  params.class      more classes for the group
+#}
+{% macro stackBranches(params) %}
+<div class="evidence-stack-branches{% if params.class %} {{ params.class }}{% endif %}" role="group" aria-label="{{ params.label }}">
+  {% for question in params.questions %}
+  <div class="evidence-stack-branch">
+    <p class="evidence-stack-question">{{ question }}</p>
+    {% if params.horizons %}<p class="inquiry-stack-horizon">{{ params.horizons[loop.index0] }}</p>{% endif %}
+    <span class="evidence-stack-branch-arrow" aria-hidden="true"></span>
+    <p class="evidence-stack-answer">{{ params.answers[loop.index0] }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}

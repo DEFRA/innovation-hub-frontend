@@ -819,6 +819,48 @@ describe('the experiment page’s example', () => {
     )
   })
 
+  test('draws the diagrams the example names: above its card, in its canvas, and after it', async () => {
+    const view = (id) => ({
+      id,
+      label: `View ${id}`,
+      scene: madeUpProse(`Scene ${id}.`),
+      illustration: 'media/illustrations/made-up-4.svg'
+    })
+    const $ = await open(
+      withExample('canvas', {
+        drawing: 'inquiry-stack',
+        tabsAfterDrawing: true,
+        variants: [view(5), view(6)],
+        diagramAbove: 'evidence-stack',
+        diagramBelow: 'prevent-reconcile'
+      })
+    )
+
+    expect($('.scenario-section').attr('class')).toBe(
+      'scenario-section has-stack-diagram'
+    )
+    expect($('.scenario-section > figure').attr('class')).toBe(
+      'evidence-stack-diagram'
+    )
+    const canvas = $('.example-canvas')
+    expect(canvas.attr('class')).toBe(
+      'example-canvas is-policy-example has-inquiry-stack'
+    )
+    expect(
+      canvas
+        .children()
+        .map((_i, el) => $(el).attr('class'))
+        .get()
+        .slice(0, 2)
+    ).toEqual([
+      'evidence-stack-diagram inquiry-stack-diagram',
+      'domain-selector is-after-diagram'
+    ])
+    expect($('.scenario-card > figure.prevent-reconcile-diagram')).toHaveLength(
+      1
+    )
+  })
+
   test('fails the page for a diagram that is not built, rather than leave a gap', async () => {
     backend.get.mockResolvedValue({
       statusCode: 200,

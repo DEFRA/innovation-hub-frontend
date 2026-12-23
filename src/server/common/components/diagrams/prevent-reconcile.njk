@@ -1,0 +1,39 @@
+{#
+  Today's correction loop beside tomorrow's check at submission, and the shift in effort it
+  makes. Their words are the diagram-prevent-reconcile and diagram-prevent-reconcile-shift page
+  items'.
+#}
+{% macro appPreventReconcile(page) %}
+{#- Imported here, not above: prose draws diagrams, so importing it with the others would be a cycle -#}
+{%- from "prose/macro.njk" import appProse -%}
+{%- set t = page.text -%}
+<figure class="prevent-reconcile-diagram" aria-labelledby="prevent-reconcile-title">
+  <figcaption id="prevent-reconcile-title">{{ t.caption }}</figcaption>
+  <div class="prevent-reconcile-flow" role="list">
+    <div class="flow-column today-flow" role="listitem">
+      <h3>{{ t.todayTitle }}</h3>
+      <ol>{% for step in t.todaySteps %}<li><span>{{ step }}</span></li>{% endfor %}</ol>
+    </div>
+    <div class="flow-column tomorrow-flow" role="listitem">
+      <h3>{{ t.tomorrowTitle }}</h3>
+      <div class="tomorrow-sequence">
+        <p class="flow-step">{{ t.tomorrowSteps[0] }}</p>
+        <p class="flow-step flagged-step">{{ t.tomorrowSteps[1] }}</p>
+        <blockquote><p>{{ t.tomorrowQuote }}</p></blockquote>
+        <div class="inconsistency-panel">{{ appProse({ blocks: page.prose.inconsistencyPanel }) }}</div>
+        <p class="check-information">{{ t.checkInformation }}</p>
+      </div>
+    </div>
+  </div>
+</figure>
+{% endmacro %}
+
+{% macro appPreventReconcileShift(page) %}
+{%- set t = page.text -%}
+<div class="effort-shift">
+  <p>{{ t.intro }}</p>
+  <blockquote><p>{{ t.shiftFrom[0] }} <span aria-hidden="true">→</span> {{ t.shiftTo[0] }}</p></blockquote>
+  <p>{{ t.join }}</p>
+  <blockquote><p>{{ t.shiftFrom[1] }} <span aria-hidden="true">→</span> {{ t.shiftTo[1] }}</p></blockquote>
+</div>
+{% endmacro %}

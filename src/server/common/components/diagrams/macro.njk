@@ -1,0 +1,35 @@
+{#
+  A diagram the site draws, by the name the content gives it: in prose, or around an experiment's
+  example. Each draws its words from its own `diagram-…` page item. A name with no diagram fails
+  the page, rather than leave a gap.
+
+  params.name   the diagram's name
+  params.pages  the diagram page items' data, by key, as the page read them
+#}
+{% from "diagrams/evidence-stack.njk" import appEvidenceStack %}
+{% from "diagrams/inquiry-stack.njk" import appInquiryStack %}
+{% from "diagrams/assembly-line.njk" import appAssemblyLine %}
+{% from "diagrams/know-before-you-build.njk" import appKnowBeforeYouBuild %}
+{% from "diagrams/prevent-reconcile.njk" import appPreventReconcile, appPreventReconcileShift %}
+
+{% macro appDiagram(params) %}
+{%- set pages = params.pages -%}
+{%- set name = params.name -%}
+{% if name == 'evidence-stack' %}
+{{ appEvidenceStack(pages['diagram-evidence-stack']) }}
+{% elif name == 'inquiry-stack' %}
+{{ appInquiryStack(pages['diagram-inquiry-stack']) }}
+{% elif name == 'assembly-line-api' %}
+{{ appAssemblyLine(pages['diagram-assembly-line'], 'api') }}
+{% elif name == 'assembly-line-ui' %}
+{{ appAssemblyLine(pages['diagram-assembly-line'], 'ui') }}
+{% elif name == 'know-before-you-build' %}
+{{ appKnowBeforeYouBuild(pages['diagram-know-before-you-build']) }}
+{% elif name == 'prevent-reconcile' %}
+{{ appPreventReconcile(pages['diagram-prevent-reconcile']) }}
+{% elif name == 'prevent-reconcile-shift' %}
+{{ appPreventReconcileShift(pages['diagram-prevent-reconcile-shift']) }}
+{% else %}
+{{ fail('No diagram is called ' + name) }}
+{% endif %}
+{% endmacro %}

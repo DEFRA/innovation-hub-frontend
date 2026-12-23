@@ -1,0 +1,58 @@
+{#
+  How a published picture of a shared service could reach a service team: two sources feed four
+  guides, published where the teams can reach them. Its words are the
+  diagram-know-before-you-build page item's, each node's placed in order.
+#}
+
+{#- A labelled node: its label centred, or above its note when it has one -#}
+{% macro guideNode(x, y, width, height, fill, label, note) %}
+<g>
+  <rect class="guide-node" x="{{ x }}" y="{{ y }}" width="{{ width }}" height="{{ height }}" rx="6" fill="{{ fill }}"/>
+  <text x="{{ x + width / 2 }}" y="{{ y + 26 if note else y + height / 2 + 5 }}" text-anchor="middle">{{ label }}</text>
+  {% if note %}<text class="guide-note" x="{{ x + width / 2 }}" y="{{ y + 48 }}" text-anchor="middle">{{ note }}</text>{% endif %}
+</g>
+{% endmacro %}
+
+{% macro appKnowBeforeYouBuild(page) %}
+{%- set t = page.text -%}
+<figure class="capability-guide-diagram">
+  <p class="eyebrow">{{ t.eyebrow }}</p>
+  <svg viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="capability-guide-title capability-guide-desc">
+    <title id="capability-guide-title">{{ t.imageTitle }}</title>
+    <desc id="capability-guide-desc">{{ t.imageDescription }}</desc>
+    <defs>
+      <marker id="guide-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 1.2 L9 5 L0 8.8 Z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <g class="guide-stitch" aria-hidden="true">
+      <path d="M195 78 V122"/>
+      <path d="M525 78 V122"/>
+      <path d="M195 192 V214"/>
+      <path d="M525 192 V214"/>
+      <path d="M195 284 V300 H360 V316"/>
+      <path d="M525 284 V300 H360"/>
+      <path d="M360 378 V410"/>
+    </g>
+    <g class="guide-line">
+      <path d="M195 78 V122" marker-end="url(#guide-arrow)"/>
+      <path d="M525 78 V122" marker-end="url(#guide-arrow)"/>
+      <path d="M195 192 V214" marker-end="url(#guide-arrow)"/>
+      <path d="M525 192 V214" marker-end="url(#guide-arrow)"/>
+      <path d="M195 284 V300 H360"/>
+      <path d="M525 284 V300 H360"/>
+      <path d="M360 300 V316" marker-end="url(#guide-arrow)"/>
+      <path d="M360 378 V410" marker-end="url(#guide-arrow)"/>
+    </g>
+    {{ guideNode(70, 16, 250, 62, 'var(--offwhite)', t.sourceLabels[0]) }}
+    {{ guideNode(400, 16, 250, 62, 'var(--offwhite)', t.sourceLabels[1]) }}
+    {{ guideNode(70, 122, 250, 70, 'var(--yellow)', t.guideLabels[0], t.guideNotes[0]) }}
+    {{ guideNode(400, 122, 250, 70, 'var(--cyan)', t.guideLabels[1], t.guideNotes[1]) }}
+    {{ guideNode(70, 214, 250, 70, 'var(--green)', t.guideLabels[2], t.guideNotes[2]) }}
+    {{ guideNode(400, 214, 250, 70, 'var(--lavender)', t.guideLabels[3], t.guideNotes[3]) }}
+    {{ guideNode(70, 316, 580, 62, 'var(--offwhite)', t.reachLabel, t.reachNote) }}
+    {{ guideNode(160, 410, 400, 62, 'var(--yellow)', t.audienceLabel) }}
+  </svg>
+  <figcaption class="thread-architecture-note">{{ t.caption }}</figcaption>
+</figure>
+{% endmacro %}

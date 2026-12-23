@@ -10,9 +10,10 @@
   params.media    the item's media map, for videos: package path to address
   params.video    the page's words for videos: silentLabel (with {{experimentTitle}}),
                   playText and playLabel, and experimentTitle
+  params.diagrams the diagram page items' data, by key, for the diagrams the prose names
 #}
 {% from "example-video/macro.njk" import appExampleVideo %}
-{% from "diagram/macro.njk" import appDiagram %}
+{% from "diagrams/macro.njk" import appDiagram %}
 
 {% macro appProseText(run, params) -%}
   {%- set text = run.text | fillPlaceholders(params.values) -%}
@@ -47,7 +48,7 @@
 {% if item.length == 1 and item[0].type == 'paragraph' %}
 <li>{{ appProseInline(item[0].content, params) }}</li>
 {% else %}
-<li>{{ appProse({ blocks: item, variant: params.variant, values: params.values, media: params.media, video: params.video }) }}</li>
+<li>{{ appProse({} | assign(params, { blocks: item })) }}</li>
 {% endif %}
 {% endfor %}
 </{{ tag }}>
@@ -72,7 +73,7 @@
   playLabel: params.video.playLabel
 }) }}
 {% elif block.type == 'diagram' %}
-{{ appDiagram({ name: block.name }) }}
+{{ appDiagram({ name: block.name, pages: params.diagrams }) }}
 {% else %}
 {{ fail('No prose block is called ' + block.type) }}
 {% endif %}

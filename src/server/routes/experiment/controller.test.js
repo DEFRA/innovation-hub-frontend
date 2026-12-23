@@ -40,7 +40,16 @@ describe('#experimentController', () => {
     expect(query.getAll('item')).toEqual([
       'page/layout',
       'pack/pack',
-      'page/experiment-page'
+      'page/experiment-page',
+      'page/diagram-assembly-line',
+      'page/diagram-evidence-stack',
+      'page/diagram-inquiry-stack',
+      'page/diagram-know-before-team',
+      'page/diagram-know-before-you-build',
+      'page/diagram-living-land-shift',
+      'page/diagram-prevent-reconcile',
+      'page/diagram-prevent-reconcile-shift',
+      'page/diagram-proactive-funding'
     ])
     expect(query.getAll('kind')).toEqual([
       'area',
