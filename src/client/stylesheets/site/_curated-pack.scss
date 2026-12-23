@@ -45,25 +45,6 @@
   color: var(--foreground);
 }
 
-// Export is an action, not an area, so it reads as a button at the far right of the nav.
-.curated-header nav a.nav-export {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 0.5rem;
-  padding: 0.3rem 0.85rem;
-  border: 1.5px solid var(--foreground);
-  border-radius: 999px;
-  transition:
-    color 200ms ease,
-    background-color 200ms ease;
-}
-
-.curated-header nav a.nav-export:hover,
-.curated-header nav a.nav-export:focus-visible {
-  color: var(--offwhite);
-  background: var(--foreground);
-}
-
 // Muted (#676058) fails AA on area washes (3.4–4.2:1); use foreground on chrome.
 .curated-header nav a span:first-child {
   color: var(--foreground);
@@ -84,11 +65,6 @@
     column-gap: 1.25rem;
     row-gap: 0;
     overflow: visible;
-  }
-
-  // On its own row, Export still sits at the far right.
-  .curated-header nav a.nav-export {
-    margin-left: auto;
   }
 }
 
@@ -145,9 +121,6 @@
   }
 
   // Fill the current area so it stays distinct from the hover outline.
-  .site-header.curated-header nav a.nav-export {
-    margin-left: 0;
-  }
 
   .site-header.curated-header nav a[aria-current='page'] {
     background: var(--foreground);
