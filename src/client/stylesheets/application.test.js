@@ -5,6 +5,13 @@ import { build } from 'vite'
 
 import { allTokenClasses } from '#/server/common/helpers/style-tokens.js'
 
+// The declarations of each top-level rule whose selectors include this one, as built
+function rulesFor(sheet, selector) {
+  return [...sheet.matchAll(/(?<=^|})([^{}@]+)\{([^{}]*)\}/g)]
+    .filter(([, selectors]) => selectors.split(',').includes(selector))
+    .map(([, , declarations]) => declarations)
+}
+
 describe('#application stylesheet build', () => {
   let outDir
   let css
@@ -126,18 +133,38 @@ describe('#application stylesheet build', () => {
   })
 
   test('the noscript sheet shows every tab panel under its name, without the tabs', () => {
-    expect(pageSheets.noscript).toContain('[role=tablist]{display:none}')
-    expect(pageSheets.noscript).toMatch(
-      /\.example-scene\[hidden\],\.example-system-diagram\[hidden\]\{display:block\}/
+    expect(rulesFor(pageSheets.noscript, '[role=tablist]')).toContain(
+      'display:none'
     )
-    expect(pageSheets.noscript).toMatch(
-      /\.example-narrative\[hidden\],\.domain-value\[hidden\]\{display:grid\}/
+    for (const panel of ['.example-scene', '.example-system-diagram']) {
+      expect(rulesFor(pageSheets.noscript, `${panel}[hidden]`)).toEqual([
+        'display:block'
+      ])
+    }
+    for (const panel of ['.example-narrative', '.domain-value']) {
+      expect(rulesFor(pageSheets.noscript, `${panel}[hidden]`)).toEqual([
+        'display:grid'
+      ])
+    }
+    expect(rulesFor(pageSheets.noscript, '.tab-panel-label').join()).toMatch(
+      /display:block/
     )
-    expect(pageSheets.noscript).toMatch(/\.tab-panel-label\{[^}]*display:block/)
   })
 
   test('the noscript sheet hides the silent loops’ buttons, whose videos have their own controls', () => {
-    expect(pageSheets.noscript).toContain('.example-video-toggle{display:none}')
+    expect(rulesFor(pageSheets.noscript, '.example-video-toggle')).toEqual([
+      'display:none'
+    ])
+  })
+
+  test('the noscript sheet lays the flip card’s back flat below its front, without its buttons', () => {
+    const rules = (selector) => rulesFor(pageSheets.noscript, selector)
+
+    expect(rules('.flip-face')).toEqual(['grid-area:auto'])
+    expect(rules('.flip-card .flip-inner')).toEqual(['transform:none'])
+    expect(rules('.flip-back')).toContain('transform:none')
+    expect(rules('.flip-shadow')).toEqual(['display:none'])
+    expect(rules('.flip-turn')).toEqual(['display:none'])
   })
 
   test('has a rule for every class the style tokens can name', () => {

@@ -1,8 +1,9 @@
 {#
   A two-sided card: the front shows the experiment, from the caller, and the back its
   make-or-break question. Both faces are in the page, as the enhanced card has them. The
-  flip-card script turns the card and makes the hidden face inert; without JavaScript, the
-  noscript stylesheet puts the back below the front and hides the turn buttons.
+  flip-card script turns the card and makes the face turned away inert, from when it starts, so
+  that without JavaScript both faces can be reached; the noscript stylesheet then puts the back
+  below the front and hides the turn buttons.
 
   params.index   the experiment's number
   params.text    the page's copy: flipFrontLabel, flipBackLabel, flipHint, flipTurnOverText,
