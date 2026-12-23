@@ -17,14 +17,9 @@
   display: grid;
 }
 
-.example-scene + .example-scene,
-.example-narrative[role='tabpanel'] {
-  margin-top: var(--space-lg);
-}
-
 .tab-panel-label {
   display: block;
-  margin-bottom: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-sm);
   font-family: var(--font-mono);
   font-weight: 600;
   text-transform: uppercase;

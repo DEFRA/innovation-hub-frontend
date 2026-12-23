@@ -695,11 +695,14 @@ describe('the experiment page’s example', () => {
       'Farming.',
       'Waste.'
     ])
-    // Each panel's name, for a reader without JavaScript, who sees no tabs
-    expect(texts($, '[role=tabpanel] > .tab-panel-label:first-child')).toEqual([
-      'Made-up farming',
-      'Made-up waste'
-    ])
+    // Each panel's name, for a reader without JavaScript, who sees no tabs, just before the
+    // panel, which keeps its own first child
+    expect(
+      $('[role=tabpanel]')
+        .map((_i, el) => $(el).prev('.tab-panel-label').text())
+        .get()
+    ).toEqual(['Made-up farming', 'Made-up waste'])
+    expect($('[role=tabpanel] .tab-panel-label')).toHaveLength(0)
     expect($('.tab-panel-label').attr('aria-hidden')).toBe('true')
     const value = $('.domain-value')
     expect(value.attr('data-tab-panel')).toBe('domain-4-panel-wce')
