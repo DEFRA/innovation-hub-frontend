@@ -18,6 +18,13 @@ export function storyQuery(path) {
 
 const partOf = (story) => story.data.part ?? 1
 
+// made-up-sheet → MadeUpSheet
+const pascalCase = (key) =>
+  key
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('')
+
 /**
  * A part of a person's story, from content read with `withSite(storyQuery(path))`: the poster for
  * its layout, and the pager to the person's other parts.
@@ -64,7 +71,21 @@ export function storyView(content) {
         hasParts ? text.posterLabelWithParts : text.posterLabel,
         values
       ),
-      media: story.media
+      media: story.media,
+      // The artwork the poster draws besides its images, by name
+      art: Object.fromEntries(
+        Object.entries(story.data.artwork ?? {}).map(([name, path]) => [
+          name,
+          story.media[path]
+        ])
+      ),
+      // Each system's arrow on the systems poster is its own artwork, named for it
+      ...(story.data.tools && {
+        tools: story.data.tools.map((tool) => ({
+          ...tool,
+          arrowArt: `arrow${pascalCase(tool.id)}`
+        }))
+      })
     },
     pager: hasParts && {
       label: fillPlaceholders(text.pagerLabel, values),

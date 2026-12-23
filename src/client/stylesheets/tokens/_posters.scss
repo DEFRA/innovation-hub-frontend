@@ -1,0 +1,586 @@
+// The posters' fixed positions, which today's pages set in inline styles (spec 003 research R5).
+// Each piece is placed by its place in the poster: a step by its place in the run of steps, a
+// piece of a stacked icon by its place in the stack. The numbers are today's, in px on the poster's
+// 1280.69 × 905 canvas; the stylesheet reads --x, --y and --w from 1180px up, as it did today.
+
+// A portrait's mask. Today's pages set each story's mask artwork as an inline mask image; every
+// one is a circle filling the portrait's box, which the stylesheet sized the mask to. A rounded box
+// that hides what overflows draws the same circle without an inline style.
+.story-portrait,
+.profile-portrait {
+  border-radius: 50%;
+}
+
+// The steps poster: each step's number, words, circle, icon and tag
+.flow-step:nth-child(1) {
+  > .flow-number {
+    --x: 55.44px;
+    --y: 169.4px;
+  }
+
+  > .flow-text {
+    --x: 82.7px;
+    --y: 178.71px;
+    --w: 142.37px;
+  }
+
+  > .flow-circle {
+    --x: 72.92px;
+    --y: 249.45px;
+  }
+
+  .flow-icon-art {
+    top: 24.76px;
+    left: 18.65px;
+  }
+
+  > .flow-tag {
+    --x: 82.71px;
+    --y: 151.45px;
+    --w: 51.49px;
+  }
+}
+
+.flow-step:nth-child(2) {
+  > .flow-number {
+    --x: 248.46px;
+    --y: 169.4px;
+  }
+
+  > .flow-text {
+    --x: 275.7px;
+    --y: 178.68px;
+    --w: 120.56px;
+  }
+
+  > .flow-circle {
+    --x: 265.94px;
+    --y: 249.45px;
+  }
+
+  .flow-icon-art {
+    top: 18.61px;
+    left: 14.92px;
+  }
+
+  > .flow-tag {
+    --x: 277.15px;
+    --y: 154.45px;
+    --w: 90.18px;
+  }
+}
+
+.flow-step:nth-child(3) {
+  > .flow-number {
+    --x: 438.16px;
+    --y: 172.42px;
+  }
+
+  > .flow-text {
+    --x: 465.41px;
+    --y: 181.7px;
+    --w: 153.23px;
+  }
+
+  > .flow-circle {
+    --x: 455.64px;
+    --y: 252.46px;
+  }
+
+  .flow-icon-art {
+    top: 25.65px;
+    left: 26.54px;
+  }
+
+  > .flow-tag {
+    --x: 465.41px;
+    --y: 154.45px;
+    --w: 90.18px;
+  }
+}
+
+.flow-step:nth-child(4) {
+  > .flow-number {
+    --x: 634.43px;
+    --y: 172.42px;
+  }
+
+  > .flow-text {
+    --x: 661.68px;
+    --y: 181.7px;
+    --w: 120.56px;
+  }
+
+  > .flow-circle {
+    --x: 651.91px;
+    --y: 252.46px;
+  }
+
+  .flow-icon-art {
+    top: 25.28px;
+    left: 19.43px;
+  }
+
+  > .flow-tag {
+    --x: 661.68px;
+    --y: 154.45px;
+    --w: 90.18px;
+  }
+}
+
+.flow-step:nth-child(5) {
+  > .flow-number {
+    --x: 827.44px;
+    --y: 172.42px;
+  }
+
+  > .flow-text {
+    --x: 854.69px;
+    --y: 181.7px;
+    --w: 120.56px;
+  }
+
+  > .flow-circle {
+    --x: 844.92px;
+    --y: 252.46px;
+  }
+
+  .flow-icon-art {
+    top: 31.71px;
+    left: 18.52px;
+  }
+
+  > .flow-tag {
+    --x: 854.69px;
+    --y: 154.45px;
+    --w: 91.86px;
+  }
+}
+
+.flow-step:nth-child(6) {
+  > .flow-number {
+    --x: 1020.46px;
+    --y: 172.42px;
+  }
+
+  > .flow-text {
+    --x: 1047.46px;
+    --y: 166.59px;
+    --w: 127.22px;
+  }
+
+  > .flow-circle {
+    --x: 1037.94px;
+    --y: 252.46px;
+  }
+
+  .flow-icon-art {
+    top: 23.2px;
+    left: 24.26px;
+  }
+}
+
+// The arrows between the steps
+.flow-arrows > img:nth-child(1) {
+  --x: 201.96px;
+  --y: 288.88px;
+}
+
+.flow-arrows > img:nth-child(2) {
+  --x: 392.4px;
+  --y: 291.95px;
+}
+
+.flow-arrows > img:nth-child(3) {
+  --x: 589.5px;
+  --y: 291.95px;
+}
+
+.flow-arrows > img:nth-child(4) {
+  --x: 783.4px;
+  --y: 291.95px;
+}
+
+.flow-arrows > img:nth-child(5) {
+  --x: 977.17px;
+  --y: 291.95px;
+}
+
+// The table icon's pieces
+.flow-layered.is-table {
+  width: 71.21px;
+  height: 48.87px;
+}
+
+.flow-layered.is-table > img:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 71.21px;
+  height: 48.87px;
+}
+
+.flow-layered.is-table > img:nth-child(2) {
+  top: 8.33px;
+  left: 9.35px;
+  width: 1.79px;
+  height: 40.54px;
+}
+
+.flow-layered.is-table > img:nth-child(3) {
+  top: 0;
+  left: 19.47px;
+  width: 1.79px;
+  height: 48.87px;
+}
+
+.flow-layered.is-table > img:nth-child(4) {
+  top: 8.33px;
+  left: 29.58px;
+  width: 1.92px;
+  height: 40.54px;
+}
+
+.flow-layered.is-table > img:nth-child(5) {
+  top: 0;
+  left: 39.7px;
+  width: 1.92px;
+  height: 48.87px;
+}
+
+.flow-layered.is-table > img:nth-child(6) {
+  top: 8.33px;
+  left: 49.95px;
+  width: 1.79px;
+  height: 40.54px;
+}
+
+.flow-layered.is-table > img:nth-child(7) {
+  top: 0;
+  left: 60.06px;
+  width: 1.79px;
+  height: 48.87px;
+}
+
+.flow-layered.is-table > img:nth-child(8) {
+  top: 8.33px;
+  left: 0;
+  width: 71.21px;
+  height: 1.81px;
+}
+
+.flow-layered.is-table > img:nth-child(9) {
+  top: 18.46px;
+  left: 0;
+  width: 71.21px;
+  height: 1.81px;
+}
+
+.flow-layered.is-table > img:nth-child(10) {
+  top: 28.6px;
+  left: 0;
+  width: 71.21px;
+  height: 1.9px;
+}
+
+.flow-layered.is-table > img:nth-child(11) {
+  top: 38.73px;
+  left: 0;
+  width: 71.21px;
+  height: 1.9px;
+}
+
+// The chart icon's pieces
+.flow-layered.is-chart {
+  width: 68px;
+  height: 65.88px;
+}
+
+.flow-layered.is-chart > img:nth-child(1) {
+  top: 0.82px;
+  left: 36.25px;
+  width: 30.99px;
+  height: 29.5px;
+}
+
+.flow-layered.is-chart > img:nth-child(2) {
+  top: 0;
+  left: 51.36px;
+  width: 16.65px;
+  height: 16.74px;
+}
+
+.flow-layered.is-chart > img:nth-child(3) {
+  top: 19.91px;
+  left: 41.63px;
+  width: 6.53px;
+  height: 6.61px;
+}
+
+.flow-layered.is-chart > img:nth-child(4) {
+  top: 24.98px;
+  left: 0;
+  width: 59.55px;
+  height: 40.91px;
+}
+
+.flow-layered.is-chart > img:nth-child(5) {
+  top: 31.95px;
+  left: 7.82px;
+  width: 1.54px;
+  height: 33.94px;
+}
+
+.flow-layered.is-chart > img:nth-child(6) {
+  top: 24.98px;
+  left: 16.27px;
+  width: 1.54px;
+  height: 40.91px;
+}
+
+.flow-layered.is-chart > img:nth-child(7) {
+  top: 31.95px;
+  left: 24.72px;
+  width: 1.66px;
+  height: 33.94px;
+}
+
+.flow-layered.is-chart > img:nth-child(8) {
+  top: 24.98px;
+  left: 33.3px;
+  width: 1.54px;
+  height: 40.91px;
+}
+
+.flow-layered.is-chart > img:nth-child(9) {
+  top: 31.95px;
+  left: 41.75px;
+  width: 1.54px;
+  height: 33.94px;
+}
+
+.flow-layered.is-chart > img:nth-child(10) {
+  top: 24.98px;
+  left: 50.21px;
+  width: 1.54px;
+  height: 40.91px;
+}
+
+.flow-layered.is-chart > img:nth-child(11) {
+  top: 31.95px;
+  left: 0;
+  width: 59.55px;
+  height: 1.54px;
+}
+
+.flow-layered.is-chart > img:nth-child(12) {
+  top: 40.37px;
+  left: 0;
+  width: 59.55px;
+  height: 1.54px;
+}
+
+.flow-layered.is-chart > img:nth-child(13) {
+  top: 48.87px;
+  left: 0;
+  width: 59.55px;
+  height: 1.54px;
+}
+
+.flow-layered.is-chart > img:nth-child(14) {
+  top: 57.38px;
+  left: 0;
+  width: 59.55px;
+  height: 1.54px;
+}
+
+.flow-layered.is-chart > img:nth-child(15) {
+  top: 6.79px;
+  left: 5px;
+  width: 28.18px;
+  height: 13.39px;
+}
+
+.flow-layered.is-chart > img:nth-child(16) {
+  top: 18.01px;
+  left: 1.41px;
+  width: 5.64px;
+  height: 5.61px;
+}
+
+.flow-layered.is-chart > img:nth-child(17) {
+  top: 8.96px;
+  left: 10.63px;
+  width: 5.64px;
+  height: 5.61px;
+}
+
+.flow-layered.is-chart > img:nth-child(18) {
+  top: 16.56px;
+  left: 18.32px;
+  width: 5.64px;
+  height: 5.7px;
+}
+
+.flow-layered.is-chart > img:nth-child(19) {
+  top: 3.26px;
+  left: 31px;
+  width: 5.64px;
+  height: 5.61px;
+}
+
+// The spreadsheet icon on a CSV tag
+.flow-layered.is-excel {
+  width: 23.88px;
+  height: 23.88px;
+}
+
+.flow-layered.is-excel > img:nth-child(1) {
+  top: 6.49px;
+  left: 8.07px;
+  width: 10.17px;
+  height: 11.75px;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(2) {
+  top: 6.56px;
+  left: 8.58px;
+  width: 9.08px;
+  height: 10.76px;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(3) {
+  top: 6.45px;
+  left: 8.31px;
+  width: 9.6px;
+  height: 11.17px;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(4) {
+  top: 6.56px;
+  left: 8.58px;
+  width: 9.08px;
+  height: 10.76px;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(5) {
+  top: 6.57px;
+  left: 8.6px;
+  width: 4.7px;
+  height: 2.69px;
+}
+
+.flow-layered.is-excel > img:nth-child(6) {
+  top: 6.57px;
+  left: 13.28px;
+  width: 4.37px;
+  height: 2.69px;
+}
+
+.flow-layered.is-excel > img:nth-child(7) {
+  top: 11.94px;
+  left: 13.28px;
+  width: 4.37px;
+  height: 2.69px;
+}
+
+.flow-layered.is-excel > img:nth-child(8) {
+  top: 11.94px;
+  left: 8.58px;
+  width: 9.08px;
+  height: 5.38px;
+}
+
+.flow-layered.is-excel > img:nth-child(9) {
+  top: 9.25px;
+  left: 8.58px;
+  width: 4.71px;
+  height: 2.69px;
+}
+
+.flow-layered.is-excel > img:nth-child(10) {
+  top: 9.25px;
+  left: 13.28px;
+  width: 4.37px;
+  height: 2.69px;
+}
+
+.flow-layered.is-excel > img:nth-child(11) {
+  top: 8.18px;
+  left: 4.74px;
+  width: 8.45px;
+  height: 8.45px;
+  opacity: 0.48;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(12) {
+  top: 8.91px;
+  left: 5.89px;
+  width: 6.05px;
+  height: 6.05px;
+  opacity: 0.48;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(13) {
+  top: 8.74px;
+  left: 5.73px;
+  width: 6.45px;
+  height: 6.45px;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(14) {
+  top: 8.91px;
+  left: 5.89px;
+  width: 6.05px;
+  height: 6.05px;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+}
+
+.flow-layered.is-excel > img:nth-child(15) {
+  top: 8.91px;
+  left: 5.89px;
+  width: 6.05px;
+  height: 6.05px;
+}
+
+.flow-layered.is-excel > img:nth-child(16) {
+  top: 5.89px;
+  left: 5.89px;
+  width: 12.11px;
+  height: 12.11px;
+}
+
+.flow-layered.is-excel > img:nth-child(17) {
+  top: 10.3px;
+  left: 7.45px;
+  width: 2.92px;
+  height: 3.3px;
+}
+
+.flow-layered.is-excel > img:nth-child(18) {
+  top: 8.91px;
+  left: 5.89px;
+  width: 6.05px;
+  height: 6.05px;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+}
+
+.flow-layered.is-excel > img:nth-child(19) {
+  top: 0;
+  left: 0;
+  width: 23.88px;
+  height: 23.88px;
+}

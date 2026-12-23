@@ -1,8 +1,10 @@
 // Classes for the values today's pages set in inline styles, which the content security policy
 // does not allow (spec 003 research R5). Each is a fixed list; src/server/common/helpers/
-// style-tokens.js names the same lists for templates, and a test checks the two agree.
+// style-tokens.js names the same lists for templates, and a test checks the two agree. The
+// posters' positions are set by each piece's place, so templates name no classes for them.
 // Loaded after the site's rules so each class wins as the inline style did.
 @use 'tones';
 @use 'grow';
 @use 'matrix';
 @use 'branches';
+@use 'posters';

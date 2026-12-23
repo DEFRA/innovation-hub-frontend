@@ -1,0 +1,44 @@
+{#
+  The "profile" poster: a portrait between what they see today and why it falls short, with a
+  quote and a wishlist underneath. From 1180px up each piece sits where the poster puts it; below
+  that it reads top to bottom.
+#}
+
+{% macro profilePoster(story, text) %}
+<figure class="profile-figure">
+  <div class="profile-portrait">
+    <img class="profile-portrait-circle" src="{{ story.art.portraitCircle }}" alt="" width="311.631" height="311.648">
+    {#- The circle's shadow does not export with its artwork, so the stylesheet draws it -#}
+    <span class="profile-portrait-shade" aria-hidden="true"></span>
+    <img class="profile-portrait-image" src="{{ story.media[story.portrait.media] }}" alt="{{ story.portrait.alt }}" width="1379" height="1141">
+  </div>
+  <figcaption>{{ story.portrait.caption }}</figcaption>
+</figure>
+<div class="profile-context">
+  {% for paragraph in story.context %}<p>{{ paragraph }}</p>{% endfor %}
+</div>
+<div class="profile-gap">
+  <p class="profile-gap-finding">{{ story.gap.finding }}</p>
+  <p class="profile-gap-quote">{{ story.gap.quote }}</p>
+  <div class="profile-gap-notes">
+    {% for note in story.gap.notes %}<p>{{ note }}</p>{% endfor %}
+  </div>
+</div>
+<blockquote class="profile-quote">
+  <span class="profile-quote-mark" aria-hidden="true">“</span>
+  <p>{{ story.quote }}</p>
+</blockquote>
+<section class="profile-wishlist" aria-labelledby="{{ story.person }}-wishlist">
+  <h3 id="{{ story.person }}-wishlist">{{ text.profileWishlistHeading }}</h3>
+  <ul>
+    {% for wish in story.wishlist %}
+    <li>
+      <img class="profile-rule" src="{{ story.art.wishlistRule }}" alt="" width="261.872" height="1.22834">
+      <h4>{{ wish.title }}</h4>
+      <img class="profile-rule" src="{{ story.art.wishlistRule }}" alt="" width="261.872" height="1.22834">
+      <p>{{ wish.detail }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}

@@ -1,0 +1,67 @@
+{#
+  The "systems" poster: what they told us, the systems they pull data from, and what it costs.
+  From 1180px up each piece sits where the poster puts it; below that it reads top to bottom.
+#}
+{% import "posters/parts.njk" as parts %}
+
+{% macro systemsPoster(story, text) %}
+<section class="story-step story-step-1" aria-label="{{ text.systemsFirstStepLabel }}">
+  <div class="story-figure">
+    <div class="story-portrait-glow" aria-hidden="true">
+      <img src="{{ story.art.portraitGlow }}" alt="" width="356.035" height="356.036">
+    </div>
+    <div class="story-portrait">
+      <img src="{{ story.media[story.portrait.media] }}" alt="{{ story.portrait.alt }}" width="2732" height="2048">
+    </div>
+    <span class="story-number" aria-hidden="true">1</span>
+  </div>
+  {% for quote in story.quotes %}
+  <blockquote class="story-quote story-quote-{{ loop.index }}">
+    <span class="story-quote-mark" aria-hidden="true">“</span>
+    <p>{{ quote.text }}</p>
+  </blockquote>
+  {% endfor %}
+</section>
+{{ parts.arrow('story-arrow-step-1', story.art.arrowStep1, 79.8335, 71.531) }}
+<section class="story-step story-step-2" aria-labelledby="story-step-2-title">
+  <div class="story-step-heading">
+    <span class="story-number" aria-hidden="true">2</span>
+    <h3 id="story-step-2-title">{{ story.howTheyWork.title }}</h3>
+  </div>
+  <div class="story-device" aria-hidden="true">
+    <img class="story-device-monitor" src="{{ story.art.monitorStep2 }}" alt="" width="112.173" height="109.465">
+    <img class="story-device-mouse" src="{{ story.art.mouseStep2 }}" alt="" width="34.2727" height="48.236">
+  </div>
+  {{ parts.stats(story.howTheyWork.stats) }}
+</section>
+<div class="story-fan" aria-hidden="true">
+  {#- Each arrow takes its size from its own file -#}
+  {% for tool in story.tools %}
+  {{ parts.arrow('story-arrow-' + tool.id, story.art[tool.arrowArt]) }}
+  {% endfor %}
+</div>
+<ul class="story-tools" aria-label="{{ text.systemsToolsLabel }}">
+  {% for tool in story.tools %}
+  <li class="story-tool story-tool-{{ tool.id }}">
+    <div class="story-stat">
+      <h4>{{ tool.name }}</h4>
+      {% if tool.detail %}<p>{{ tool.detail }}</p>{% endif %}
+    </div>
+    <img class="story-tool-icon" src="{{ story.media[tool.icon] }}" alt="" width="512" height="512">
+  </li>
+  {% endfor %}
+</ul>
+{{ parts.arrow('story-arrow-step-2', story.art.arrowStep2, 110.584, 42.5821) }}
+<section class="story-step story-step-3" aria-labelledby="story-step-3-title">
+  <div class="story-step-heading">
+    <span class="story-number" aria-hidden="true">3</span>
+    <h3 id="story-step-3-title">{{ story.cost.title }}</h3>
+  </div>
+  <div class="story-cost">
+    <img src="{{ story.art.costCircle }}" alt="" width="164.971" height="164.971">
+    <img class="story-cost-monitor" src="{{ story.art.monitorStep3 }}" alt="" width="96.6624" height="85.6104">
+    <p>{{ story.cost.burden }}</p>
+  </div>
+  {{ parts.stats(story.cost.stats) }}
+</section>
+{% endmacro %}

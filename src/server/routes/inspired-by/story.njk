@@ -4,6 +4,7 @@
   have no site navigation. The way back returns the reader to their place there.
 #}
 {% extends "layouts/bare.njk" %}
+{% from "posters/macro.njk" import appPoster %}
 
 {% block content %}
 <section class="story-intro">
@@ -23,6 +24,7 @@
       </nav>
       {% endif %}
     </header>
+    {{ appPoster({ story: story, text: text }) }}
   </article>
 </div>
 {% endblock %}

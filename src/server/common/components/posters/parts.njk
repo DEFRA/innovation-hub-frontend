@@ -1,0 +1,19 @@
+{#
+  Pieces the posters share.
+#}
+
+{#- An arrow between a poster's pieces: decorative, turned and placed by its class -#}
+{% macro arrow(class, src, width, height) %}
+<span class="story-arrow {{ class }}" aria-hidden="true"><img src="{{ src }}" alt=""{% if width %} width="{{ width }}" height="{{ height }}"{% endif %}></span>
+{% endmacro %}
+
+{% macro stats(list) %}
+<ul class="story-stats">
+  {%- for stat in list %}
+  <li class="story-stat">
+    <h4>{{ stat.figure }}</h4>
+    {% if stat.detail %}<p>{{ stat.detail }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{% endmacro %}

@@ -23,7 +23,8 @@ const text = {
   posterLabelWithParts:
     '{{personName}}: made-up poster, part {{part}} of {{partCount}}',
   pagerLabel: 'Made-up parts, showing {{part}} of {{partCount}}',
-  pagerPartLabel: 'Made-up part {{partNumber}} of {{partCount}}'
+  pagerPartLabel: 'Made-up part {{partNumber}} of {{partCount}}',
+  stepsLabel: 'How the made-up work goes'
 }
 
 const story = (key, path, data) => ({
@@ -56,7 +57,19 @@ const kinds = {
       part: 2,
       layout: 'icons'
     }),
-    story('checker', '/inspired-by/checker', { person: 'checker' })
+    {
+      ...story('checker', '/inspired-by/checker', {
+        person: 'checker',
+        steps: [],
+        illustration: { media: 'media/drawing.svg', alt: '' },
+        quote: 'A made-up quote.',
+        artwork: { stepArrow: 'media/arrow.svg' }
+      }),
+      media: {
+        'media/drawing.svg': '/media/drawing-address.svg',
+        'media/arrow.svg': '/media/arrow-address.svg'
+      }
+    }
   ]
 }
 
