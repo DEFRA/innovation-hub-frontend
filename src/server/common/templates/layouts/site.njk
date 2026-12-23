@@ -19,7 +19,7 @@
     {# Lays out the page for a reader without JavaScript: what scripts would reveal, shown #}
     <noscript><link href="{{ getAssetPath('src/client/stylesheets/noscript.scss') }}" rel="stylesheet"></noscript>
   </head>
-  <body>
+  <body data-module="dismiss-tooltips">
     {# First focusable element on every page: jumps past the site header (WCAG 2.4.1) #}
     <a class="skip-link" href="#main-content">{{ site.text.skipLinkText }}</a>
     {% block page %}{% endblock %}

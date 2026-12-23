@@ -1,0 +1,10 @@
+{#
+  The pack's "Back" link, at the top left of a page. The back-link script goes back in history
+  when there is any; otherwise the link leads to the page's parent.
+
+  params.href  the parent page, the home page unless the page names another
+  params.text  the link's words, from the layout item
+#}
+{% macro appBackLink(params) %}
+<a class="curated-back-link" href="{{ params.href }}" data-module="back-link">{{ params.text }}</a>
+{% endmacro %}

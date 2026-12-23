@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { nunjucksEnvironment } from '#/config/nunjucks/nunjucks.js'
 import { siteHeader } from './site-header.js'
+import { removeListenersAfterEachTest } from '#/test-helpers/dom-listeners.js'
 
 // The real header markup, with made-up copy
 function renderHeader({ hideOnScroll = false } = {}) {
@@ -33,27 +34,7 @@ function renderHeader({ hideOnScroll = false } = {}) {
   }
 }
 
-// Each test starts a header of its own, so remove the listeners it added to the shared window and
-// document when it ends
-let added
-
-beforeEach(() => {
-  added = []
-  for (const target of [window, document]) {
-    const add = target.addEventListener.bind(target)
-    vi.spyOn(target, 'addEventListener').mockImplementation((...args) => {
-      added.push([target, ...args])
-      add(...args)
-    })
-  }
-})
-
-afterEach(() => {
-  vi.restoreAllMocks()
-  for (const [target, ...args] of added) {
-    target.removeEventListener(...args)
-  }
-})
+removeListenersAfterEachTest()
 
 const pressEscape = () =>
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))

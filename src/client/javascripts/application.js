@@ -1,9 +1,15 @@
 // Scripts only add to pages, which work without them.
 import { startModules } from './start-modules.js'
+import { backLink } from './components/back-link.js'
+import { backToTop } from './components/back-to-top.js'
+import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { siteHeader } from './components/site-header.js'
 
 // Each module by the name pages give it in data-module
 const modules = {
+  'back-link': backLink,
+  'back-to-top': backToTop,
+  'dismiss-tooltips': dismissTooltips,
   'site-header': siteHeader
 }
 
