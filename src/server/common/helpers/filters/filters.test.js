@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import { filterAssessments, signalLevel, signalLevels } from './assess.js'
 import { byHorizon, horizonRanker } from './horizons.js'
 import { filterMissions } from './missions.js'
+import { filterPipeline } from './pipeline.js'
 import { chosen, firstOf, search } from './query.js'
 import { filterTeams } from './teams.js'
 
@@ -356,5 +357,34 @@ describe('/assess/teams', () => {
       'delivery-team': 1,
       'radical-team': 1
     })
+  })
+})
+
+describe('filterPipeline', () => {
+  const areas = [
+    { key: 'one', rows: [{ rating: 'clear' }, { rating: 'check' }] },
+    { key: 'two', rows: [{ rating: 'clear' }] }
+  ]
+
+  test('shows every area and row without a rating', () => {
+    expect(filterPipeline({}, areas)).toEqual({
+      rating: undefined,
+      areas,
+      shown: 3,
+      total: 3
+    })
+  })
+
+  test('keeps only rows of the rating, and areas that still have some', () => {
+    const result = filterPipeline({ rating: 'check' }, areas)
+
+    expect(result.rating).toBe('check')
+    expect(result.areas).toEqual([{ key: 'one', rows: [{ rating: 'check' }] }])
+    expect([result.shown, result.total]).toEqual([1, 3])
+  })
+
+  test('ignores an unknown rating, and takes the first of several', () => {
+    expect(filterPipeline({ rating: 'made-up' }, areas).rating).toBeUndefined()
+    expect(filterPipeline({ rating: ['clear', 'check'] }, areas).shown).toBe(2)
   })
 })

@@ -220,3 +220,55 @@ test('the address a form gives leaves out empty values and keeps the form’s ow
   expect(addressFor(colours, button('blue')).search).toBe('?q=one&colour=blue')
   expect(addressFor(colours, button('all')).search).toBe('?q=one')
 })
+
+describe('a filter of radios', () => {
+  // A made-up rating filter, sent by its button without script
+  function radios(rating = '') {
+    const radio = (value, label) =>
+      `<label><input type="radio" name="rating" value="${value}" data-filters-key="${value || 'all'}"${value === rating ? ' checked' : ''}>${label}</label>`
+    return `<main data-module="filters">
+      <form action="/made-up" method="get" data-filters-region="filter">
+        ${radio('', 'All')}${radio('high', 'High')}
+        <button type="submit" data-filters-apply>Apply</button>
+      </form>
+      <p role="status" data-filters-status>${rating || 'all'} shown</p>
+    </main>`
+  }
+
+  beforeEach(() => {
+    fetch.mockImplementation(
+      async (address) =>
+        new Response(radios(address.searchParams.get('rating') ?? ''))
+    )
+    document.body.innerHTML = radios()
+    filters(document.querySelector('main'))
+  })
+
+  test('hides the button that sends it without script', () => {
+    expect(document.querySelector('[data-filters-apply]').hidden).toBe(true)
+  })
+
+  test('applies a rating as it is chosen, and keeps the button hidden', async () => {
+    const radio = document.querySelector('input[value="high"]')
+    radio.checked = true
+    radio.dispatchEvent(new Event('change', { bubbles: true }))
+    await settle()
+
+    expect(fetched()).toEqual(['/made-up?rating=high'])
+    expect(document.querySelector('[data-filters-status]').textContent).toBe(
+      'high shown'
+    )
+    expect(document.querySelector('[data-filters-apply]').hidden).toBe(true)
+  })
+
+  test('announces each swap, so other modules can prepare what came back', async () => {
+    const updated = vi.fn()
+    document.body.addEventListener('filters:updated', updated)
+    const radio = document.querySelector('input[value="high"]')
+    radio.checked = true
+    radio.dispatchEvent(new Event('change', { bubbles: true }))
+    await settle()
+
+    expect(updated).toHaveBeenCalledTimes(1)
+  })
+})
