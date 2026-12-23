@@ -30,7 +30,26 @@ describe('ideaLookup', () => {
     })
   })
 
-  test('refuses a number no experiment has', () => {
+  test('names an idea with no page, such as a hidden card, without a link: by its original idea, or its area entry', () => {
+    const idea = ideaLookup(experiments, {
+      originals: [
+        madeUpItem('originalExperiment', 'made-up-nine', {
+          id: 9,
+          title: 'Made-up original nine'
+        })
+      ],
+      areas: [
+        madeUpItem('area', 'made-up-themes', {
+          groups: [{ entries: [{ idea: 7, title: 'Made-up entry seven' }] }]
+        })
+      ]
+    })
+
+    expect(idea(9)).toEqual({ id: 9, title: 'Made-up original nine' })
+    expect(idea(7)).toEqual({ id: 7, title: 'Made-up entry seven' })
+  })
+
+  test('refuses a number named nowhere', () => {
     expect(() => ideaLookup(experiments)(9)).toThrow(
       'No experiment has the idea number 9'
     )

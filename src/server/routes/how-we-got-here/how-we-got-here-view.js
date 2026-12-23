@@ -12,7 +12,14 @@ import {
 export const howWeGotHereQuery = {
   path: '/how-we-got-here',
   items: ['investment/investment'],
-  kinds: ['priorityOutcome', 'canvas', 'scoredItem', 'setAside', 'experiment']
+  kinds: [
+    'priorityOutcome',
+    'canvas',
+    'scoredItem',
+    'setAside',
+    'experiment',
+    'originalExperiment'
+  ]
 }
 
 // The chapters this page tells, in the order the content lists them. Today's page hides chapter
@@ -152,7 +159,10 @@ export function howWeGotHereView(content) {
   const { text } = content.page.data
   const investment = content.items['investment/investment'].data
   const pack = content.items['pack/pack'].data
-  const idea = ideaLookup(content.kinds.experiment)
+  const idea = ideaLookup(content.kinds.experiment, {
+    originals: content.kinds.originalExperiment,
+    areas: content.kinds.area
+  })
   const canvasesByKey = new Map(
     content.kinds.canvas.map((canvas) => [canvas.key, canvas])
   )

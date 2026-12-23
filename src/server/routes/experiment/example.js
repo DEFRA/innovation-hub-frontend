@@ -97,12 +97,11 @@ function canvasOf(experiment, content, text) {
     }
   }
 
+  // An example linking to an experiment with no page, such as a hidden card, has no link
   const linkTo = (idea) => {
     const linked = content.kinds.experiment.find(({ data }) => data.id === idea)
     if (!linked) {
-      throw new Error(
-        `Experiment ${id}'s example links to a missing one: ${idea}`
-      )
+      return undefined
     }
     return {
       href: `/experiment/${linked.key}`,

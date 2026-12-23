@@ -103,10 +103,10 @@ describe('the hub composition', () => {
     expect(view.branches).toEqual([])
   })
 
-  test('fails, naming the number, when it also shows a missing experiment', () => {
-    expect(() => hub([], [99])).toThrow(
-      'Area made-up-sequence also shows a missing experiment: 99'
-    )
+  test('leaves out an experiment it also shows that has no page, such as a hidden card', () => {
+    const view = hub([experiment(1, 'made-up-sequence', 'flavour')], [99])
+
+    expect(view.branches).toHaveLength(1)
   })
 
   test('fails with more flavours than the stylesheet places arrows for', () => {
@@ -225,10 +225,12 @@ describe('the stages composition', () => {
     })
   })
 
-  test('fails, naming the number, for a stage with no experiment', () => {
-    expect(() =>
-      stagesOf([experiment(1, 'made-up-sequence', 'stage')])
-    ).toThrow('Area made-up-sequence has a stage for a missing experiment: 7')
+  test('leaves out a stage whose experiment has no page, such as a hidden card', () => {
+    const view = stagesOf([experiment(1, 'made-up-sequence', 'stage')])
+
+    expect(view.stages.map(({ question }) => question)).toEqual([
+      'A made-up question?'
+    ])
   })
 })
 
