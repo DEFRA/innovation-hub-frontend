@@ -415,6 +415,7 @@ describe('the examples poster', () => {
       'scale-to-fit examples-piece examples-card examples-scenario'
     ])
     expect($('.scale-to-fit > .scale-to-fit-inner')).toHaveLength(4)
+    expect($('[data-module="scale-to-fit"]')).toHaveLength(4)
     expect($('.examples-voice figcaption').text()).toBe('A made-up role')
     expect($('.examples-title').text()).toBe('Made-up examples')
     expect($('.examples-tags li')).toHaveLength(2)

@@ -8,9 +8,11 @@ import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { exampleVideo } from './components/example-video.js'
 import { filters } from './components/filters.js'
 import { flipCard } from './components/flip-card.js'
+import { scaleToFit } from './components/scale-to-fit.js'
 import { scrollMemory } from './components/scroll-memory.js'
 import { siteHeader } from './components/site-header.js'
 import { storyBack } from './components/story-back.js'
+import { storyFrame } from './components/story-frame.js'
 import { storyPartScroll } from './components/story-part-scroll.js'
 import { tabs } from './components/tabs.js'
 import { workshop } from './components/workshop.js'
@@ -25,9 +27,11 @@ const modules = {
   'example-video': exampleVideo,
   filters,
   'flip-card': flipCard,
+  'scale-to-fit': scaleToFit,
   'scroll-memory': scrollMemory,
   'site-header': siteHeader,
   'story-back': storyBack,
+  'story-frame': storyFrame,
   'story-part-scroll': storyPartScroll,
   tabs,
   workshop

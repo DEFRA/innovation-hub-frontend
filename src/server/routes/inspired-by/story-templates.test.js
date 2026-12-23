@@ -200,6 +200,7 @@ describe('a story page', () => {
   test('frames the poster for its layout and part, labelled, with the team and the need', async () => {
     const $ = await open('/inspired-by/grower/2')
 
+    expect($('.story-frame').attr('data-module')).toBe('story-frame')
     const poster = $('.story-frame > article.story-poster')
     expect(poster.attr('class')).toBe('story-poster is-icons story-grower-2')
     expect(poster.attr('aria-label')).toBe(
