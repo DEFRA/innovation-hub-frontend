@@ -2,6 +2,7 @@
 import { startModules } from './start-modules.js'
 import { backLink } from './components/back-link.js'
 import { backToTop } from './components/back-to-top.js'
+import { chapterRail } from './components/chapter-rail.js'
 import { carousel } from './components/carousel.js'
 import { conceptVideo } from './components/concept-video.js'
 import { dismissTooltips } from './components/dismiss-tooltips.js'
@@ -22,6 +23,7 @@ const modules = {
   'back-link': backLink,
   'back-to-top': backToTop,
   carousel,
+  'chapter-rail': chapterRail,
   'concept-video': conceptVideo,
   'dismiss-tooltips': dismissTooltips,
   'example-video': exampleVideo,

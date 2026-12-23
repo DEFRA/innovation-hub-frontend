@@ -9,6 +9,7 @@ import { assessTeams } from '../routes/assess-teams/index.js'
 import { assessPersonas } from '../routes/assess-personas/index.js'
 import { assessThemes } from '../routes/assess-themes/index.js'
 import { workshop } from '../routes/workshop/index.js'
+import { howWeGotHere } from '../routes/how-we-got-here/index.js'
 import { inspiredBy } from '../routes/inspired-by/index.js'
 import { accessRefused } from '../routes/access-refused/index.js'
 import { auth } from '../routes/auth/index.js'
@@ -41,6 +42,7 @@ export const router = {
         assessThemes,
         workshop,
         inspiredBy,
+        howWeGotHere,
         accessRefused,
         robots,
         privacy,

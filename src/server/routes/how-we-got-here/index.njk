@@ -1,0 +1,393 @@
+{#
+  How we got here: how the working group went from every idea in the pack to a shortlist. The
+  funnel comes first, each chapter opens with its takeaway, detail sits in disclosures, and the
+  chapter-rail module marks the chapter being read. Without script the rail is a list of links.
+#}
+{% extends "layouts/curated.njk" %}
+{% from "back-link/macro.njk" import appBackLink %}
+{% from "prose/macro.njk" import appProse %}
+
+{% macro ideaLink(item) -%}
+<a href="{{ item.href }}">{{ text.ideaLinkText | fillPlaceholders({ ideaId: item.id, ideaTitle: item.title }) }}</a>
+{%- endmacro %}
+
+{% macro ideaChips(ideas, linked) -%}
+<span class="inv-chips">
+  {%- for item in ideas -%}
+  {%- if linked -%}
+  <a href="{{ item.href }}" title="{{ item.title }}">{{ text.ideaLinkText | fillPlaceholders({ ideaId: item.id, ideaTitle: item.title }) }}</a>
+  {%- else -%}
+  <span title="{{ item.title }}">{{ text.ideaChipText | fillPlaceholders({ ideaId: item.id }) }}</span>
+  {%- endif -%}
+  {%- endfor -%}
+</span>
+{%- endmacro %}
+
+{% macro counter(item, class) -%}
+<span class="impact-counter {{ class }} colour-{{ item.colour }}{% if item.moved %} is-moved{% endif %}" aria-hidden="true"{% if class != 'is-static' %} title="{{ item.label }}"{% endif %}>{{ item.marker }}</span>
+{%- endmacro %}
+
+{% macro chapterHead(chapter) %}
+<header class="inv-chapter-head">
+  <span class="inv-chapter-number" aria-hidden="true">{{ chapter.number }}</span>
+  <h2 id="{{ chapter.id }}-title">{{ chapter.title }}</h2>
+  {% if chapter.takeaway %}<p class="inv-takeaway">{{ chapter.takeaway }}</p>{% endif %}
+</header>
+{% endmacro %}
+
+{% macro nextLink(chapter) %}
+{% if chapter.next %}
+<a class="inv-next" href="#{{ chapter.next.id }}"><span>{{ text.nextLinkLabel }}</span> {{ chapter.next.number }} {{ chapter.next.title }} <b aria-hidden="true">↓</b></a>
+{% endif %}
+{% endmacro %}
+
+{% macro whyChapter() %}
+<div class="inv-split">
+  <div class="inv-prose">
+    <h3 class="inv-h3">{{ text.iipHeading }}</h3>
+    {% for paragraph in investment.whatIsAnIip %}<p>{{ paragraph }}</p>{% endfor %}
+  </div>
+  <aside class="inv-note">
+    <p class="inv-kicker">{{ text.socialValueKicker }}</p>
+    <p>{{ investment.socialValueNote }}</p>
+  </aside>
+</div>
+<h3 class="inv-h3">{{ text.driversHeading }}</h3>
+<ol class="inv-drivers">
+  {% for driver in investment.modernisationDrivers %}
+  <li>
+    <span class="inv-drivers-num" aria-hidden="true">{{ loop.index | ideaNumber }}</span>
+    <span class="inv-drivers-text">{{ driver }}</span>
+  </li>
+  {% endfor %}
+</ol>
+<p class="inv-source">{{ text.driversSource }}</p>
+<h3 class="inv-h3">{{ text.outcomesHeading }}</h3>
+<ul class="inv-outcomes">
+  {% for outcome in outcomes %}
+  <li>
+    <strong>{{ outcome.name }}</strong>
+    <span>{{ outcome.text }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro criteriaChapter() %}
+{% set letters = text.criterionLetters %}
+{% set names = text.criterionShortNames %}
+<div class="inv-equation" role="img" aria-label="{{ text.equationLabel }}">
+  <span class="inv-term"><b>{{ letters[0] }}</b> {{ names[0] }}</span>
+  <span class="inv-op" aria-hidden="true">+</span>
+  <span class="inv-term"><b>{{ letters[1] }}</b> {{ names[1] }}</span>
+  <span class="inv-op" aria-hidden="true">+</span>
+  <span class="inv-term"><b>{{ letters[2] }}</b> {{ names[2] }}</span>
+  <span class="inv-op" aria-hidden="true">=</span>
+  <span class="inv-term is-result">{{ text.equationResult }} <small>{{ text.impactScale }}</small></span>
+  <span class="inv-term is-apart"><b>{{ letters[3] }}</b> {{ names[3] }} <small>{{ text.deliverabilityScale }}</small></span>
+</div>
+<div class="inv-prose"><p>{{ investment.criteriaAgreement }}</p></div>
+<div class="inv-criteria">
+  {% for criterion in investment.criteria %}
+  <article class="inv-criterion is-{{ criterion.axis | lower }}">
+    <header>
+      <span class="inv-letter" aria-hidden="true">{{ criterion.letter }}</span>
+      <h3>{{ criterion.name }}</h3>
+      <span class="inv-tag">{{ criterion.axis }}</span>
+    </header>
+    <p class="inv-question">{{ criterion.question }}</p>
+    <ol class="inv-scale" aria-label="{{ text.criterionScaleLabel }}">
+      {% for step in criterion.scale %}
+      <li>
+        <b>{{ step.score }}</b>
+        <span>{{ step.text }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="inv-source"><strong>{{ text.criterionLookForLabel }}</strong> {{ criterion.lookFor }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro screeningChapter() %}
+<ol class="inv-flow">
+  {% for check in investment.screeningChecks %}
+  <li>
+    <span class="inv-flow-step">{{ text.screeningCheckLabel | fillPlaceholders({ checkNumber: loop.index }) }}</span>
+    <h3>{{ check.question }}</h3>
+    <p>{{ check.detail }}</p>
+    <p class="inv-if-no"><b>{{ text.screeningIfLabel | fillPlaceholders({ setAsideIf: check.setAsideIf | lower }) }}</b> {{ check.then }}</p>
+  </li>
+  {% endfor %}
+  <li>
+    <span class="inv-flow-step">{{ text.screeningThenLabel }}</span>
+    <h3>{{ text.screeningCombineHeading }}</h3>
+    <p>{{ investment.consolidateStep }}</p>
+  </li>
+  <li class="is-end">
+    <span class="inv-flow-step">{{ text.screeningThenLabel }}</span>
+    <h3>{{ text.screeningScoreHeading }}</h3>
+    <p>{{ text.screeningScoreText }}</p>
+  </li>
+</ol>
+<p class="inv-source">{{ text.screeningNote }}</p>
+{% endmacro %}
+
+{% macro setAsideChapter() %}
+<figure class="inv-split-bar">
+  <div class="inv-bar" role="img" aria-label="{{ splitBar.label }}">
+    {%- for segment in splitBar.segments %}
+    <span class="{% if segment.kept %}is-kept {% endif %}{{ segment.growClass }}"><b>{{ segment.count }}</b></span>
+    {%- endfor %}
+  </div>
+  {#- The second step sits under the kept segment: the kept ideas, grouped into the items scored #}
+  <div class="inv-bar-step" aria-hidden="true">
+    {%- for segment in splitBar.segments %}{% if not segment.kept %}<span class="{{ segment.growClass }}"></span>{% endif %}{% endfor %}
+    {%- for segment in splitBar.segments %}{% if segment.kept %}
+    <div class="{{ segment.growClass }}">
+      <p>
+        <strong>{{ text.splitBarStepCount | fillPlaceholders({ keptCount: keptCount, scoredCount: scoredCount }) }}</strong>
+        <span>{{ text.splitBarStepText | fillPlaceholders({ scoredCount: scoredCount }) }}</span>
+      </p>
+    </div>
+    {%- endif %}{% endfor %}
+  </div>
+  <figcaption>
+    <ul>
+      {% for segment in splitBar.segments %}
+      <li{% if segment.kept %} class="is-kept"{% endif %}><i aria-hidden="true"></i>{{ segment.label }} <b>{{ segment.count }}</b></li>
+      {% endfor %}
+    </ul>
+  </figcaption>
+</figure>
+<h3 class="inv-h3">{{ text.setAsideHeading }}</h3>
+<div class="inv-reasons">
+  {% for reason in reasons %}
+  <section class="inv-reason" aria-labelledby="reason-{{ reason.key }}">
+    <div class="inv-reason-head">
+      <strong class="inv-count">{{ reason.items.length }}</strong>
+      <div>
+        <h4 id="reason-{{ reason.key }}">{{ reason.name }}</h4>
+        <p>{{ reason.explainer }}</p>
+      </div>
+    </div>
+    <ul class="inv-reason-items">
+      {% for item in reason.items %}
+      <li>
+        {{ ideaLink(item.idea) }}
+        <span>{{ item.note }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+<h3 class="inv-h3">{{ text.combinedHeading }}</h3>
+<ul class="inv-combined">
+  {% for canvas in canvases %}{% if canvas.combinedBecause %}
+  <li>
+    <a href="#canvas-{{ canvas.key }}" class="colour-{{ canvas.colour }}">
+      <strong>{{ canvas.name }}</strong>
+      {{ ideaChips(canvas.ideas) }}
+    </a>
+    <p>{{ canvas.combinedBecause }}</p>
+  </li>
+  {% endif %}{% endfor %}
+</ul>
+<details class="inv-more">
+  <summary>{{ text.mergedSummary }}</summary>
+  <ul>
+    {% for merge in merged %}
+    <li>
+      {%- for part in text.mergedItem | placeholderParts -%}
+      {%- if part.name == 'mergedIdea' -%}<b>{{ text.ideaLinkText | fillPlaceholders({ ideaId: merge.idea, ideaTitle: merge.title }) }}</b>
+      {%- elif part.name == 'intoIdea' -%}{{ ideaLink(merge.into) }}
+      {%- elif part.name == 'why' -%}{{ merge.why }}
+      {%- else -%}{{ part.text }}
+      {%- endif -%}
+      {%- endfor -%}
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endmacro %}
+
+{% macro quadrantLabel(key, class) -%}
+<span class="impact-quadrant-label {{ class }}" aria-hidden="true"><strong>{{ quadrants[key].name }}</strong><span>{{ quadrants[key].position }}</span></span>
+{%- endmacro %}
+
+{% macro scoringChapter() %}
+<div class="inv-prose">
+  <p>{{ text.scoringIntro | fillPlaceholders(values) }}</p>
+</div>
+{#- The working group's 2×2. Each counter in the legend links to its canvas further down the page.
+    An idea the group moved sits in the quadrant they chose, with a dashed edge; its scores are
+    never changed to make it fit #}
+<figure class="impact-matrix">
+  <div class="impact-matrix-frame">
+    {{ quadrantLabel('strategic-bet', 'is-left') }}
+    {{ quadrantLabel('quick-win', 'is-right') }}
+    <div class="impact-matrix-plot" role="img" aria-label="{{ matrixLabel }}">
+      <div class="impact-quadrant is-strategic-bet"></div>
+      <div class="impact-quadrant is-quick-win"></div>
+      <div class="impact-quadrant is-not-now"><strong>{{ quadrants['not-now'].name }}</strong><span>{{ quadrants['not-now'].position }}</span></div>
+      <div class="impact-quadrant is-fill-in"><strong>{{ quadrants['fill-in'].name }}</strong><span>{{ quadrants['fill-in'].position }}</span></div>
+      {% for item in scored %}
+      {{ counter(item, item.matrixClasses) }}
+      {% endfor %}
+    </div>
+    <span class="impact-axis is-up" aria-hidden="true">{{ text.matrixImpactAxis }} <b>↑</b></span>
+    <span class="impact-axis is-across" aria-hidden="true">{{ text.matrixDeliverabilityAxis }} <b>→</b></span>
+  </div>
+  <figcaption>
+    <p class="impact-legend-key">{{ text.matrixLegendKey }}</p>
+    <div class="impact-legend-head" aria-hidden="true">
+      <span>{{ text.matrixLegendIdeaHeading }}</span>
+      <span class="impact-legend-cols">
+        {%- for letter in text.criterionLetters %}<abbr title="{{ text.criterionShortNames[loop.index0] }}">{{ letter }}</abbr>{% endfor -%}
+      </span>
+    </div>
+    <ol class="impact-legend">
+      {% for item in scored %}
+      <li>
+        <a href="#canvas-{{ item.canvas }}">
+          {{ counter(item, 'is-static') }}
+          <span class="impact-legend-name">
+            <strong>{{ item.label }}</strong>
+            {% if item.version %}<span>{{ item.version }}</span>{% endif %}
+          </span>
+          <span class="impact-legend-scores" aria-label="{{ item.scoresLabel }}">
+            <span class="impact-legend-cols" aria-hidden="true"><span>{{ item.scores.s }}</span><span>{{ item.scores.e }}</span><span>{{ item.scores.r }}</span><span>{{ item.scores.d }}</span></span>
+          </span>
+          <span class="impact-legend-quadrant">{{ item.quadrant }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </figcaption>
+</figure>
+<details class="inv-more">
+  <summary>{{ text.scoringNotesSummary }}</summary>
+  {{ appProse({ blocks: prose.scoringNotes }) }}
+</details>
+{% endmacro %}
+
+{% macro canvasesChapter() %}
+<div class="inv-ledger-head" aria-hidden="true">
+  {% for heading in text.ledgerHeadings %}<span>{{ heading }}</span>{% endfor %}
+</div>
+<ol class="inv-ledger">
+  {% for canvas in canvases %}
+  <li>
+    <details id="canvas-{{ canvas.key }}" class="inv-ledger-row {{ canvas.toneClass }}">
+      <summary>
+        <h3>{{ canvas.name }}</h3>
+        {{ ideaChips(canvas.ideas) }}
+        <span class="inv-ledger-idea">{{ canvas.idea }}</span>
+        <span class="inv-ledger-landed">
+          {% for item in canvas.scored %}
+          <span class="inv-ledger-score">
+            {{ counter(item, 'is-static') }}
+            <span>
+              <b>{{ item.quadrant }}</b>
+              {% if item.rowNote %}<small>{{ item.rowNote }}</small>{% elif canvas.scored.length > 1 and item.version %}<small>{{ item.version }}</small>{% endif %}
+            </span>
+          </span>
+          {% endfor %}
+        </span>
+        <span class="inv-ledger-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="inv-ledger-panel">
+        <div>
+          <h4>{{ text.canvasValueHeading }}</h4>
+          <p>{{ canvas.value }}</p>
+        </div>
+        <div>
+          <h4>{{ text.canvasScopeHeading }}</h4>
+          <p>{{ canvas.scope }}</p>
+        </div>
+        <div>
+          <h4>{{ text.canvasConstraintsHeading }}</h4>
+          <p>{{ canvas.constraints }}</p>
+        </div>
+        {% if canvas.sessionNotes %}
+        <div class="inv-ledger-notes">
+          <h4>{{ text.canvasSessionNotesHeading }}</h4>
+          <ul>{% for note in canvas.sessionNotes %}<li>{{ note }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if canvas.ideas.length > 1 %}
+        <p class="inv-ledger-links">
+          <span>{{ text.canvasIdeasLabel }}</span> {{ ideaChips(canvas.ideas, true) }}
+        </p>
+        {% endif %}
+      </div>
+    </details>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% set chapterBodies = {
+  'why': whyChapter,
+  'criteria': criteriaChapter,
+  'screening': screeningChapter,
+  'set-aside': setAsideChapter,
+  'scoring': scoringChapter,
+  'canvases': canvasesChapter
+} %}
+
+{% block content %}
+<section class="inv-hero" aria-labelledby="inv-title">
+  <div class="inv-hero-inner">
+    <div class="area-hero-crumbs">
+      {{ appBackLink({ href: '/', text: site.text.backLinkText }) }}
+    </div>
+    <p class="inv-hero-meta">
+      <span class="inv-tag is-ink">{{ text.heroTag }}</span>
+    </p>
+    <h1 id="inv-title">{{ text.heroTitle }}</h1>
+    <p class="inv-hero-lede">{{ text.heroLede | fillPlaceholders(values) }}</p>
+  </div>
+</section>
+<section class="inv-short" aria-labelledby="inv-short-title">
+  <div class="inv-short-inner">
+    <h2 id="inv-short-title" class="inv-kicker">{{ text.funnelHeading | fillPlaceholders(values) }}</h2>
+    <ol class="inv-funnel {{ funnelClass }}">
+      {% for step in funnel %}
+      <li>
+        <a href="{{ step.href }}">
+          <strong>{{ step.value }}</strong>
+          <span>{{ step.label }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+<div class="inv-layout">
+  <nav class="inv-rail" aria-label="{{ text.railNavLabel }}" data-module="chapter-rail" data-position-text="{{ text.railPosition }}">
+    <p class="inv-rail-label">{{ text.railLabel }}</p>
+    <ol>
+      {% for chapter in chapters %}
+      <li>
+        <a href="#{{ chapter.id }}">
+          <span aria-hidden="true">{{ chapter.number }}</span>
+          {{ chapter.short }}
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </nav>
+  <div class="inv-chapters">
+    {% for chapter in chapters %}
+    <section class="inv-chapter" id="{{ chapter.id }}" aria-labelledby="{{ chapter.id }}-title">
+      {{ chapterHead(chapter) }}
+      <div class="inv-chapter-body">{{ chapterBodies[chapter.id]() }}</div>
+      {{ nextLink(chapter) }}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
