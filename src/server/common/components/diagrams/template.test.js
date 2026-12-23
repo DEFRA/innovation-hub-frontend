@@ -190,6 +190,55 @@ describe('the diagrams', () => {
     expect($('blockquote span').attr('aria-hidden')).toBe('true')
   })
 
+  test.each([
+    [
+      'proactive-funding',
+      'Made-up today versus made-up tomorrow',
+      ['current step', 8, 'proactive step', 5]
+    ],
+    [
+      'living-land-shift',
+      'Made-up reactive versus made-up living',
+      ['reactive step', 6, 'living step', 6]
+    ],
+    [
+      'know-before-team',
+      'Made-up late versus made-up early',
+      ['late step', 6, 'early step', 4]
+    ]
+  ])(
+    'the %s shift sets two columns of steps side by side',
+    (name, label, steps) => {
+      const $ = draw(name)
+      const [todayName, todayCount, nextName, nextCount] = steps
+
+      expect($('figure.proactive-funding-shift').attr('aria-label')).toBe(label)
+      expect($('.proactive-funding-flow').attr('role')).toBe('list')
+      const columns = $('.proactive-flow-column[role=listitem]').toArray()
+      expect(columns).toHaveLength(2)
+      expect(texts($, $(columns[0]).find('> p'))).toEqual(['Made-up today'])
+      expect(texts($, $(columns[0]).find('li'))).toEqual(
+        Array.from(
+          { length: todayCount },
+          (_, i) => `Made-up ${todayName} ${i + 1}`
+        )
+      )
+      expect(texts($, $(columns[1]).find('li'))).toEqual(
+        Array.from(
+          { length: nextCount },
+          (_, i) => `Made-up ${nextName} ${i + 1}`
+        )
+      )
+    }
+  )
+
+  test('only proactive funding has a note after its columns', () => {
+    expect(
+      texts(draw('proactive-funding'), '.proactive-funding-note p')
+    ).toEqual(['A made-up lead.', 'A made-up body.'])
+    expect(draw('living-land-shift')('.proactive-funding-note')).toHaveLength(0)
+  })
+
   test('are drawn where prose names them', () => {
     const $ = load(
       nunjucksEnvironment.renderString(

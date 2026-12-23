@@ -1,7 +1,7 @@
 {#
   A diagram the site draws, by the name the content gives it: in prose, or around an experiment's
-  example. Each draws its words from its own `diagram-…` page item. A name with no diagram fails
-  the page, rather than leave a gap.
+  example. Each draws its words from its own `diagram-…` page item. The content can name only
+  these, and a name with no diagram fails the page, rather than leave a gap.
 
   params.name   the diagram's name
   params.pages  the diagram page items' data, by key, as the page read them
@@ -11,6 +11,7 @@
 {% from "diagrams/assembly-line.njk" import appAssemblyLine %}
 {% from "diagrams/know-before-you-build.njk" import appKnowBeforeYouBuild %}
 {% from "diagrams/prevent-reconcile.njk" import appPreventReconcile, appPreventReconcileShift %}
+{% from "diagrams/shift.njk" import appProactiveFunding, appLivingLandShift, appKnowBeforeTeam %}
 
 {% macro appDiagram(params) %}
 {%- set pages = params.pages -%}
@@ -29,6 +30,12 @@
 {{ appPreventReconcile(pages['diagram-prevent-reconcile']) }}
 {% elif name == 'prevent-reconcile-shift' %}
 {{ appPreventReconcileShift(pages['diagram-prevent-reconcile-shift']) }}
+{% elif name == 'proactive-funding' %}
+{{ appProactiveFunding(pages['diagram-proactive-funding']) }}
+{% elif name == 'living-land-shift' %}
+{{ appLivingLandShift(pages['diagram-living-land-shift']) }}
+{% elif name == 'know-before-team' %}
+{{ appKnowBeforeTeam(pages['diagram-know-before-team']) }}
 {% else %}
 {{ fail('No diagram is called ' + name) }}
 {% endif %}

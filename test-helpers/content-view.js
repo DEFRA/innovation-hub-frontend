@@ -477,9 +477,35 @@ export const madeUpDiagramPages = {
       shiftTo: madeUpList('to', 2)
     }
   },
-  'diagram-know-before-team': { text: {} },
-  'diagram-living-land-shift': { text: {} },
-  'diagram-proactive-funding': { text: {} }
+  'diagram-proactive-funding': {
+    text: {
+      ariaLabel: 'Made-up today versus made-up tomorrow',
+      columnLabels: ['Made-up today', 'Made-up towards'],
+      columnTitles: ['The made-up model', 'The proactive made-up model'],
+      currentSteps: madeUpList('current step', 8),
+      proactiveSteps: madeUpList('proactive step', 5),
+      noteLead: 'A made-up lead.',
+      noteBody: 'A made-up body.'
+    }
+  },
+  'diagram-living-land-shift': {
+    text: {
+      ariaLabel: 'Made-up reactive versus made-up living',
+      columnLabels: ['Made-up today', 'The made-up future'],
+      columnTitles: ['Made-up reactive', 'Made-up living'],
+      reactiveSteps: madeUpList('reactive step', 6),
+      livingRecordSteps: madeUpList('living step', 6)
+    }
+  },
+  'diagram-know-before-team': {
+    text: {
+      ariaLabel: 'Made-up late versus made-up early',
+      columnLabels: ['Made-up today', 'With a made-up guide'],
+      columnTitles: ['Made-up late', 'Made-up early'],
+      todaySteps: madeUpList('late step', 6),
+      withGuideSteps: madeUpList('early step', 4)
+    }
+  }
 }
 
 const diagramItems = Object.fromEntries(

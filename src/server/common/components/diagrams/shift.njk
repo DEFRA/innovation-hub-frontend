@@ -1,0 +1,65 @@
+{#
+  Two ways of doing something side by side: today's, and what could replace it, each a column of
+  steps. Proactive funding, the living land record and know before you build (the team's view)
+  draw their own words from their `diagram-…` page items: the figure's label, each column's label
+  and title, and its steps.
+#}
+
+{#
+  params.label    names the figure
+  params.columns  each { label, title, steps }
+  params.note     the lead and body of a note after the columns, if any
+#}
+{% macro shift(params) %}
+<figure class="proactive-funding-shift" aria-label="{{ params.label }}">
+  <div class="proactive-funding-flow" role="list">
+    {% for column in params.columns %}
+    <div class="proactive-flow-column" role="listitem">
+      <p>{{ column.label }}</p>
+      <h3>{{ column.title }}</h3>
+      <ol>{% for step in column.steps %}<li><span>{{ step }}</span></li>{% endfor %}</ol>
+    </div>
+    {% endfor %}
+  </div>
+  {% if params.note %}
+  <div class="proactive-funding-note">
+    <p>{{ params.note.lead }}</p>
+    <p>{{ params.note.body }}</p>
+  </div>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{% macro appProactiveFunding(page) %}
+{%- set t = page.text -%}
+{{ shift({
+  label: t.ariaLabel,
+  columns: [
+    { label: t.columnLabels[0], title: t.columnTitles[0], steps: t.currentSteps },
+    { label: t.columnLabels[1], title: t.columnTitles[1], steps: t.proactiveSteps }
+  ],
+  note: { lead: t.noteLead, body: t.noteBody }
+}) }}
+{% endmacro %}
+
+{% macro appLivingLandShift(page) %}
+{%- set t = page.text -%}
+{{ shift({
+  label: t.ariaLabel,
+  columns: [
+    { label: t.columnLabels[0], title: t.columnTitles[0], steps: t.reactiveSteps },
+    { label: t.columnLabels[1], title: t.columnTitles[1], steps: t.livingRecordSteps }
+  ]
+}) }}
+{% endmacro %}
+
+{% macro appKnowBeforeTeam(page) %}
+{%- set t = page.text -%}
+{{ shift({
+  label: t.ariaLabel,
+  columns: [
+    { label: t.columnLabels[0], title: t.columnTitles[0], steps: t.todaySteps },
+    { label: t.columnLabels[1], title: t.columnTitles[1], steps: t.withGuideSteps }
+  ]
+}) }}
+{% endmacro %}
