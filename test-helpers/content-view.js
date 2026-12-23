@@ -85,7 +85,7 @@ const siteItems = {
           body: madeUpProse('Start somewhere made up.'),
           starts: [
             {
-              slug: 'a-made-up-experiment',
+              slug: 'made-up-1',
               title: 'A made-up experiment',
               reason: 'It is made up.'
             },

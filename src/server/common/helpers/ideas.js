@@ -17,8 +17,8 @@ export function liveIdeas(areas, experiments) {
 
 /**
  * An idea by its number: its title and its page, from its experiment. An idea with no page, such
- * as a card an editor has hidden, is named without a link: by its original idea's title, or its
- * entry in an area. A number named nowhere is an error.
+ * as a card an editor has hidden, has no link: it is named by its original idea's title or its
+ * entry in an area, or by its number alone when nothing else names it.
  */
 export function ideaLookup(experiments, { originals = [], areas = [] } = {}) {
   const byNumber = new Map(
@@ -43,9 +43,6 @@ export function ideaLookup(experiments, { originals = [], areas = [] } = {}) {
         href: `/experiment/${experiment.key}`
       }
     }
-    if (!names.has(id)) {
-      throw new Error(`No experiment has the idea number ${id}`)
-    }
-    return { id, title: names.get(id) }
+    return names.has(id) ? { id, title: names.get(id) } : { id }
   }
 }

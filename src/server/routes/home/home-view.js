@@ -38,8 +38,22 @@ function areaCount(area, experiments) {
 /** The home page's context, from content read with `withSite(homeQuery)`. */
 export function homeView(content) {
   const site = siteContext(content)
-  const landing = content.items['pack/pack'].data.landing
   const { area: areas, experiment: experiments } = content.kinds
+  const pages = new Set(experiments.map((experiment) => experiment.key))
+  const { landing: packLanding } = content.items['pack/pack'].data
+  // A suggested start links to its experiment only while it has a page: not a hidden card's
+  const landing = {
+    ...packLanding,
+    sections: packLanding.sections.map((section) => ({
+      ...section,
+      ...(section.starts && {
+        starts: section.starts.map(({ slug, ...start }) => ({
+          ...start,
+          ...(pages.has(slug) && { slug })
+        }))
+      })
+    }))
+  }
   const people = content.kinds.inspirationPerson
   const peopleByKey = byKey(people)
   const scored = content.kinds.scoredItem
