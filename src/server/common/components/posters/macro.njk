@@ -1,0 +1,18 @@
+{#
+  The body of a story's poster, by its layout (spec 003 research R5).
+
+  params.story  the story's data, with `media` (its images' addresses by path) and `art` (its
+                artwork's addresses by name)
+  params.text   the story page's copy
+#}
+{% from "posters/systems.njk" import systemsPoster %}
+{% from "posters/steps.njk" import stepsPoster %}
+{% from "posters/profile.njk" import profilePoster %}
+
+{% macro appPoster(params) %}
+{%- set layout = params.story.layout -%}
+{%- if layout == 'systems' %}{{ systemsPoster(params.story, params.text) }}
+{%- elif layout == 'steps' %}{{ stepsPoster(params.story, params.text) }}
+{%- elif layout == 'profile' %}{{ profilePoster(params.story, params.text) }}
+{%- endif %}
+{% endmacro %}

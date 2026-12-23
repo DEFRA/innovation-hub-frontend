@@ -1,0 +1,74 @@
+{#
+  The "steps" poster: a numbered run of up to six steps, each with its icon in a soft circle, then
+  a quote over a faded illustration. From 1180px up each piece sits where the poster puts it, by
+  its step's place (the stylesheet's tokens/_posters.scss); below that the steps read top to bottom.
+#}
+
+{#- Icons built from several pieces of artwork, stacked as the design stacks them: each piece is
+    placed by its place in the stack -#}
+{% set stacks = {
+  table: ['tableGroup1', 'tableGroup2', 'tableGroup3', 'tableGroup2', 'tableGroup4', 'tableGroup5',
+    'tableGroup6', 'tableGroup7', 'tableGroup8', 'tableGroup8', 'tableGroup8'],
+  chart: ['chartGroup9', 'chartGroup10', 'chartGroup11', 'chartGroup12', 'chartGroup13',
+    'chartGroup14', 'chartGroup13', 'chartGroup15', 'chartGroup16', 'chartGroup17', 'chartGroup18',
+    'chartGroup19', 'chartGroup19', 'chartGroup19', 'chartGroup20', 'chartGroup21', 'chartGroup22',
+    'chartGroup23', 'chartGroup24'],
+  excel: ['excelRectangle1', 'excelVector1', 'excelRectangle2', 'excelVector2', 'excelVector3',
+    'excelVector4', 'excelVector5', 'excelVector6', 'excelVector7', 'excelVector8',
+    'excelRectangle3', 'excelVector9', 'excelRectangle4', 'excelVector10', 'excelVector11',
+    'excelVector12', 'excelVector13', 'excelVector14', 'excelGroup']
+} %}
+
+{#- Icons that are one piece of artwork, with its size -#}
+{% set singles = {
+  monitor: { art: 'iconStep1', width: 62.5938, height: 62.5971 },
+  keyboard: { art: 'iconStep2', width: 72.2492, height: 74.5838 },
+  magnifier: { art: 'iconStep3', width: 54.9523, height: 55.0776 },
+  checklist: { art: 'iconStep4', width: 68.1631, height: 61.6285 }
+} %}
+
+{% macro stack(art, name, class) -%}
+<span class="flow-layered is-{{ name }}{% if class %} {{ class }}{% endif %}" aria-hidden="true">
+  {%- for piece in stacks[name] %}<img src="{{ art[piece] }}" alt="">{% endfor -%}
+</span>
+{%- endmacro %}
+
+{% macro stepsPoster(story, text) %}
+<ol class="flow-steps" aria-label="{{ text.stepsLabel }}">
+  {% for step in story.steps %}
+  {#- The poster has places for six steps, and tags on the first five -#}
+  {% if loop.index <= 6 %}
+  <li class="flow-step">
+    {% if step.tag and loop.index <= 5 %}
+    <span class="flow-tag is-{{ step.tag }}">
+      {%- if step.tag == 'csv' -%}
+      {{ stack(story.art, 'excel', 'flow-tag-icon') }}{{ text.stepsTagCsv }}
+      {%- else -%}
+      <img class="flow-tag-icon" src="{{ story.art.iconManualWork }}" alt="" width="14.949" height="14.949">{{ text.stepsTagManualWork }}
+      {%- endif -%}
+    </span>
+    {% endif %}
+    <span class="flow-number" aria-hidden="true">{{ loop.index }}</span>
+    <p class="flow-text">{{ step.text }}</p>
+    <span class="flow-circle" aria-hidden="true">
+      <img class="flow-glow" src="{{ story.art.stepGlow }}" alt="" width="151.464" height="151.464">
+      {%- set single = singles[step.icon] %}
+      {% if single %}
+      <img class="flow-icon-art" src="{{ story.art[single.art] }}" alt="" width="{{ single.width }}" height="{{ single.height }}">
+      {% else %}
+      <span class="flow-icon-art">{{ stack(story.art, step.icon) }}</span>
+      {% endif %}
+    </span>
+  </li>
+  {% endif %}
+  {% endfor %}
+</ol>
+<div class="flow-arrows" aria-hidden="true">
+  {%- for arrow in range(0, 5) %}<img src="{{ story.art.stepArrow }}" alt="" width="35.5949" height="33.4406">{% endfor -%}
+</div>
+<img class="flow-illustration" src="{{ story.media[story.illustration.media] }}" alt="{{ story.illustration.alt }}" width="2732" height="2048">
+<blockquote class="flow-quote">
+  <span class="flow-quote-mark" aria-hidden="true">“</span>
+  <p>{{ story.quote }}”</p>
+</blockquote>
+{% endmacro %}
