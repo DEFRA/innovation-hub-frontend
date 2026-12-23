@@ -2,14 +2,14 @@
   The static header of the older pages: the wordmark and the page's own links.
 
   params.text   the page's headerWordmark, headerHomeLabel and navLabel
-  params.links  each { href, text }
+  params.links  each { href, text, current }: the link to the page itself is marked current
 #}
 {% macro appStaticHeader(params) %}
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="{{ params.text.headerHomeLabel }}">{{ params.text.headerWordmark }}</a>
   <nav aria-label="{{ params.text.navLabel }}">
     {% for link in params.links %}
-    <a href="{{ link.href }}">{{ link.text }}</a>
+    <a href="{{ link.href }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.text }}</a>
     {% endfor %}
   </nav>
 </header>

@@ -1,5 +1,5 @@
-// What the scripts switch (spec 003 research R7). Loaded after today's rules, whose display
-// values would otherwise show a hidden panel.
+// What the scripts switch (spec 003 research R7), and the parts of a filtered view the server
+// hides. Loaded after today's rules, whose display values would otherwise show a hidden part.
 
 // The tab panels and their parts that the tabs do not show
 [role='tabpanel'][hidden],
@@ -9,5 +9,11 @@
 
 // Each tab panel's name, which the tab gives when a script runs the tabs
 .tab-panel-label {
+  display: none;
+}
+
+// A filtered view's part that does not show for this view, such as the message that nothing
+// matches when something does (research R8)
+[data-filters-region][hidden] {
   display: none;
 }

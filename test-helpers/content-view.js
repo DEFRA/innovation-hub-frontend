@@ -608,3 +608,85 @@ export function madeUpExperimentView(
     }
   })
 }
+
+/** A made-up original idea, as the assessment pages list it. */
+export const madeUpOriginal = (id, data = {}) =>
+  madeUpItem(
+    'originalExperiment',
+    `${String(id).padStart(2, '0')}-made-up-idea`,
+    {
+      id,
+      title: `Made-up idea ${id}`,
+      proposition: `A made-up proposition for idea ${id}.`,
+      horizon: 'Now',
+      illustration: 'media/illustrations/made-up.svg',
+      cardColour: 'yellow',
+      strategy: {
+        primaryMission: 'M1',
+        rationale: `A made-up reason for idea ${id}.`
+      },
+      value: {
+        lenses: ['A made-up lens'],
+        valueChain: ['A made-up step', 'A made-up result']
+      },
+      ...data
+    }
+  )
+
+/** What the assessment pages share: their header, the calls, missions, teams and horizons. */
+export const madeUpAssessment = {
+  navigation: madeUpItem('page', 'assess-navigation', {
+    text: {
+      wordmarkText: 'Made-up pack',
+      wordmarkAriaLabel: 'Made-up pack home',
+      navAriaLabel: 'Made-up navigation',
+      navLinkTexts: [
+        'Ideas',
+        'Teams',
+        'Missions',
+        'Themes',
+        'People',
+        'Challenges',
+        'Export'
+      ]
+    }
+  }),
+  calls: ['do-first', 'learn-first', 'later'].map((key) =>
+    madeUpItem(
+      'portfolioCall',
+      key,
+      { name: `MADE-UP ${key.toUpperCase()}` },
+      {}
+    )
+  ),
+  missions: [1, 2, 3].map((n) =>
+    madeUpItem('transformationMission', `m${n}`, {
+      code: `M${n}`,
+      name: `Made-up mission ${n}`,
+      prompt: `What would made-up mission ${n} ask?`
+    })
+  ),
+  teams: ['wayfinders', 'delivery-team', 'radical-team'].map((key) =>
+    madeUpItem('deliveryTeam', key, {
+      name: key.toUpperCase(),
+      shortName: `Made-up ${key}`,
+      title: `A made-up ${key}`,
+      composition: 'Made-up people',
+      mission: 'To try made-up ideas.',
+      bestWhen: 'The idea is made up.',
+      boundary: 'Anything real.'
+    })
+  ),
+  horizons: ['Now', 'Next', 'Later'].map((name) =>
+    madeUpItem('horizon', name.toLowerCase(), { name })
+  )
+}
+
+/** An assessment page's content: its page item, the shared header, and the kinds it lists. */
+export function madeUpAssessView(key, text, kinds = {}) {
+  return madeUpView({
+    page: madeUpItem('page', key, { text }),
+    items: { 'page/assess-navigation': madeUpAssessment.navigation },
+    kinds
+  })
+}

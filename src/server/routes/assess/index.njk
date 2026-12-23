@@ -1,0 +1,124 @@
+{#
+  /assess: how to read the signals and the labels, every candidate with its call filter and title
+  search, and what evidence should decide afterwards. The filter and the search are the address
+  (research R8): a call button or the search box sends a GET form, and the filters module swaps
+  the results in place when it runs.
+#}
+{% extends "layouts/static.njk" %}
+
+{% macro signal(label, level, note) %}
+<div class="assessment-signal level-{{ level }}">
+  <span>{{ label }}</span>
+  <strong>{{ text['signalLevel' + (level | capitalize)] }}</strong>
+  <small>{{ note }}</small>
+</div>
+{% endmacro %}
+
+{#- A signal's letter, filled to its level, and the level in words for a screen reader -#}
+{% macro miniSignal(level, letter, hidden) %}
+{%- set words = text['signalLevel' + (level | capitalize)] | lower -%}
+<i data-level="{{ level | upper }}"><span aria-hidden="true">{{ letter }}</span><span class="visually-hidden">{{ hidden | fillPlaceholders({ valueLevel: words, evidenceLevel: words, learnabilityLevel: words }) }}</span></i>
+{%- endmacro %}
+
+{% block content %}
+<section class="assess-hero">
+  <div>
+    <div class="assess-hero-heading">
+      <h1>{{ text.heroTitle }}</h1>
+      <p class="illustration-badge">{{ text.illustrationBadge }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="assessment-method" aria-labelledby="method-title">
+  <div class="assessment-method-heading">
+    <h2 id="method-title">{{ text.methodHeading }}</h2>
+  </div>
+  <div class="assessment-method-grid">
+    {% for signal in method %}
+    <article class="colour-{{ signal.colour }}"><span>{{ signal.number }}</span><h3>{{ signal.title }}</h3><p>{{ signal.question }}</p><small>{{ signal.detail }}</small></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="portfolio-context" aria-labelledby="portfolio-context-title">
+  <div class="portfolio-context-intro">
+    <p class="eyebrow">{{ text.contextEyebrow }}</p>
+    <h2 id="portfolio-context-title">{{ text.contextHeading }}</h2>
+    <p>{{ text.contextIntro }}</p>
+  </div>
+  <div class="portfolio-context-list">
+    {% for call in contextCalls %}
+    <article>
+      <span class="portfolio-call call-{{ call.key }}">{{ call.label }}</span>
+      <div><h3>{{ call.heading }}</h3><p>{{ call.detail }}</p></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="assessment-board" aria-labelledby="board-title">
+  <div class="assessment-board-heading">
+    <div><h2 id="board-title">{{ text.boardHeading }}</h2></div>
+    <div class="assessment-board-actions">
+      {%- for link in viewLinks %}<a href="{{ link.href }}">{{ link.text }} <span aria-hidden="true">↗</span></a>{% endfor -%}
+      <p role="status" data-filters-status>{{ text.boardShownStatus | fillPlaceholders({ shownCount: rows | length }) }}</p>
+    </div>
+  </div>
+  <div class="assessment-controls">
+    {# The search's form, which keeps the call chosen; the search box is in it by its form attribute #}
+    <form id="assessment-search" action="/assess" method="get" hidden data-filters-region="search">
+      <input type="hidden" name="call" value="{{ call or '' }}"{% if not call %} disabled{% endif %}>
+    </form>
+    <label><span>{{ text.searchLabel }}</span><input type="search" name="q" value="{{ q }}" placeholder="{{ text.searchPlaceholder }}" form="assessment-search"></label>
+    <form class="assessment-call-filters" role="group" aria-label="{{ text.callFiltersAriaLabel }}" action="/assess" method="get" data-filters-region="calls">
+      <input type="hidden" name="q" value="{{ q }}"{% if not q %} disabled{% endif %}>
+      <button type="submit" data-filters-key="all" aria-pressed="{{ 'false' if call else 'true' }}"{% if not call %} class="is-active"{% endif %}>{{ text.callFilterAllText }} <span>{{ total }}</span></button>
+      {%- for each in calls %}<button type="submit" name="call" value="{{ each.key }}" data-filters-key="{{ each.key }}" aria-pressed="{{ 'true' if each.active else 'false' }}"{% if each.active %} class="is-active"{% endif %}>{{ each.name }} <span>{{ each.count }}</span></button>{% endfor %}
+    </form>
+  </div>
+
+  <div class="assessment-list" data-filters-region="results">
+    {% for row in rows %}
+    <details class="assessment-row">
+      <summary>
+        <span class="assessment-number">{{ row.number | ideaNumber }}</span>
+        <span class="assessment-title"><strong>{{ row.title }}</strong><small>{{ row.horizon }}</small></span>
+        <span class="portfolio-call call-{{ row.call.key }}">{{ row.call.name }}</span>
+        {#- The fill shows the level; the hidden text says it, so it is not colour alone (WCAG 1.4.1) #}
+        <span class="assessment-mini-signals">
+          {{- miniSignal(row.levels.value, text.miniSignalValueLetter, text.miniSignalValueHidden) -}}
+          {{- miniSignal(row.levels.evidence, text.miniSignalEvidenceLetter, text.miniSignalEvidenceHidden) -}}
+          {{- miniSignal(row.levels.learnability, text.miniSignalLearnabilityLetter, text.miniSignalLearnabilityHidden) -}}
+        </span>
+        <span class="assessment-toggle" aria-hidden="true">+</span>
+      </summary>
+      <div class="assessment-row-body">
+        <div class="assessment-row-copy"><p>{{ row.proposition }}</p><p class="assessment-call-copy">{{ row.call.copy }}</p><a href="/experiment/{{ row.slug }}">{{ text.readExperimentLinkText }} <span aria-hidden="true">↗</span></a></div>
+        <div class="assessment-signal-grid">
+          {{ signal(text.signalValueLabel, row.levels.value, text.signalValueNote | fillPlaceholders({ prize: row.scores.prize, leverage: row.scores.leverage })) }}
+          {{ signal(text.signalEvidenceLabel, row.levels.evidence, text.signalEvidenceNote | fillPlaceholders({ problem: row.scores.problem, mechanism: row.scores.mechanism })) }}
+          {{ signal(text.signalLearnabilityLabel, row.levels.learnability, text.signalLearnabilityNote | fillPlaceholders({ learnability: row.scores.learnability })) }}
+        </div>
+        <dl><div><dt>{{ text.testShapeLabel }}</dt><dd>{{ row.scores.shape }}</dd></div><div><dt>{{ text.durationLabel }}</dt><dd>{{ row.scores.duration }}</dd></div><div><dt>{{ text.coreTeamLabel }}</dt><dd>{{ text.coreTeamValue | fillPlaceholders({ fte: row.scores.fte }) }}</dd></div></dl>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  <p class="assessment-empty" data-filters-region="empty"{% if rows | length %} hidden{% endif %}>{{ text.emptyMessage }}</p>
+</section>
+
+<section class="assessment-gates">
+  <div><p class="eyebrow">{{ text.gatesEyebrow }}</p><h2>{{ text.gatesHeading }}</h2></div>
+  <ol>
+    {% for gate in gates %}
+    <li>
+      <span>{{ loop.index | ideaNumber }}</span>
+      <strong>{{ gate.name }}</strong>
+      <p>{{ gate.meaning }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  <p>{{ text.gatesFootnote }}</p>
+</section>
+{% endblock %}
