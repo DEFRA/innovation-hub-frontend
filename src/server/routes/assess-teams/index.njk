@@ -1,0 +1,111 @@
+{#
+  /assess/teams: the delivery teams, and the ideas in a lane for the team that might try each
+  first, with a team filter and a search. The filter and the search are the address (research
+  R8): the team buttons and the search box send GET forms, and the filters module swaps the lanes
+  in place when it runs.
+#}
+{% extends "layouts/static.njk" %}
+
+{% block content %}
+<section class="team-assess-hero">
+  <div class="team-assess-hero-grid">
+    <h1>{{ text.heroTitle }}</h1>
+    <div class="team-assess-hero-copy">
+      <p>{{ text.heroIntro }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="team-profile-section" aria-labelledby="team-profile-title">
+  <div class="team-profile-heading">
+    <h2 id="team-profile-title">{{ text.profilesHeading }}</h2>
+    <p>{{ text.profilesIntro }}</p>
+  </div>
+  <div class="team-profile-grid">
+    {% for profile in profiles %}
+    <article class="team-profile-card team-{{ profile.key }}">
+      <span class="team-profile-number">{{ profile.number }}</span>
+      <p class="team-profile-label">{{ profile.shortName }}</p>
+      <h3>{{ profile.title }}</h3>
+      <p class="team-composition">{{ profile.composition }}</p>
+      <p>{{ profile.mission }}</p>
+      <dl>
+        <div><dt>{{ text.profileBestWhenLabel }}</dt><dd>{{ profile.bestWhen }}</dd></div>
+        <div><dt>{{ text.profileWatchForLabel }}</dt><dd>{{ profile.boundary }}</dd></div>
+      </dl>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="team-fit-board" aria-labelledby="team-fit-title">
+  <div class="team-fit-board-heading">
+    <div>
+      <p class="eyebrow">{{ text.boardEyebrow }}</p>
+      <h2 id="team-fit-title">{{ text.boardHeading }}</h2>
+    </div>
+    <p role="status" data-filters-status>{{ text.boardShownStatus | fillPlaceholders({ shownCount: shown, totalCount: total }) }}</p>
+  </div>
+  <div class="team-fit-controls">
+    {# The search's form, which keeps the team chosen; the search box is in it by its form attribute #}
+    <form id="team-fit-search" action="/assess/teams" method="get" hidden data-filters-region="search">
+      <input type="hidden" name="team" value="{{ team or '' }}"{% if not team %} disabled{% endif %}>
+    </form>
+    <label>
+      <span>{{ text.searchLabel }}</span>
+      <input type="search" name="q" value="{{ q }}" placeholder="{{ text.searchPlaceholder }}" form="team-fit-search">
+    </label>
+    <form class="team-fit-filters" role="group" aria-label="{{ text.teamFiltersAriaLabel }}" action="/assess/teams" method="get" data-filters-region="teams">
+      <input type="hidden" name="q" value="{{ q }}"{% if not q %} disabled{% endif %}>
+      <button type="submit" data-filters-key="all" aria-pressed="{{ 'false' if team else 'true' }}"{% if not team %} class="is-active"{% endif %}>{{ text.teamFilterAllText }} <span>{{ total }}</span></button>
+      {% for each in filters %}
+      <button type="submit" name="team" value="{{ each.key }}" data-filters-key="{{ each.key }}" aria-pressed="{{ 'true' if each.active else 'false' }}"{% if each.active %} class="is-active"{% endif %}>{{ each.name }} <span>{{ each.count }}</span></button>
+      {% endfor %}
+    </form>
+  </div>
+
+  <div class="team-fit-columns{% if single %} is-single{% endif %}" data-filters-region="lanes">
+    {% for lane in lanes %}
+    <section class="team-fit-lane team-{{ lane.key }}" aria-labelledby="lane-{{ lane.key }}">
+      <header>
+        <span>{{ lane.count }}</span>
+        <h3 id="lane-{{ lane.key }}">{{ lane.name }}</h3>
+        <p>{{ lane.title }}</p>
+      </header>
+      <div class="team-fit-stack">
+        {% for ticket in lane.tickets %}
+        <article class="team-fit-ticket">
+          <div class="team-fit-ticket-topline">
+            <span>{{ text.ticketExperimentLabel | fillPlaceholders({ experimentNumber: ticket.number | ideaNumber }) }}</span>
+            <span>{{ ticket.horizon }}</span>
+          </div>
+          <h4><a href="/experiment/{{ ticket.slug }}">{{ ticket.title }}</a></h4>
+          <p>{{ ticket.rationale }}</p>
+          {% if ticket.firstTest %}
+          <p class="team-fit-test"><span>{{ text.ticketFirstTestLabel }}</span>{{ text.ticketFirstTestDetail | fillPlaceholders({ shape: ticket.firstTest.shape, duration: ticket.firstTest.duration }) }}</p>
+          {% endif %}
+          {% if ticket.alsoFits | length %}
+          <p class="team-fit-secondary"><span>{{ text.ticketAlsoFitsLabel }}</span>{{ ticket.alsoFits | join(' · ') }}</p>
+          {% endif %}
+          <a class="team-fit-link" href="/experiment/{{ ticket.slug }}" target="_blank" rel="noopener noreferrer">{{ text.ticketLinkText }}<span class="visually-hidden">{{ text.ticketLinkHidden | fillPlaceholders({ experimentTitle: ticket.title }) }}</span> <span aria-hidden="true">↗</span></a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="team-fit-empty" data-filters-region="empty"{% if shown %} hidden{% endif %}>{{ text.emptyMessage }}</p>
+</section>
+
+<section class="team-fit-conversation">
+  <div>
+    <p class="eyebrow">{{ text.conversationEyebrow }}</p>
+    <h2>{{ text.conversationHeading }}</h2>
+  </div>
+  <ol>
+    {% for item in conversation %}
+    <li><span>{{ item.number }}</span><strong>{{ item.question }}</strong><p>{{ item.detail }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
