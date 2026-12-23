@@ -14,6 +14,7 @@ import { inspiredBy } from '../routes/inspired-by/index.js'
 import { about } from '../routes/about/index.js'
 import { accessibility } from '../routes/accessibility/index.js'
 import { styleguide } from '../routes/styleguide/index.js'
+import { publication } from '../routes/publication/index.js'
 import { challenges } from '../routes/challenges/index.js'
 import { pipelineCheck } from '../routes/pipeline-check/index.js'
 import { accessRefused } from '../routes/access-refused/index.js'
@@ -53,6 +54,7 @@ export const router = {
         challenges,
         accessibility,
         styleguide,
+        publication,
         accessRefused,
         robots,
         privacy,

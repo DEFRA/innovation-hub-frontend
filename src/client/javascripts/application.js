@@ -10,6 +10,7 @@ import { exampleVideo } from './components/example-video.js'
 import { filters } from './components/filters.js'
 import { flipCard } from './components/flip-card.js'
 import { pipelineTable } from './components/pipeline-table.js'
+import { publicationToolbar } from './components/publication-toolbar.js'
 import { scaleToFit } from './components/scale-to-fit.js'
 import { scrollMemory } from './components/scroll-memory.js'
 import { siteHeader } from './components/site-header.js'
@@ -31,6 +32,7 @@ const modules = {
   filters,
   'flip-card': flipCard,
   'pipeline-table': pipelineTable,
+  'publication-toolbar': publicationToolbar,
   'scale-to-fit': scaleToFit,
   'scroll-memory': scrollMemory,
   'site-header': siteHeader,
