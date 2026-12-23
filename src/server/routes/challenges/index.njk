@@ -1,0 +1,95 @@
+{#
+  Challenges: the systemic challenge, its root causes, the leverage points and other ways to frame
+  it. It has the older static header, as today.
+#}
+{% extends "layouts/static.njk" %}
+
+{% block content %}
+<section class="challenge-hero">
+  <div class="challenge-hero-copy">
+    <p class="eyebrow">{{ text.heroEyebrow }}</p>
+    <h1>{{ text.heroTitle }}</h1>
+  </div>
+  <div class="thread-panel" role="group" aria-label="{{ text.threadLabel }}">
+    <p>{{ text.threadIntro }}</p>
+    <ol>
+      {% for step in text.threadSteps %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+    <p>{{ text.threadOutro }}</p>
+  </div>
+</section>
+<section class="challenge-causes" aria-labelledby="challenge-causes-title">
+  <div class="challenge-section-heading">
+    <p class="eyebrow">{{ text.causesEyebrow }}</p>
+    <h2 id="challenge-causes-title">{{ text.causesHeading }}</h2>
+  </div>
+  <div class="cause-list">
+    {% for cause in causes %}
+    <article class="cause-card">
+      <p class="section-number">{{ loop.index | ideaNumber }}</p>
+      <div>
+        <h3>{{ cause.title }}</h3>
+        {% for paragraph in cause.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if cause.emphasis %}<p class="cause-emphasis">{{ cause.emphasis }}</p>{% endif %}
+        {% if cause.bullets %}
+        <ul class="cause-bullets">
+          {% for item in cause.bullets %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if cause.integration %}
+        <dl class="integration-list">
+          {% for each in cause.integration %}
+          <div>
+            <dt>{{ each.role }}</dt>
+            <dd>{{ each.work }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+        {% if cause.quote %}<blockquote>{{ cause.quote }}</blockquote>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="challenge-leverage" aria-labelledby="challenge-leverage-title">
+  <div class="challenge-section-heading">
+    <p class="eyebrow">{{ text.leverageEyebrow }}</p>
+    <h2 id="challenge-leverage-title">{{ text.leverageHeading }}</h2>
+  </div>
+  <div class="leverage-table-wrap">
+    <table class="leverage-table" aria-labelledby="challenge-leverage-title">
+      <thead>
+        <tr>
+          {% for heading in text.leverageColumnHeadings %}<th scope="col">{{ heading }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in leverage %}
+        <tr>
+          <th scope="row">{{ item.point }}</th>
+          <td data-label="{{ text.leverageColumnHeadings[1] }}">
+            <span class="impact-pill impact-{{ item.level }}">{{ item.impact }}</span>
+          </td>
+          <td data-label="{{ text.leverageColumnHeadings[2] }}">{{ item.why }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="challenge-framings" aria-labelledby="challenge-framings-title">
+  <div class="challenge-section-heading">
+    <p class="eyebrow">{{ text.framingsEyebrow }}</p>
+    <h2 id="challenge-framings-title">{{ text.framingsHeading }}</h2>
+  </div>
+  <div class="framing-grid">
+    {% for framing in text.framings %}
+    <article>
+      <p class="section-number">{{ loop.index | ideaNumber }}</p>
+      <h3>{{ framing }}</h3>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

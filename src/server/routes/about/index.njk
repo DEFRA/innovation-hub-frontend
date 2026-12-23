@@ -1,0 +1,34 @@
+{#
+  About: how Wayfinders could support Defra's transformation missions. It has the older static
+  header, as today.
+#}
+{% extends "layouts/static.njk" %}
+{% from "prose/macro.njk" import appProse %}
+
+{% block content %}
+<section class="wayfinder-hero">
+  <h1>{{ text.heroTitle }}</h1>
+  <div class="wayfinder-intro-panel">
+    {{ appProse({ blocks: prose.heroIntro }) }}
+  </div>
+</section>
+<section class="wayfinder-offer" aria-labelledby="wayfinder-offer-title">
+  <div class="challenge-section-heading">
+    <p class="eyebrow">{{ text.offerEyebrow }}</p>
+    <h2 id="wayfinder-offer-title">{{ text.offerHeading }}</h2>
+  </div>
+  <div class="wayfinder-offer-grid">
+    {% for offer in offers %}
+    <article>
+      <p class="mission-tag">{{ offer.mission }}</p>
+      <h3>{{ offer.title }}</h3>
+      <p>{{ offer.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="wayfinder-close">
+  <p class="eyebrow">{{ text.closingEyebrow }}</p>
+  <p>{{ text.closingText }}</p>
+</section>
+{% endblock %}

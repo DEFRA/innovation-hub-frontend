@@ -11,6 +11,8 @@ import { assessThemes } from '../routes/assess-themes/index.js'
 import { workshop } from '../routes/workshop/index.js'
 import { howWeGotHere } from '../routes/how-we-got-here/index.js'
 import { inspiredBy } from '../routes/inspired-by/index.js'
+import { about } from '../routes/about/index.js'
+import { challenges } from '../routes/challenges/index.js'
 import { pipelineCheck } from '../routes/pipeline-check/index.js'
 import { accessRefused } from '../routes/access-refused/index.js'
 import { auth } from '../routes/auth/index.js'
@@ -45,6 +47,8 @@ export const router = {
         inspiredBy,
         howWeGotHere,
         pipelineCheck,
+        about,
+        challenges,
         accessRefused,
         robots,
         privacy,
