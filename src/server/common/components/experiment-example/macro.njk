@@ -1,0 +1,122 @@
+{#
+  An experiment's example (section 05), laid out by its style: a canvas, the original
+  experiment's example in one domain or several, or a narrative. Diagrams it names sit above its
+  card or inside it, after the example. Each tab's panel is in the page, those not selected
+  hidden: the tabs script switches them, and the noscript stylesheet shows them all.
+
+  params.example  what experiment-view's exampleOf gives
+  params.text     the experiment page's copy
+  params.prose    the experiment's prose parameters: values, media and the words for videos
+#}
+{% from "prose/macro.njk" import appProse %}
+{% from "example-video/macro.njk" import appExampleVideo, appNarratedVideo %}
+{% from "illustration/macro.njk" import appIllustration %}
+{% from "diagram/macro.njk" import appDiagram %}
+
+{#- Example prose: quoted lines in spans, as today's example narratives -#}
+{% macro exampleProse(blocks, media, prose) -%}
+{{ appProse({} | assign(prose, { blocks: blocks, media: media, variant: 'example' })) }}
+{%- endmacro %}
+
+{% macro exampleVideo(video, text, prose) %}
+{% if video.narration %}
+{{ appNarratedVideo({
+  src: video.src,
+  poster: video.poster,
+  captions: video.captions,
+  label: video.narration.label,
+  caption: video.narration.caption,
+  captionsLabel: text.videoCaptionsTrackLabel
+}) }}
+{% else %}
+{{ appExampleVideo({
+  media: video.src,
+  poster: video.poster,
+  label: prose.video.silentLabel | fillPlaceholders({ experimentTitle: prose.video.experimentTitle }),
+  playText: prose.video.playText,
+  playLabel: prose.video.playLabel
+}) }}
+{% endif %}
+{% endmacro %}
+
+{% macro tabList(tabs, label, class) %}
+<div class="domain-selector{% if class %} {{ class }}{% endif %}" role="tablist" aria-label="{{ label }}" data-module="tabs">
+  {% for tab in tabs %}
+  <button type="button" role="tab" id="{{ tab.tabId }}" aria-controls="{{ tab.panelId }}" aria-selected="{{ 'true' if tab.selected else 'false' }}" tabindex="{{ 0 if tab.selected else -1 }}"{% if tab.selected %} class="is-active"{% endif %}>{{ tab.label }}</button>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#- A flow of steps drawn from text, with the example's drawing; one for each perspective that
+    has its own, shown with its panel -#}
+{% macro flow(diagram, several) %}
+<figure class="example-system-diagram"{% if several %} data-tab-panel="{{ diagram.panelId }}"{% if not diagram.selected %} hidden{% endif %}{% endif %}>
+  <figcaption>{{ diagram.caption }}</figcaption>
+  <div class="example-diagram-track" role="group" aria-label="{{ diagram.description }}">
+    {% for step in diagram.steps %}
+    <div class="example-diagram-node{% if step.result %} is-result{% endif %}">
+      <span>{{ step.number }}</span>
+      <div><b>{{ step.text }}</b>{% if step.detail %}<p class="example-step-detail">{{ step.detail }}</p>{% endif %}</div>
+      {% if not step.result %}<i aria-hidden="true">→</i>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="example-diagram-illustration">{{ appIllustration(diagram.illustration) }}</div>
+</figure>
+{% endmacro %}
+
+{% macro canvas(example, text, prose) %}
+{%- set c = example.canvas -%}
+{%- set video = example.video -%}
+<div class="curated-example">
+  {% if c.tabs and not c.tabsAfterDrawing %}{{ tabList(c.tabs, text.perspectiveTabsLabel) }}{% endif %}
+  <div class="example-canvas is-policy-example{% if c.drawing %} has-inquiry-stack{% endif %}">
+    {% if c.drawing %}{{ appDiagram({ name: c.drawing }) }}{% endif %}
+    {% for diagram in c.flows %}{{ flow(diagram, c.flows.length > 1) }}{% endfor %}
+    {% if video.placement == 'under-drawing' or video.placement == 'above-scene' %}{{ exampleVideo(video, text, prose) }}{% endif %}
+    {% if c.screens %}{{ fail('No screens are called ' + c.screens) }}{% endif %}
+    {% if c.tabs and c.tabsAfterDrawing %}{{ tabList(c.tabs, text.perspectiveTabsLabel, 'is-after-diagram') }}{% endif %}
+    {% for scene in c.scenes %}
+    <div id="{{ scene.panelId }}" class="example-scene"{% if scene.tabId %} role="tabpanel" aria-labelledby="{{ scene.tabId }}"{% if not scene.selected %} hidden{% endif %}{% endif %}>
+      <span class="eyebrow">{{ text.exampleSceneLabel }}</span>
+      <div class="example-narrative">{{ exampleProse(scene.blocks, scene.media, prose) }}</div>
+      {% if scene.value %}<p class="domain-value"><strong>{{ text.domainOutcomeLabel }}</strong>{{ scene.value }}</p>{% endif %}
+      {% if scene.link %}<a href="{{ scene.link.href }}">{{ scene.link.text }}</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if video and not video.placement %}{{ exampleVideo(video, text, prose) }}{% endif %}
+</div>
+{% endmacro %}
+
+{% macro domains(example, text, prose) %}
+<span class="eyebrow example-scene-label">{{ text.exampleSceneLabel }}</span>
+{{ tabList(example.domains, text.domainTabsLabel) }}
+{% for domain in example.domains %}
+<div id="{{ domain.panelId }}" class="example-narrative" role="tabpanel" aria-labelledby="{{ domain.tabId }}"{% if not domain.selected %} hidden{% endif %}>
+  {{ exampleProse(domain.blocks, example.media, prose) }}
+</div>
+{#- What the domain's example would achieve, after its panel and shown with it -#}
+{% if domain.value %}<p class="domain-value" data-tab-panel="{{ domain.panelId }}"{% if not domain.selected %} hidden{% endif %}><strong>{{ text.domainOutcomeLabel }}</strong>{{ domain.value }}</p>{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro appExperimentExample(params) %}
+{%- set example = params.example -%}
+<div class="scenario-section{% if example.frame.above %} has-stack-diagram{% endif %}{% if example.frame.unframed %} is-unframed{% endif %}">
+  {% if example.frame.above %}{{ appDiagram({ name: example.frame.above }) }}{% endif %}
+  <div class="scenario-card">
+    {% if example.canvas %}
+    {{ canvas(example, params.text, params.prose) }}
+    {% elif example.domains %}
+    {{ domains(example, params.text, params.prose) }}
+    {% else %}
+    <div class="example-narrative">
+      {{ exampleProse(example.narrative.blocks, example.narrative.media, params.prose) }}
+      {% if example.video %}{{ exampleVideo(example.video, params.text, params.prose) }}{% endif %}
+    </div>
+    {% endif %}
+    {% if example.frame.below %}{{ appDiagram({ name: example.frame.below }) }}{% endif %}
+  </div>
+</div>
+{% endmacro %}

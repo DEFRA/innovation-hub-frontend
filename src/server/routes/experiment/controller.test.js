@@ -47,7 +47,8 @@ describe('#experimentController', () => {
       'experiment',
       'makeOrBreak',
       'priorityOutcomeMap',
-      'priorityOutcome'
+      'priorityOutcome',
+      'originalExperiment'
     ])
     expect(h.view).toHaveBeenCalledWith(
       'experiment/index',

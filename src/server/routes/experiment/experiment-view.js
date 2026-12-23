@@ -2,6 +2,7 @@ import { fillPlaceholders } from '#/config/nunjucks/filters/fill-placeholders.js
 import { ideaNumber } from '#/config/nunjucks/filters/idea-number.js'
 import { plainText } from '#/server/common/helpers/plain-text.js'
 import { siteContext } from '#/server/common/helpers/site.js'
+import { exampleOf } from './example.js'
 
 /** What an experiment's page reads, with the shared parts (spec 003 research R2). */
 export function experimentQuery(slug) {
@@ -12,7 +13,8 @@ export function experimentQuery(slug) {
       'experiment',
       'makeOrBreak',
       'priorityOutcomeMap',
-      'priorityOutcome'
+      'priorityOutcome',
+      'originalExperiment'
     ]
   }
 }
@@ -170,6 +172,7 @@ export function experimentView(content, { now = new Date() } = {}) {
       },
       questions: questionsOf(data.questions, text),
       value: { ...data.value, tags: whereTags(data.value, text) },
+      example: exampleOf(content.page, content, text),
       smallest: data.smallestExperiment,
       makeOrBreak: makeOrBreak?.data,
       connections: {

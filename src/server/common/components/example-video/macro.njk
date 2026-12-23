@@ -12,3 +12,23 @@
   <button type="button" class="example-video-toggle" aria-label="{{ params.playLabel }}" hidden>{{ params.playText }}</button>
 </figure>
 {% endmacro %}
+
+{#
+  A narrated video with sound: the browser's own controls, and no autoplay or loop. Its captions
+  are also burned into the picture; the track serves assistive technology and caption settings.
+
+  params.src, params.poster, params.captions  the files' addresses
+  params.label          names the video
+  params.caption        the line under it
+  params.captionsLabel  the captions track's name
+#}
+{% macro appNarratedVideo(params) %}
+<figure class="example-video-frame is-narrated">
+  <video class="example-video" controls playsinline preload="metadata"
+    {%- if params.poster %} poster="{{ params.poster }}"{% endif %} aria-label="{{ params.label }}">
+    <source src="{{ params.src }}" type="video/mp4">
+    <track kind="captions" src="{{ params.captions }}" srclang="en" label="{{ params.captionsLabel }}">
+  </video>
+  <figcaption>{{ params.caption }}</figcaption>
+</figure>
+{% endmacro %}

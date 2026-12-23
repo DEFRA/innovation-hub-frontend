@@ -15,7 +15,8 @@ describe('#experimentQuery', () => {
         'experiment',
         'makeOrBreak',
         'priorityOutcomeMap',
-        'priorityOutcome'
+        'priorityOutcome',
+        'originalExperiment'
       ]
     })
   })
