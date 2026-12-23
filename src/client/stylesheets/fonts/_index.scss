@@ -3,8 +3,9 @@
 // These are plain CSS imports, so Vite resolves each font file and copies it
 // into the build with a hashed name.
 
-// Bricolage Grotesque: weight and optical size axes
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+// Bricolage Grotesque: weight axis only, as today's site loads it, so every size is drawn at
+// the font's default optical size
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
 
 // Inter: weight axis
 @import '@fontsource-variable/inter/index.css';
