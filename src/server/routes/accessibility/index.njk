@@ -1,0 +1,56 @@
+{#
+  The accessibility statement. Its sections and wording follow the GOV.UK sample statement
+  (https://www.gov.uk/government/publications/sample-accessibility-statement), filled with the
+  statement's facts from the content.
+#}
+{% extends "layouts/curated.njk" %}
+{% from "prose/macro.njk" import appProse %}
+
+{#- Copy with the contact address in it, as a link #}
+{% macro withContact(copy) -%}
+{%- for part in copy | placeholderParts -%}
+{%- if part.name == 'contactEmail' -%}<a href="mailto:{{ statement.contactEmail }}">{{ statement.contactEmail }}</a>
+{%- elif part.name -%}{{ values[part.name] }}
+{%- else -%}{{ part.text }}
+{%- endif -%}
+{%- endfor -%}
+{%- endmacro %}
+
+{% block content %}
+<p class="eyebrow">{{ text.eyebrow }}</p>
+<h1>{{ text.title | fillPlaceholders(values) }}</h1>
+{{ appProse({ blocks: prose.intro, values: values }) }}
+<h2>{{ text.howAccessibleHeading }}</h2>
+<p>{{ howAccessible }}</p>
+{% if statement.notYetTested.length %}
+<p>{{ text.notYetTestedIntro }}</p>
+<ul>{% for item in statement.notYetTested %}<li>{{ item }}</li>{% endfor %}</ul>
+{% endif %}
+<h2>{{ text.feedbackHeading }}</h2>
+<p>{{ withContact(text.feedbackText) }}</p>
+<h2>{{ text.reportingHeading }}</h2>
+<p>{{ withContact(text.reportingText) }}</p>
+<h2>{{ text.enforcementHeading }}</h2>
+{{ appProse({ blocks: prose.enforcement, values: values }) }}
+<h2>{{ text.technicalHeading }}</h2>
+<p>{{ text.technicalText | fillPlaceholders(values) }}</p>
+<h3>{{ text.complianceHeading }}</h3>
+<p>{{ compliance }}</p>
+{% if statement.nonCompliances.length %}
+<h3>{{ text.nonAccessibleHeading }}</h3>
+<p>{{ text.nonAccessibleIntro }}</p>
+<h4>{{ text.nonComplianceHeading }}</h4>
+<ul>
+  {% for item in statement.nonCompliances %}
+  <li>{{ text.nonComplianceItem | fillPlaceholders(item) }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<h2>{{ text.improvingHeading }}</h2>
+<p>{{ text.improvingText | fillPlaceholders(values) }}</p>
+<h2>{{ text.preparationHeading }}</h2>
+<p>{{ text.preparedText | fillPlaceholders(values) }}</p>
+<p>{{ text.testedText | fillPlaceholders(values) }}</p>
+<p>{{ text.testingMethodText | fillPlaceholders(values) }}</p>
+<ul>{% for item in statement.testing.manualChecks %}<li>{{ item }}</li>{% endfor %}</ul>
+{% endblock %}
