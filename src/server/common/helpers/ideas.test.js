@@ -49,9 +49,7 @@ describe('ideaLookup', () => {
     expect(idea(7)).toEqual({ id: 7, title: 'Made-up entry seven' })
   })
 
-  test('refuses a number named nowhere', () => {
-    expect(() => ideaLookup(experiments)(9)).toThrow(
-      'No experiment has the idea number 9'
-    )
+  test('gives a number named nowhere else, such as a hidden card’s on a workshop canvas, alone', () => {
+    expect(ideaLookup(experiments)(9)).toEqual({ id: 9 })
   })
 })

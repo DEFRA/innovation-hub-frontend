@@ -7,12 +7,14 @@
 {% from "back-link/macro.njk" import appBackLink %}
 {% from "prose/macro.njk" import appProse %}
 
-{# An idea with no page, such as a hidden card, is named without a link #}
+{# An idea with no page, such as a hidden card, is named without a link, or by its number alone #}
 {% macro ideaLink(item) -%}
 {%- if item.href -%}
 <a href="{{ item.href }}">{{ text.ideaLinkText | fillPlaceholders({ ideaId: item.id, ideaTitle: item.title }) }}</a>
-{%- else -%}
+{%- elif item.title -%}
 {{ text.ideaLinkText | fillPlaceholders({ ideaId: item.id, ideaTitle: item.title }) }}
+{%- else -%}
+{{ text.ideaChipText | fillPlaceholders({ ideaId: item.id }) }}
 {%- endif -%}
 {%- endmacro %}
 
@@ -22,7 +24,7 @@
   {%- if linked and item.href -%}
   <a href="{{ item.href }}" title="{{ item.title }}">{{ text.ideaLinkText | fillPlaceholders({ ideaId: item.id, ideaTitle: item.title }) }}</a>
   {%- else -%}
-  <span title="{{ item.title }}">{{ text.ideaChipText | fillPlaceholders({ ideaId: item.id }) }}</span>
+  <span{% if item.title %} title="{{ item.title }}"{% endif %}>{{ text.ideaChipText | fillPlaceholders({ ideaId: item.id }) }}</span>
   {%- endif -%}
   {%- endfor -%}
 </span>

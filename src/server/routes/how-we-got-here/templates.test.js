@@ -426,6 +426,26 @@ describe('/how-we-got-here', () => {
     expect(engine.find('.inv-ledger-links, .inv-ledger-notes')).toHaveLength(0)
   })
 
+  test('names an idea on a canvas with no page, such as a hidden card, by its number, without a link', async () => {
+    backend.get.mockResolvedValue({
+      statusCode: 200,
+      payload: madeUpView({
+        page: madeUpItem('page', 'how-we-got-here', { text, prose }),
+        items: { 'investment/investment': investment },
+        kinds: {
+          ...kinds,
+          experiment: kinds.experiment.filter(({ data }) => data.id !== 2)
+        }
+      })
+    })
+    const $ = await open()
+
+    const links = $('#canvas-toolkit .inv-ledger-links')
+    expect(links.find('a')).toHaveLength(1)
+    expect(links.find('span[title]')).toHaveLength(0)
+    expect(links.text()).toContain('#2')
+  })
+
   test('puts the screening checks’ conditions in lower case', async () => {
     const $ = await open()
 

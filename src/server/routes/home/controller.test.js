@@ -95,11 +95,27 @@ describe('#homeController', () => {
       'Where to start'
     )
     expect($('.curated-start-list a').attr('href')).toBe(
-      '/experiment/a-made-up-experiment'
+      '/experiment/made-up-1'
     )
     expect($('.curated-start-list b').text()).toBe('No page yet')
     expect($('.curated-start-closing').text()).toBe('Then stop.')
     expect($('.curated-note').text()).toBe('A made-up note.')
+  })
+
+  test('names a start whose experiment has no page, such as a hidden card, without a link', async () => {
+    const content = homeContent()
+    content.kinds.experiment = content.kinds.experiment.filter(
+      ({ key }) => key !== 'made-up-1'
+    )
+    backend.get.mockResolvedValue({ statusCode: 200, payload: content })
+
+    const { $ } = await home()
+
+    expect($('.curated-start-list a')).toHaveLength(0)
+    expect(texts($, '.curated-start-list b')).toEqual([
+      'A made-up experiment',
+      'No page yet'
+    ])
   })
 
   test('shows the voices with their questions, and everyone else as faces', async () => {
