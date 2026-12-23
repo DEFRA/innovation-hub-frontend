@@ -1,6 +1,7 @@
 {#
   /assess/personas: the people with a data question, each with the ideas that answer it. The
-  roster links to each person's section on the page.
+  roster links to each person's section on the page. Each idea's card is a link named by what it
+  shows, not by a shorter aria-label, so its name holds its visible words (WCAG 2.5.3).
 #}
 {% extends "layouts/static.njk" %}
 
@@ -53,7 +54,7 @@
       <div class="persona-answer-grid">
         {% for idea in persona.answers %}
         {%- set number = idea.number | ideaNumber %}
-        <a class="persona-experiment colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer" aria-label="{{ text.experimentLinkAriaLabel | fillPlaceholders({ experimentNumber: number, experimentTitle: idea.title }) }}">
+        <a class="persona-experiment colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer">
           <div class="persona-experiment-topline">
             <span>{{ text.experimentLabel | fillPlaceholders({ experimentNumber: number }) }}</span>
             <span>{{ idea.horizon }}</span>

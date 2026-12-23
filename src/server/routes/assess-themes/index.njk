@@ -1,5 +1,7 @@
 {#
-  /assess/themes: the ideas grouped by theme, with links to jump to each theme.
+  /assess/themes: the ideas grouped by theme, with links to jump to each theme. Each idea's card
+  is a link named by what it shows, not by a shorter aria-label, so its name holds its visible
+  words (WCAG 2.5.3).
 #}
 {% extends "layouts/static.njk" %}
 {% from "illustration/macro.njk" import appIllustration %}
@@ -29,7 +31,7 @@
     <div class="theme-thumbnail-grid">
       {% for idea in theme.ideas %}
       {%- set number = idea.number | ideaNumber %}
-      <a class="theme-thumbnail colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer" aria-label="{{ text.thumbnailAriaLabel | fillPlaceholders({ experimentNumber: number, experimentTitle: idea.title }) }}">
+      <a class="theme-thumbnail colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer">
         <div class="theme-thumbnail-topline">
           <span>{{ text.thumbnailExperimentLabel }}</span>
           <strong>{{ number }}</strong>

@@ -143,9 +143,8 @@ describe('/assess/themes', () => {
     expect(card.attr('href')).toBe('/experiment/01-made-up-idea')
     expect(card.attr('target')).toBe('_blank')
     expect(card.attr('rel')).toBe('noopener noreferrer')
-    expect(card.attr('aria-label')).toBe(
-      'Open made-up idea 01: Made-up idea 1 in a new tab'
-    )
+    // Named by what it shows, so its name holds its visible words (WCAG 2.5.3)
+    expect(card.attr('aria-label')).toBeUndefined()
     expect(card.find('.theme-thumbnail-topline strong').text()).toBe('01')
     expect(card.find('.theme-thumbnail-illustration img').attr('src')).toBe(
       '/media/drawing-original-1.svg'
