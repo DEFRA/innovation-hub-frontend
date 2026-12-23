@@ -1,6 +1,6 @@
 {#
   Prose from the content: headings, paragraphs, lists and quotes holding text that may be strong,
-  emphasised or a link, and breaks, videos and diagrams placed among them. Copy is always escaped:
+  emphasised, code or a link, and breaks, videos and diagrams placed among them. Copy is always escaped:
   the blocks hold text, never markup.
 
   params.blocks   the prose field
@@ -16,12 +16,14 @@
 {% from "diagrams/macro.njk" import appDiagram %}
 
 {% macro appProseText(run, params) -%}
-  {%- set text = run.text | fillPlaceholders(params.values) -%}
-  {%- if run.strong and run.emphasis -%}<strong><em>{{ text }}</em></strong>
-  {%- elif run.strong -%}<strong>{{ text }}</strong>
-  {%- elif run.emphasis -%}<em>{{ text }}</em>
-  {%- else -%}{{ text }}
+  {%- if run.strong %}<strong>{% endif -%}
+  {%- if run.emphasis %}<em>{% endif -%}
+  {#- Code is shown as written, with no placeholders filled -#}
+  {%- if run.code -%}<code>{{ run.text }}</code>
+  {%- else -%}{{ run.text | fillPlaceholders(params.values) }}
   {%- endif -%}
+  {%- if run.emphasis %}</em>{% endif -%}
+  {%- if run.strong %}</strong>{% endif -%}
 {%- endmacro %}
 
 {% macro appProseInline(runs, params) -%}

@@ -43,6 +43,25 @@ describe('Prose component', () => {
     expect($('a').attr('href')).toBe('/a"b')
   })
 
+  test('shows code as written, escaped, with no placeholders filled', () => {
+    const $ = prose(
+      [
+        paragraph(
+          text('Use '),
+          text('<a href="{{year}}">', { code: true }),
+          text(' in '),
+          text('{{year}}', { code: true, strong: true })
+        )
+      ],
+      { values: { year: 2026 } }
+    )
+
+    expect($('a')).toHaveLength(0)
+    expect(html($)).toBe(
+      '<p>Use <code>&lt;a href="{{year}}"&gt;</code> in <strong><code>{{year}}</code></strong></p>'
+    )
+  })
+
   test('renders a link around its text', () => {
     const $ = prose([
       paragraph(text('Read '), {

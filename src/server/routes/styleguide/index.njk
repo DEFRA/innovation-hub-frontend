@@ -1,0 +1,335 @@
+{#
+  The style guide: the site's design system, shown with the site's own classes, so the specimens
+  stay truthful. Its own stylesheet adds the sg- classes. Values today's page set inline are
+  classes there (research R5).
+#}
+{% extends "layouts/static.njk" %}
+{% from "prose/macro.njk" import appProseInline %}
+{% from "illustration/macro.njk" import appIllustration %}
+
+{% block stylesheets %}
+<link href="{{ getAssetPath('src/client/stylesheets/styleguide.scss') }}" rel="stylesheet">
+{% endblock %}
+
+{#- An experiment card, as the pack showed them #}
+{% macro experimentCard(card, compact) %}
+<a href="{{ card.href }}" class="experiment-card variant-{{ card.variant }} {{ card.colour }}{% if card.dreamBig %} is-dream-big{% endif %}{% if compact %} is-compact{% endif %}" aria-label="{{ card.label }}"{% if card.dreamBig %} data-label="{{ text.dreamBigCardLabel }}"{% endif %}>
+  <div class="card-visual">
+    <div class="card-illustration">{{ appIllustration({ src: card.illustration }) }}</div>
+    <span class="card-number" aria-hidden="true">{{ card.number }}</span>
+  </div>
+  <div class="card-copy">
+    <p class="card-kicker">{{ card.kicker }}</p>
+    <h2>{{ card.title }}</h2>
+    {% if card.whatIf %}
+    <p class="what-if-line"><span>{{ text.dreamBigCardLabel }}</span>{{ card.whatIf }}</p>
+    {% endif %}
+    <p>{{ card.proposition }}</p>
+  </div>
+  <div class="card-meta">
+    <div class="tag-row">{% for tag in card.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+    <div class="card-footer"><span>{{ card.horizon }}</span></div>
+  </div>
+  <span class="explore-link">{{ text.cardExploreText }}</span>
+</a>
+{% endmacro %}
+
+{#- A note of one paragraph, drawn as a paragraph of the page's own #}
+{% macro proseParagraph(blocks, className, values) -%}
+{%- if blocks.length != 1 or blocks[0].type != 'paragraph' -%}
+{{ fail('A style guide note must be one paragraph') }}
+{%- endif -%}
+<p class="{{ className }}">{{ appProseInline(blocks[0].content, { values: values }) }}</p>
+{%- endmacro %}
+
+{#- A prose list, drawn as a list of the page's own #}
+{% macro listItems(blocks) %}
+{% for block in blocks %}{% for item in block.items %}
+<li>{{ appProseInline(item[0].content, {}) }}</li>
+{% endfor %}{% endfor %}
+{% endmacro %}
+
+{% macro sectionStart(section) %}
+<section class="sg-section" id="{{ section.id }}">
+  <p class="section-number">{{ section.number }}</p>
+{% endmacro %}
+
+{% block content %}
+<section class="sg-hero">
+  <p class="eyebrow">{{ text.heroEyebrow }}</p>
+  <h1>{{ text.heroTitle }}</h1>
+  <p>{{ text.heroText }}</p>
+  <ul class="sg-toc">
+    {% for section in sections %}
+    <li><a class="text-button" href="#{{ section.id }}">{{ section.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{{ sectionStart(sections[0]) }}
+  <div>
+    <h2>{{ sections[0].title }}</h2>
+    {{ proseParagraph(prose.colourLede, 'sg-lede') }}
+    <h3>{{ text.coreColoursHeading }}</h3>
+    <div class="sg-swatch-grid">
+      {% for colour in coreColours %}
+      <div class="sg-swatch">
+        <div class="sg-swatch-chip {{ colour.chip }}"></div>
+        <div class="sg-swatch-body">
+          <strong>{{ colour.token }}</strong>
+          <span>{{ colour.value }}</span>
+          <span class="sg-swatch-proof">{{ colour.role }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <h3>{{ text.paletteHeading }}</h3>
+    {{ proseParagraph(prose.paletteLede, 'sg-lede') }}
+    <div class="sg-swatch-grid">
+      {% for colour in palette %}
+      <div class="sg-swatch">
+        <div class="sg-swatch-chip sg-swatch-sample {{ colour.chip }}">{{ text.swatchSample }}</div>
+        <div class="sg-swatch-body">
+          <strong>{{ colour.token }}</strong>
+          <span>{{ colour.value }}</span>
+          <span class="sg-swatch-proof">{{ colour.className }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="sg-rules is-spaced">
+      <div class="sg-rule is-do">
+        <p>{{ text.doLabel }}</p>
+        <p>{{ text.doText }}</p>
+      </div>
+      <div class="sg-rule is-dont">
+        <p>{{ text.dontLabel }}</p>
+        <p>{{ text.dontText }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ sectionStart(sections[1]) }}
+  <div>
+    <h2>{{ sections[1].title }}</h2>
+    <p class="sg-lede">{{ text.typographyLede }}</p>
+    {% for specimen in typeSpecimens %}
+    <div class="sg-specimen">
+      <p class="sg-specimen-meta">{{ specimen.label }}</p>
+      <p class="sg-specimen-sample {{ specimen.specimen }}">{{ specimen.sample }}</p>
+    </div>
+    {% endfor %}
+    {{ proseParagraph(prose.monoRuleNote, 'sg-note') }}
+  </div>
+</section>
+
+{{ sectionStart(sections[2]) }}
+  <div>
+    <h2>{{ sections[2].title }}</h2>
+    <h3>{{ text.spacingHeading }}</h3>
+    {% for step in spacing %}
+    <div class="sg-space-row">
+      <span class="sg-space-label">{{ step.label }}</span>
+      <span class="sg-space-bar {{ step.bar }}" title="{{ step.tooltip }}"></span>
+    </div>
+    {% endfor %}
+    {{ proseParagraph(prose.spacingNote, 'sg-note') }}
+    <h3>{{ text.radiusHeading }}</h3>
+    <div class="sg-demo">
+      <span class="sg-elevation-tile sg-radius-tile">{{ text.radiusCardValue }}<br>{{ text.radiusCardToken }}</span>
+      <span class="filter-chip">{{ text.radiusPillSample }}</span>
+    </div>
+    <p class="sg-note">{{ text.radiusNote }}</p>
+    <h3>{{ text.borderHeading }}</h3>
+    <div class="sg-table-wrap">
+      <table class="sg-table">
+        <caption>{{ text.borderCaption }}</caption>
+        <thead>
+          <tr>
+            {% for heading in text.borderColumnHeadings %}<th scope="col">{{ heading }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in borders %}
+          <tr>
+            <th scope="row"><code>{{ row.weight }}</code></th>
+            <td>{{ row.use }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{{ sectionStart(sections[3]) }}
+  <div>
+    <h2>{{ sections[3].title }}</h2>
+    <p class="sg-lede">{{ text.elevationLede }}</p>
+    <div class="sg-elevation-grid">
+      {% for elevation in elevations %}
+      <div class="sg-elevation-tile {{ elevation.shadow }}">
+        <span><strong>{{ elevation.label }}</strong><br>{{ elevation.detail }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ sectionStart(sections[4]) }}
+  <div>
+    <h2>{{ sections[4].title }}</h2>
+    <p class="sg-lede">{{ text.componentsLede }}</p>
+    <h3>{{ text.cardHeading }}</h3>
+    <div class="sg-card-demo">
+      {{ experimentCard(cards.standard) }}
+      {{ experimentCard(cards.dreamBig) }}
+    </div>
+    {{ proseParagraph(prose.cardNote, 'sg-note') }}
+    <h3>{{ text.compactCardHeading }}</h3>
+    <div class="sg-card-demo">
+      {{ experimentCard(cards.standard, true) }}
+    </div>
+    <h3>{{ text.chipsHeading }}</h3>
+    <div class="sg-demo">
+      <span class="filter-chip">{{ text.chipSamples[0] }}</span>
+      <span class="filter-chip is-active">{{ text.chipSamples[1] }}</span>
+      <span class="text-button">{{ text.chipSamples[2] }}</span>
+      <button type="button" class="clear-button" disabled>{{ text.chipSamples[3] }}</button>
+    </div>
+    {{ proseParagraph(prose.chipsNote, 'sg-note') }}
+    <h3>{{ text.capabilityHeading }}</h3>
+    <div class="sg-demo is-block">
+      <div class="capability-strip" role="group" aria-label="{{ capabilityStrip.label }}">
+        {% for capability in capabilityStrip.capabilities %}
+        <span class="capability{% if capability.active %} is-active{% endif %}"><span class="capability-dot" aria-hidden="true"></span>{{ capability.name }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {{ proseParagraph(prose.capabilityNote, 'sg-note', values) }}
+    <h3>{{ text.invertedHeading }}</h3>
+    <div class="sg-demo is-inverted">
+      <p class="sg-inverted-sample">{{ text.invertedSample }}</p>
+    </div>
+  </div>
+</section>
+
+{{ sectionStart(sections[5]) }}
+  <div>
+    <h2>{{ sections[5].title }}</h2>
+    {{ proseParagraph(prose.experimentPageLede, 'sg-lede') }}
+    <h3>{{ text.anatomyHeading }}</h3>
+    <p class="sg-lede">{{ text.anatomyLede }}</p>
+    <div class="sg-table-wrap">
+      <table class="sg-table">
+        <caption>{{ text.anatomyCaption }}</caption>
+        <thead>
+          <tr>
+            {% for heading in text.anatomyColumnHeadings %}<th scope="col">{{ heading }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in anatomy %}
+          <tr>
+            <th scope="row"><code>{{ row.number }}</code></th>
+            <td>{{ row.title }}</td>
+            <td><code>{{ row.field }}</code></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <h3>{{ text.heroSpecimenHeading }}</h3>
+    {{ proseParagraph(prose.heroSpecimenLede, 'sg-lede') }}
+    <div class="sg-curated-hero-demo colour-lavender">
+      <a class="curated-back-link" href="#curated-detail">{{ site.text.backLinkText }}</a>
+      <p class="eyebrow">{{ text.heroSpecimenEyebrow }}</p>
+      <h3 class="sg-curated-hero-title">{{ text.heroSpecimenTitle }}</h3>
+      <p class="curated-role-note">{{ text.heroSpecimenRoleNote }}</p>
+    </div>
+    {{ proseParagraph(prose.backLinkNote, 'sg-note') }}
+    <h3>{{ text.washesHeading }}</h3>
+    <div class="sg-swatch-grid">
+      {% for wash in washes %}
+      <div class="sg-swatch">
+        <div class="sg-swatch-chip {{ wash.chip }}"></div>
+        <div class="sg-swatch-body">
+          <strong>{{ wash.name }}</strong>
+          <span>{{ wash.token }}</span>
+          <span class="sg-swatch-proof">{{ text.washSample }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <h3>{{ text.evidenceHeading }}</h3>
+    <div class="sg-curated-panel">
+      <div class="evidence-narrative">
+        <ul>{% for item in text.evidenceSamples %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {{ proseParagraph(prose.evidenceNote, 'sg-note') }}
+    <h3>{{ text.smallestHeading }}</h3>
+    <div class="sg-curated-panel">
+      <div class="smallest-card">
+        <strong>{{ text.smallestSampleTitle }}</strong>
+        <p>{{ text.smallestSampleText }}</p>
+      </div>
+    </div>
+    <h3>{{ text.writingRulesHeading }}</h3>
+    <ul class="sg-curated-rules">{{ listItems(prose.writingRules) }}</ul>
+    {{ proseParagraph(prose.liveExampleNote, 'sg-note') }}
+  </div>
+</section>
+
+{{ sectionStart(sections[6]) }}
+  <div>
+    <h2>{{ sections[6].title }}</h2>
+    {{ proseParagraph(prose.illustrationLede, 'sg-lede') }}
+    <div class="sg-illu-grid">
+      {% for illustration in illustrations %}
+      <figure class="sg-illu-tile">
+        {{ appIllustration({ src: illustration.src }) }}
+        <figcaption>{{ illustration.name }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="sg-note">{{ text.illustrationNote }}</p>
+  </div>
+</section>
+
+{{ sectionStart(sections[7]) }}
+  <div>
+    <h2>{{ sections[7].title }}</h2>
+    <p class="sg-lede">{{ text.motionLede }}</p>
+    <div class="sg-table-wrap">
+      <table class="sg-table">
+        <caption>{{ text.motionCaption }}</caption>
+        <thead>
+          <tr>
+            {% for heading in text.motionColumnHeadings %}<th scope="col">{{ heading }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in motion %}
+          <tr>
+            <th scope="row">{{ row.name }}</th>
+            <td><code>{{ row.timing }}</code></td>
+            <td>{{ row.detail }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ proseParagraph(prose.motionNote, 'sg-note') }}
+  </div>
+</section>
+
+{{ sectionStart(sections[8]) }}
+  <div>
+    <h2>{{ sections[8].title }}</h2>
+    <p class="sg-lede">{{ text.accessibilityLede }}</p>
+    <ul class="sg-commitments">{{ listItems(prose.accessibilityCommitments) }}</ul>
+  </div>
+</section>
+{% endblock %}
