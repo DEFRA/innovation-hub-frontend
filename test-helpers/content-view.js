@@ -226,3 +226,21 @@ export function madeUpAreaView(key, { text = {}, experiments = [] } = {}) {
   view.page = view.kinds.area.find((area) => area.key === key)
   return view
 }
+
+/** A made-up experiment with what its card shows, in an area, with a role. */
+export function madeUpCuratedExperiment(id, area, role) {
+  const drawing = `media/illustrations/made-up-${id}.svg`
+  return madeUpItem(
+    'experiment',
+    `made-up-experiment-${id}`,
+    {
+      id,
+      area,
+      role,
+      title: `Made-up experiment ${id}`,
+      roleNote: `Made-up note ${id}.`,
+      example: { illustration: drawing }
+    },
+    { [drawing]: `/media/drawing-${id}.svg` }
+  )
+}

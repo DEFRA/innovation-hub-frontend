@@ -1,0 +1,22 @@
+{#
+  An experiment's card on an area page: its drawing, number, title and note, linking to its page.
+  A card shown from another area keeps that area's colour and says where it lives.
+
+  params.card      from experimentCard: slug, number, title, note, illustration, and home
+  params.emphasis  the area's foundation, drawn larger
+  params.homeText  the "part of" note, with {{areaName}}
+  params.openText  the card's action
+#}
+{% from "illustration/macro.njk" import appIllustration %}
+
+{% macro appExperimentNode(params) %}
+{%- set card = params.card -%}
+<a class="curated-node{% if params.emphasis %} is-emphasis{% endif %}{% if card.home %} is-shared colour-wash-{{ card.home.colour }}{% endif %}" href="/experiment/{{ card.slug }}">
+  <span class="curated-node-visual">{{ appIllustration({ src: card.illustration }) }}</span>
+  <span class="curated-node-number">{{ card.number }}</span>
+  <strong>{{ card.title }}</strong>
+  <span class="curated-node-note">{{ card.note }}</span>
+  {% if card.home %}<span class="curated-node-home">{{ params.homeText | fillPlaceholders({ areaName: card.home.name }) }}</span>{% endif %}
+  <span class="curated-node-action">{{ params.openText }} <b aria-hidden="true">↗</b></span>
+</a>
+{% endmacro %}
