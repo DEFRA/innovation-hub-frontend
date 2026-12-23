@@ -30,7 +30,11 @@
 // Counters on the same point fan out side by side, centred on it: up to eight, so half steps
 // from -3.5 to 3.5
 @for $halves from -7 through 7 {
-  $name: if($halves < 0, 'minus-#{half-name(-$halves)}', half-name($halves));
+  $name: half-name($halves);
+
+  @if $halves < 0 {
+    $name: 'minus-#{half-name(-$halves)}';
+  }
 
   .impact-counter.matrix-offset-#{$name} {
     --offset: #{math.div($halves, 2)};
