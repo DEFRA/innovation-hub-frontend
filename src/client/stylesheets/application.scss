@@ -5,5 +5,7 @@
 @use 'partials';
 // Today's stylesheet, last, so its rules style every element (spec 003 research R6)
 @use 'site';
+// What the scripts switch, after the rules it overrides
+@use 'scripted';
 // The classes for values today's pages set inline, after the rules they adjust
 @use 'tokens';

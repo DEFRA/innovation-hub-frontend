@@ -6,6 +6,7 @@ import { conceptVideo } from './components/concept-video.js'
 import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { exampleVideo } from './components/example-video.js'
 import { siteHeader } from './components/site-header.js'
+import { tabs } from './components/tabs.js'
 
 // Each module by the name pages give it in data-module
 const modules = {
@@ -14,7 +15,8 @@ const modules = {
   'concept-video': conceptVideo,
   'dismiss-tooltips': dismissTooltips,
   'example-video': exampleVideo,
-  'site-header': siteHeader
+  'site-header': siteHeader,
+  tabs
 }
 
 startModules(document, modules)

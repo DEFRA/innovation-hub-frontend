@@ -2,6 +2,34 @@
 // what the scripts would reveal, laid out one part after another (spec 003 research R7)
 @use 'helpers/menu';
 
+// Every tab's panel, one after another under its name, without the tabs that would switch them
+[role='tablist'] {
+  display: none;
+}
+
+.example-scene[hidden],
+.example-system-diagram[hidden] {
+  display: block;
+}
+
+.example-narrative[hidden],
+.domain-value[hidden] {
+  display: grid;
+}
+
+.example-scene + .example-scene,
+.example-narrative[role='tabpanel'] {
+  margin-top: var(--space-lg);
+}
+
+.tab-panel-label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
 // A silent loop's button needs a script; the video's own controls play it instead
 .example-video-toggle {
   display: none;

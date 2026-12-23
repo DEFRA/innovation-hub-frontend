@@ -204,6 +204,7 @@ describe('#exampleOf', () => {
           media: expect.any(Object),
           panelId: 'variant-panel-4',
           tabId: undefined,
+          label: undefined,
           selected: true,
           link: undefined
         }
@@ -255,12 +256,18 @@ describe('#exampleOf', () => {
         ['Its own flow', 'variant-4-panel-6', false]
       ])
       expect(
-        canvas.scenes.map(({ blocks, tabId, link }) => [blocks, tabId, link])
+        canvas.scenes.map(({ blocks, tabId, label, link }) => [
+          blocks,
+          tabId,
+          label,
+          link
+        ])
       ).toEqual([
-        [madeUpProse('Scene 5.'), 'variant-4-5', undefined],
+        [madeUpProse('Scene 5.'), 'variant-4-5', 'One view', undefined],
         [
           madeUpProse('Scene 6.'),
           'variant-4-6',
+          'Another view',
           { href: '/experiment/made-up-experiment-7', text: 'Open made-up 07' }
         ]
       ])

@@ -691,7 +691,16 @@ describe('the experiment page’s example', () => {
     expect($('#domain-4-panel-wce').attr('aria-labelledby')).toBe(
       'domain-4-wce'
     )
-    expect(texts($, '[role=tabpanel] p')).toEqual(['Farming.', 'Waste.'])
+    expect(texts($, '[role=tabpanel] p:not(.tab-panel-label)')).toEqual([
+      'Farming.',
+      'Waste.'
+    ])
+    // Each panel's name, for a reader without JavaScript, who sees no tabs
+    expect(texts($, '[role=tabpanel] > .tab-panel-label:first-child')).toEqual([
+      'Made-up farming',
+      'Made-up waste'
+    ])
+    expect($('.tab-panel-label').attr('aria-hidden')).toBe('true')
     const value = $('.domain-value')
     expect(value.attr('data-tab-panel')).toBe('domain-4-panel-wce')
     expect(texts($, '.domain-value')).toEqual(['Made-up outcomeLess waste.'])

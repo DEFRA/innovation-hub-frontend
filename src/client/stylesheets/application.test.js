@@ -117,6 +117,29 @@ describe('#application stylesheet build', () => {
     )
   })
 
+  test('hides tab panels the tabs do not show, after the rules that would show them', () => {
+    const rule =
+      /\[role=tabpanel\]\[hidden\],\[data-tab-panel\]\[hidden\][^{]*\{display:none\}/
+
+    expect(css).toMatch(rule)
+    expect(css.search(rule)).toBeGreaterThan(css.indexOf('.domain-value{'))
+  })
+
+  test('the noscript sheet shows every tab panel under its name, without the tabs', () => {
+    expect(pageSheets.noscript).toContain('[role=tablist]{display:none}')
+    expect(pageSheets.noscript).toMatch(
+      /\.example-scene\[hidden\],\.example-system-diagram\[hidden\]\{display:block\}/
+    )
+    expect(pageSheets.noscript).toMatch(
+      /\.example-narrative\[hidden\],\.domain-value\[hidden\]\{display:grid\}/
+    )
+    expect(pageSheets.noscript).toMatch(/\.tab-panel-label\{[^}]*display:block/)
+  })
+
+  test('the noscript sheet hides the silent loops’ buttons, whose videos have their own controls', () => {
+    expect(pageSheets.noscript).toContain('.example-video-toggle{display:none}')
+  })
+
   test('has a rule for every class the style tokens can name', () => {
     const missing = allTokenClasses().filter(
       (name) => !new RegExp(`\\.${name}\\{`).test(css)
