@@ -386,8 +386,10 @@ describe('the area templates', () => {
 
       expect($('.wild-card')).toHaveLength(2)
       expect(link.attr('href')).toBe('/experiment/made-up-experiment-4')
-      expect(link.attr('aria-labelledby')).toBe('wild-title-4')
-      expect($('#wild-title-4').text()).toBe('Made-up experiment 4')
+      // Named by its content, which holds its title
+      expect(link.attr('aria-labelledby')).toBeUndefined()
+      expect(link.attr('aria-label')).toBeUndefined()
+      expect(link.find('h2').text()).toBe('Made-up experiment 4')
       expect(texts($, '.wild-stamp')).toEqual([
         'Made-up inspiration only',
         'Made-up inspiration only'
