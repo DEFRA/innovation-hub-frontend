@@ -1,12 +1,18 @@
 import { createServer } from '#/server/server.js'
 import { signedIn } from '#/test-helpers/auth.js'
 
-// The home page reads the active content version from the backend
-vi.mock('#/server/common/helpers/backend-client.js', () => ({
-  getBackendClient: () => ({
-    get: async () => ({ statusCode: 404, payload: null })
-  })
-}))
+// The home page reads its content from the backend; every other address is not one it has
+vi.mock('#/server/common/helpers/backend-client.js', async () => {
+  const { madeUpHomeView } = await import('#/test-helpers/content-view.js')
+  return {
+    getBackendClient: () => ({
+      get: async (url) =>
+        url.startsWith('/content/view?path=%2F&')
+          ? { statusCode: 200, payload: madeUpHomeView() }
+          : { statusCode: 404, payload: null }
+    })
+  }
+})
 
 describe('#contentSecurityPolicy', () => {
   let server
