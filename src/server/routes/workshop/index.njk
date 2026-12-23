@@ -1,0 +1,53 @@
+{#
+  /workshop and /assess/workshop: a note against each idea, kept in the reader's browser by the
+  workshop module, which needs JavaScript, as today. The page is rendered as it is before the
+  module has loaded the notes: the buttons and notes disabled, and a link to the reader's own
+  workshop. Without JavaScript, a message says the notes need it.
+#}
+{% extends "layouts/site.njk" %}
+{% from "illustration/macro.njk" import appIllustration %}
+
+{% block page %}
+<main id="main-content" tabindex="-1">
+  <section class="workshop-shell" aria-labelledby="workshop-title" data-module="workshop"
+    {%- for each in moduleText %} data-{{ each.attribute }}="{{ each.value }}"{% endfor %}>
+    <div class="workshop-heading">
+      <h1 id="workshop-title">{{ text.heading }}</h1>
+    </div>
+    <p>{{ text.intro }}</p>
+    <div class="workshop-tools">
+      <button type="button" class="text-button" disabled data-workshop-part="save">{{ text.saveNotesButton }}</button>
+      <button type="button" class="text-button" disabled data-workshop-part="share-link">{{ text.copyShareLinkButton }}</button>
+      <button type="button" class="text-button" disabled data-workshop-part="download">{{ text.downloadNotesButton }}</button>
+      <a class="text-button" href="{{ wordNotes.href }}" download="{{ wordNotes.fileName }}">{{ text.downloadWordNotesLinkText }}</a>
+      <button type="button" class="text-button" hidden data-workshop-part="save-copy">{{ text.saveEditableCopyButton }}</button>
+      <a class="text-button" href="/workshop" data-workshop-part="open">{{ text.openWorkshopLinkText }}</a>
+    </div>
+    <p class="workshop-status" role="status" data-workshop-part="status">{{ text.statusLoading }}</p>
+    <noscript><p class="workshop-help">{{ text.noScriptMessage }}</p></noscript>
+    <label class="workshop-share" hidden data-workshop-part="share">{{ text.shareLinkLabel }}<input readonly value=""></label>
+    <div class="workshop-list">
+      {% for idea in ideas %}
+      {%- set number = idea.number | ideaNumber %}
+      <article class="workshop-row" aria-labelledby="experiment-{{ idea.number }}" data-workshop-idea="{{ idea.number }}" data-workshop-title="{{ idea.title }}">
+        <div class="workshop-experiment">
+          <a class="workshop-thumbnail colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noreferrer" aria-label="{{ text.thumbnailAriaLabel | fillPlaceholders({ experimentNumber: number, experimentTitle: idea.title }) }}">
+            {{- appIllustration({ src: idea.illustration }) }}<span>{{ number }}</span>
+          </a>
+          <div>
+            <p class="eyebrow">{{ text.experimentEyebrow | fillPlaceholders({ experimentNumber: number, horizon: idea.horizon }) }}</p>
+            <h2 id="experiment-{{ idea.number }}">{{ idea.title }}</h2>
+            <p>{{ idea.proposition }}</p>
+            <a class="workshop-read" href="/experiment/{{ idea.slug }}" target="_blank" rel="noreferrer">{{ text.readExperimentLinkText }}<span class="visually-hidden">{{ text.newTabHidden }}</span></a>
+          </div>
+        </div>
+        <div class="workshop-note">
+          <label for="note-{{ idea.number }}">{{ text.notesLabel }}<span class="visually-hidden">{{ text.notesLabelHidden | fillPlaceholders({ experimentTitle: idea.title }) }}</span></label>
+          <textarea id="note-{{ idea.number }}" disabled maxlength="5000" rows="6" placeholder="{{ text.notesPlaceholder }}"></textarea>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -17,3 +17,9 @@
 [data-filters-region][hidden] {
   display: none;
 }
+
+// The workshop's buttons, links and notes that do not apply, such as the editable copy's button
+// when the notes are the reader's own
+[data-workshop-part][hidden] {
+  display: none;
+}

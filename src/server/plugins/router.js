@@ -8,6 +8,7 @@ import { assessMissions } from '../routes/assess-missions/index.js'
 import { assessTeams } from '../routes/assess-teams/index.js'
 import { assessPersonas } from '../routes/assess-personas/index.js'
 import { assessThemes } from '../routes/assess-themes/index.js'
+import { workshop } from '../routes/workshop/index.js'
 import { accessRefused } from '../routes/access-refused/index.js'
 import { auth } from '../routes/auth/index.js'
 import { robots } from '../routes/robots/index.js'
@@ -37,6 +38,7 @@ export const router = {
         assessTeams,
         assessPersonas,
         assessThemes,
+        workshop,
         accessRefused,
         robots,
         privacy,

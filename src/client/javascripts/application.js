@@ -10,6 +10,7 @@ import { filters } from './components/filters.js'
 import { flipCard } from './components/flip-card.js'
 import { siteHeader } from './components/site-header.js'
 import { tabs } from './components/tabs.js'
+import { workshop } from './components/workshop.js'
 
 // Each module by the name pages give it in data-module
 const modules = {
@@ -22,7 +23,8 @@ const modules = {
   filters,
   'flip-card': flipCard,
   'site-header': siteHeader,
-  tabs
+  tabs,
+  workshop
 }
 
 startModules(document, modules)
