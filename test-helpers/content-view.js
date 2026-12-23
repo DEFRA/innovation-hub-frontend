@@ -59,7 +59,12 @@ const siteItems = {
         navStoriesLinkText: 'Made-up stories',
         navInvestmentLinkText: 'How it was made up',
         footerText: 'A made-up footer',
-        backLinkText: '← Made-up back'
+        backLinkText: '← Made-up back',
+        notFoundTitle: 'Made-up not found / Made-up hub',
+        notFoundHeading: 'Made-up page not found',
+        notFoundTyped: 'Made-up: check the address you typed.',
+        notFoundPasted: 'Made-up: check the address you pasted.',
+        notFoundHomeLinkText: 'Made-up home link'
       },
       media: { favicon: 'media/images/icon.svg' }
     },
