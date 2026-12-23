@@ -1,0 +1,11 @@
+{#
+  A line illustration: an SVG media file, shown as an image. The file carries its own style, as
+  the site's CSS cannot reach inside an image. Every illustration is drawn on a 200 by 140 view
+  box; the width and height keep that shape while it loads, and the CSS sizes it.
+
+  params.src  the illustration's address, from the item's media map
+  params.alt  what it shows, where the page names it; decorative when left out
+#}
+{% macro appIllustration(params) -%}
+<img class="line-illustration" src="{{ params.src }}" alt="{{ params.alt or '' }}" width="200" height="140">
+{%- endmacro %}

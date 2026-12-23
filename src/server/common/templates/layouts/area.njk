@@ -1,0 +1,57 @@
+{#
+  What every area page shares: the hero, with the back link and the export link, the area's
+  composition, and the previous and next area footer. Each template's view extends this and fills
+  the composition block.
+
+  area      the area's data, with its key
+  text      the area-page item's copy
+  previous  the area before, { key, name }, if any
+  next      the area after, if any
+#}
+{% extends "layouts/curated.njk" %}
+{% from "back-link/macro.njk" import appBackLink %}
+{% from "prose/macro.njk" import appProseInline %}
+
+{% block content %}
+<section class="area-hero">
+  <div class="area-hero-crumbs">
+    {{ appBackLink({ href: '/', text: text.backLinkText }) }}
+  </div>
+  <div class="area-hero-title">
+    <p class="eyebrow">{{ area.eyebrow }}</p>
+    <h1>{{ area.name }}</h1>
+  </div>
+  <div class="area-hero-copy">
+    {#- The hero shows the standfirst's first paragraph -#}
+    <p>{{ appProseInline(area.standfirst[0].content) }}</p>
+    <a class="area-export" href="/publication?area={{ area.key }}">{{ text.exportLinkText }} <b aria-hidden="true">↗</b></a>
+  </div>
+</section>
+<section class="area-composition" aria-label="{{ text.contentsLabel | fillPlaceholders({ areaName: area.name }) }}">
+  {% block composition %}{% endblock %}
+</section>
+<footer class="area-footer">
+  {% if previous %}
+  <a href="/area/{{ previous.key }}">
+    <span>{{ text.footerPreviousLabel }}</span>
+    <b>{{ text.footerPreviousLink | fillPlaceholders({ areaName: previous.name }) }}</b>
+  </a>
+  {% else %}
+  <a href="/">
+    <span>{{ text.footerAllAreasLabel }}</span>
+    <b>{{ text.footerAllAreasLink }}</b>
+  </a>
+  {% endif %}
+  {% if next %}
+  <a href="/area/{{ next.key }}">
+    <span>{{ text.footerNextLabel }}</span>
+    <b>{{ text.footerNextLink | fillPlaceholders({ areaName: next.name }) }}</b>
+  </a>
+  {% else %}
+  <a href="/">
+    <span>{{ text.footerStartLabel }}</span>
+    <b>{{ text.footerStartLink }}</b>
+  </a>
+  {% endif %}
+</footer>
+{% endblock %}
