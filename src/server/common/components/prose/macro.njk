@@ -8,8 +8,8 @@
                   each quoted line in a span
   params.values   what the copy's placeholders stand for, such as { currentYear: 2026 }
   params.media    the item's media map, for videos: package path to address
-  params.video    the page's words for videos: silentLabel (with {{experimentTitle}}),
-                  playText and playLabel, and experimentTitle
+  params.video    the page's words for videos: silentLabel (with {{experimentTitle}}), the
+                  button's playText, playLabel, pauseText and pauseLabel, and experimentTitle
   params.diagrams the diagram page items' data, by key, for the diagrams the prose names
 #}
 {% from "example-video/macro.njk" import appExampleVideo %}
@@ -69,8 +69,7 @@
   media: params.media[block.media],
   poster: params.media[block.poster] if block.poster else undefined,
   label: params.video.silentLabel | fillPlaceholders({ experimentTitle: params.video.experimentTitle }),
-  playText: params.video.playText,
-  playLabel: params.video.playLabel
+  words: params.video
 }) }}
 {% elif block.type == 'diagram' %}
 {{ appDiagram({ name: block.name, pages: params.diagrams }) }}

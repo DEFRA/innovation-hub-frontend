@@ -123,6 +123,8 @@ describe('Prose component', () => {
         silentLabel: 'A made-up silent {{experimentTitle}} loop',
         playText: 'Made-up play',
         playLabel: 'Made-up play label',
+        pauseText: 'Made-up pause',
+        pauseLabel: 'Made-up pause label',
         experimentTitle: 'made-up'
       }
     }
@@ -148,7 +150,13 @@ describe('Prose component', () => {
       expect($('video').attr('controls')).toBeDefined()
       expect($('button').text()).toBe('Made-up play')
       expect($('button').attr('aria-label')).toBe('Made-up play label')
-      expect($('button').attr('hidden')).toBeDefined()
+      expect($('button').attr('hidden')).toBeUndefined()
+      expect($('button').data()).toEqual({
+        playText: 'Made-up play',
+        playLabel: 'Made-up play label',
+        pauseText: 'Made-up pause',
+        pauseLabel: 'Made-up pause label'
+      })
     })
 
     test('fails when the item has no such media', () => {

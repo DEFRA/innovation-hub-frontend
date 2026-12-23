@@ -2,6 +2,11 @@
 // what the scripts would reveal, laid out one part after another (spec 003 research R7)
 @use 'helpers/menu';
 
+// A silent loop's button needs a script; the video's own controls play it instead
+.example-video-toggle {
+  display: none;
+}
+
 @media (max-width: 620px) {
   // The menu button needs a script, so the navigation is shown open instead
   .mobile-menu-toggle {

@@ -1,15 +1,24 @@
 {#
-  A silent looping animation beside the text it illustrates. Its words come from the page's copy:
-  params.label names it, params.playText and params.playLabel are the button's. Without JavaScript
-  the video has its own controls and the button is hidden; the example-video module swaps them.
+  A silent looping animation beside the text it illustrates, with a Play/Pause button. The
+  example-video module plays it when it is seen, and takes the browser's own controls away when
+  it starts; without JavaScript those controls play it, and the <noscript> stylesheet hides the
+  button.
+
+  params.media   the video's address
+  params.poster  its first frame's, if any
+  params.label   names it
+  params.words   the button's words: playText, playLabel, pauseText and pauseLabel
 #}
 {% macro appExampleVideo(params) %}
+{%- set words = params.words -%}
 <figure class="example-video-frame" data-module="example-video">
   <video class="example-video" controls loop muted playsinline preload="metadata"
     {%- if params.poster %} poster="{{ params.poster }}"{% endif %} aria-label="{{ params.label }}">
     <source src="{{ params.media }}" type="video/mp4">
   </video>
-  <button type="button" class="example-video-toggle" aria-label="{{ params.playLabel }}" hidden>{{ params.playText }}</button>
+  <button type="button" class="example-video-toggle" aria-label="{{ words.playLabel }}"
+    data-play-text="{{ words.playText }}" data-play-label="{{ words.playLabel }}"
+    data-pause-text="{{ words.pauseText }}" data-pause-label="{{ words.pauseLabel }}">{{ words.playText }}</button>
 </figure>
 {% endmacro %}
 

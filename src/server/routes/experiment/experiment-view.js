@@ -154,6 +154,8 @@ export function experimentView(content, { now = new Date() } = {}) {
         silentLabel: text.silentVideoLabel,
         playText: text.videoPlayText,
         playLabel: text.videoPlayLabel,
+        pauseText: text.videoPauseText,
+        pauseLabel: text.videoPauseLabel,
         experimentTitle: data.title
       }
     },
