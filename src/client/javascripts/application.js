@@ -5,6 +5,7 @@ import { backToTop } from './components/back-to-top.js'
 import { conceptVideo } from './components/concept-video.js'
 import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { exampleVideo } from './components/example-video.js'
+import { flipCard } from './components/flip-card.js'
 import { siteHeader } from './components/site-header.js'
 import { tabs } from './components/tabs.js'
 
@@ -15,6 +16,7 @@ const modules = {
   'concept-video': conceptVideo,
   'dismiss-tooltips': dismissTooltips,
   'example-video': exampleVideo,
+  'flip-card': flipCard,
   'site-header': siteHeader,
   tabs
 }

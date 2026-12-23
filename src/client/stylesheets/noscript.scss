@@ -30,6 +30,26 @@
   text-transform: uppercase;
 }
 
+// The flip card's back below its front, flat, without the buttons that would turn it
+.flip-face {
+  grid-area: auto;
+}
+
+.flip-back,
+.flip-card .flip-inner,
+.flip-card:hover .flip-inner:not(.is-moving) {
+  transform: none;
+}
+
+.flip-back {
+  margin-top: var(--space-md);
+}
+
+.flip-shadow,
+.flip-turn {
+  display: none;
+}
+
 // A silent loop's button needs a script; the video's own controls play it instead
 .example-video-toggle {
   display: none;
