@@ -2,7 +2,8 @@
   An experiment's example (section 05), laid out by its style: a canvas, the original
   experiment's example in one domain or several, or a narrative. Diagrams it names sit above its
   card or inside it, after the example. Each tab's panel is in the page, those not selected
-  hidden: the tabs script switches them, and the noscript stylesheet shows them all.
+  hidden: the tabs script switches them, and the noscript stylesheet shows them all, each under
+  its name.
 
   params.example  what experiment-view's exampleOf gives
   params.text     the experiment page's copy
@@ -77,6 +78,7 @@
     {% if c.tabs and c.tabsAfterDrawing %}{{ tabList(c.tabs, text.perspectiveTabsLabel, 'is-after-diagram') }}{% endif %}
     {% for scene in c.scenes %}
     <div id="{{ scene.panelId }}" class="example-scene"{% if scene.tabId %} role="tabpanel" aria-labelledby="{{ scene.tabId }}"{% if not scene.selected %} hidden{% endif %}{% endif %}>
+      {% if scene.label %}<p class="tab-panel-label" aria-hidden="true">{{ scene.label }}</p>{% endif %}
       <span class="eyebrow">{{ text.exampleSceneLabel }}</span>
       <div class="example-narrative">{{ exampleProse(scene.blocks, scene.media, prose) }}</div>
       {% if scene.value %}<p class="domain-value"><strong>{{ text.domainOutcomeLabel }}</strong>{{ scene.value }}</p>{% endif %}
@@ -93,6 +95,7 @@
 {{ tabList(example.domains, text.domainTabsLabel) }}
 {% for domain in example.domains %}
 <div id="{{ domain.panelId }}" class="example-narrative" role="tabpanel" aria-labelledby="{{ domain.tabId }}"{% if not domain.selected %} hidden{% endif %}>
+  <p class="tab-panel-label" aria-hidden="true">{{ domain.label }}</p>
   {{ exampleProse(domain.blocks, example.media, prose) }}
 </div>
 {#- What the domain's example would achieve, after its panel and shown with it -#}

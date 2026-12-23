@@ -150,6 +150,7 @@ function canvasOf(experiment, content, text) {
       ...sceneOf(variant),
       panelId,
       tabId: variants.length > 1 ? tabId : undefined,
+      label: variants.length > 1 ? variant.label : undefined,
       selected,
       link: variant?.linksTo && linkTo(variant.linksTo)
     }))

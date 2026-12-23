@@ -1,0 +1,13 @@
+// What the scripts switch (spec 003 research R7). Loaded after today's rules, whose display
+// values would otherwise show a hidden panel.
+
+// The tab panels and their parts that the tabs do not show
+[role='tabpanel'][hidden],
+[data-tab-panel][hidden] {
+  display: none;
+}
+
+// Each tab panel's name, which the tab gives when a script runs the tabs
+.tab-panel-label {
+  display: none;
+}
