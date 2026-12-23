@@ -384,6 +384,7 @@ export function madeUpExperimentView(
       makeOrBreak: [],
       priorityOutcomeMap: [],
       priorityOutcome: [],
+      originalExperiment: [],
       ...kinds
     }
   })

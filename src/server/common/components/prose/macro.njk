@@ -12,6 +12,7 @@
                   playText and playLabel, and experimentTitle
 #}
 {% from "example-video/macro.njk" import appExampleVideo %}
+{% from "diagram/macro.njk" import appDiagram %}
 
 {% macro appProseText(run, params) -%}
   {%- set text = run.text | fillPlaceholders(params.values) -%}
@@ -71,8 +72,7 @@
   playLabel: params.video.playLabel
 }) }}
 {% elif block.type == 'diagram' %}
-{# The diagrams the site draws are added here by name as they are built #}
-{{ fail('No diagram is called ' + block.name) }}
+{{ appDiagram({ name: block.name }) }}
 {% else %}
 {{ fail('No prose block is called ' + block.type) }}
 {% endif %}

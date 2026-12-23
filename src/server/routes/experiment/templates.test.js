@@ -97,6 +97,7 @@ describe('the experiment page', () => {
       '02What made-up people told us',
       '03The made-up idea',
       '04Made-up benefits',
+      '05A made-up example',
       '06The smallest made-up experiment',
       '07Made-up connections'
     ])
@@ -418,12 +419,10 @@ describe('the experiment page', () => {
         'Stop if, made upIt does not.'
       ])
       expect(texts($, '.flip-index')).toEqual(['04', '04'])
-      // The flip-card script shows the turn buttons
-      expect(
-        $('.flip-turn')
-          .map((_i, el) => $(el).attr('hidden'))
-          .get()
-      ).toEqual(['hidden', 'hidden'])
+      expect(texts($, '.flip-turn')).toEqual(['Turn over', 'Turn back'])
+      expect($('.flip-turn').first().attr('aria-label')).toBe(
+        'Turn over: show the made-up question'
+      )
     })
   })
 
@@ -545,5 +544,297 @@ describe('the experiment page', () => {
         'Back to the made-up areaMade-up sequence ↗'
       ])
     })
+  })
+})
+
+describe('the experiment page’s example', () => {
+  let server
+
+  beforeAll(async () => {
+    server = await createServer()
+    await server.initialize()
+  })
+
+  afterAll(async () => {
+    await server.stop({ timeout: 0 })
+  })
+
+  beforeEach(() => {
+    getBackendClient.mockReturnValue(backend)
+  })
+
+  async function open(page, options) {
+    backend.get.mockResolvedValue({
+      statusCode: 200,
+      payload: madeUpExperimentView(page, options)
+    })
+    const response = await server.inject({
+      url: `/experiment/${page.key}`,
+      auth: signedIn()
+    })
+    expect(response.statusCode).toBe(200)
+    return load(response.result)
+  }
+
+  const texts = ($, selector) =>
+    $(selector)
+      .map((_i, el) => $(el).text().replace(/\s+/g, ' ').trim())
+      .get()
+
+  const withExample = (style, example) => {
+    const page = experiment(4, 'made-up-sequence', {
+      exampleStyle: style,
+      example: { illustration: 'media/illustrations/made-up-4.svg', ...example }
+    })
+    page.media['media/assets/made-up.mp4'] = '/media/made-up.mp4'
+    page.media['media/assets/made-up.vtt'] = '/media/made-up.vtt'
+    return page
+  }
+
+  const flow = {
+    caption: 'A made-up flow',
+    description: 'Made-up steps',
+    steps: ['First', 'Result'],
+    stepDetails: ['One.', 'Two.']
+  }
+
+  test('shows a scene as a narrative in its card, with a silent video last', async () => {
+    const $ = await open(
+      withExample('scene', {
+        scene: madeUpProse('A scene.'),
+        video: { media: 'media/assets/made-up.mp4' }
+      })
+    )
+
+    expect($('.curated-scenario .scenario-section').attr('class')).toBe(
+      'scenario-section'
+    )
+    const narrative = $('.scenario-card > .example-narrative')
+    expect(texts($, narrative.find('p'))).toEqual(['A scene.'])
+    expect(narrative.children().last().is('figure.example-video-frame')).toBe(
+      true
+    )
+    expect(narrative.find('video').attr('aria-label')).toBe(
+      'A silent made-up animation of Made-up experiment 4'
+    )
+  })
+
+  test('shows the original experiment’s example, its video from its own media', async () => {
+    const original = madeUpItem(
+      'originalExperiment',
+      '04-made-up',
+      {
+        id: 4,
+        example: [
+          ...madeUpProse('Original 4.'),
+          { type: 'video', media: 'media/assets/original.mp4' }
+        ]
+      },
+      { 'media/assets/original.mp4': '/media/original-4.mp4' }
+    )
+    const $ = await open(withExample('original', {}), {
+      kinds: { originalExperiment: [original] }
+    })
+
+    expect(texts($, '.scenario-card > .example-narrative > p')).toEqual([
+      'Original 4.'
+    ])
+    expect($('.scenario-card video source').attr('src')).toBe(
+      '/media/original-4.mp4'
+    )
+  })
+
+  test('shows each domain’s example in a tab panel, the default selected and the rest hidden', async () => {
+    const original = madeUpItem('originalExperiment', '04-made-up', {
+      id: 4,
+      example: madeUpProse('Not shown.'),
+      domainExpressions: {
+        defaultDomain: 'wce',
+        expressions: {
+          farming: { evidenceState: 'x', example: madeUpProse('Farming.') },
+          wce: {
+            evidenceState: 'x',
+            example: madeUpProse('Waste.'),
+            domainValue: 'Less waste.'
+          }
+        }
+      }
+    })
+    const $ = await open(withExample('domains', {}), {
+      kinds: { originalExperiment: [original] }
+    })
+
+    expect(texts($, '.example-scene-label')).toEqual([
+      'What this could look like, made up'
+    ])
+    const tablist = $('[role=tablist]')
+    expect(tablist.attr('aria-label')).toBe('Made-up domains')
+    expect(tablist.attr('data-module')).toBe('tabs')
+    expect(
+      tablist
+        .find('[role=tab]')
+        .map((_i, el) => [
+          [
+            $(el).text(),
+            $(el).attr('aria-selected'),
+            $(el).attr('tabindex'),
+            $(el).attr('aria-controls')
+          ]
+        ])
+        .get()
+    ).toEqual([
+      ['Made-up farming', 'false', '-1', 'domain-4-panel-farming'],
+      ['Made-up waste', 'true', '0', 'domain-4-panel-wce']
+    ])
+    expect($('#domain-4-panel-farming').attr('hidden')).toBe('hidden')
+    expect($('#domain-4-panel-wce').attr('hidden')).toBeUndefined()
+    expect($('#domain-4-panel-wce').attr('aria-labelledby')).toBe(
+      'domain-4-wce'
+    )
+    expect(texts($, '[role=tabpanel] p')).toEqual(['Farming.', 'Waste.'])
+    const value = $('.domain-value')
+    expect(value.attr('data-tab-panel')).toBe('domain-4-panel-wce')
+    expect(texts($, '.domain-value')).toEqual(['Made-up outcomeLess waste.'])
+  })
+
+  test('lays a canvas out with its flow, its scene and a narrated video above the scene', async () => {
+    const $ = await open(
+      withExample('canvas', {
+        scene: madeUpProse('A scene.'),
+        diagram: flow,
+        video: {
+          media: 'media/assets/made-up.mp4',
+          captions: 'media/assets/made-up.vtt',
+          placement: 'above-scene',
+          narration: { label: 'A made-up demo', caption: 'Made up, 1 min.' }
+        }
+      })
+    )
+
+    const canvas = $('.curated-example > .example-canvas')
+    expect(canvas.attr('class')).toBe('example-canvas is-policy-example')
+    expect(
+      canvas
+        .children()
+        .map((_i, el) => $(el).attr('class'))
+        .get()
+    ).toEqual([
+      'example-system-diagram',
+      'example-video-frame is-narrated',
+      'example-scene'
+    ])
+    expect(texts($, '.example-system-diagram figcaption')).toEqual([
+      'A made-up flow'
+    ])
+    expect($('.example-diagram-track').attr('aria-label')).toBe('Made-up steps')
+    expect(texts($, '.example-diagram-node')).toEqual([
+      '01 FirstOne. →',
+      '02 ResultTwo.'
+    ])
+    expect($('.example-diagram-node').last().attr('class')).toBe(
+      'example-diagram-node is-result'
+    )
+    expect($('.example-diagram-illustration img').attr('alt')).toBe(
+      'A made-up drawing of Made-up experiment 4'
+    )
+    const video = $('.is-narrated video')
+    expect(video.attr('controls')).toBeDefined()
+    expect(video.attr('loop')).toBeUndefined()
+    expect(video.attr('aria-label')).toBe('A made-up demo')
+    expect($('.is-narrated track').attr('src')).toBe('/media/made-up.vtt')
+    expect($('.is-narrated track').attr('label')).toBe('Made-up English')
+    expect(texts($, '.is-narrated figcaption')).toEqual(['Made up, 1 min.'])
+    const scene = $('.example-scene')
+    expect(scene.attr('id')).toBe('variant-panel-4')
+    expect(scene.attr('role')).toBeUndefined()
+    expect(texts($, '.example-scene .eyebrow')).toEqual([
+      'What this could look like, made up'
+    ])
+    expect(texts($, '.example-scene .example-narrative')).toEqual(['A scene.'])
+  })
+
+  test('puts a canvas’s video after it when the video has no place in it', async () => {
+    const $ = await open(
+      withExample('canvas', {
+        scene: madeUpProse('A scene.'),
+        video: { media: 'media/assets/made-up.mp4' }
+      })
+    )
+
+    expect(
+      $('.curated-example > .example-canvas + .example-video-frame')
+    ).toHaveLength(1)
+  })
+
+  test('gives a canvas’s perspectives tabs, each with its own flow and scene', async () => {
+    const view = (id, extra = {}) => ({
+      id,
+      label: `View ${id}`,
+      scene: madeUpProse(`Scene ${id}.`),
+      illustration: 'media/illustrations/made-up-4.svg',
+      ...extra
+    })
+    const page = withExample('canvas', {
+      diagram: flow,
+      variants: [
+        view(5),
+        view(6, { diagram: { ...flow, caption: 'Its own flow' }, linksTo: 7 })
+      ]
+    })
+    const $ = await open(page, {
+      experiments: [page, experiment(7, 'made-up-themes')]
+    })
+
+    expect($('.curated-example > [role=tablist]').attr('aria-label')).toBe(
+      'Made-up perspectives'
+    )
+    expect(texts($, '[role=tab]')).toEqual(['View 5', 'View 6'])
+    expect(
+      $('.example-system-diagram')
+        .map((_i, el) => [[$(el).attr('data-tab-panel'), $(el).attr('hidden')]])
+        .get()
+    ).toEqual([
+      ['variant-4-panel-5', undefined],
+      ['variant-4-panel-6', 'hidden']
+    ])
+    expect(
+      $('.example-scene')
+        .map((_i, el) => [
+          [
+            $(el).attr('role'),
+            $(el).attr('aria-labelledby'),
+            $(el).attr('hidden')
+          ]
+        ])
+        .get()
+    ).toEqual([
+      ['tabpanel', 'variant-4-5', undefined],
+      ['tabpanel', 'variant-4-6', 'hidden']
+    ])
+    expect($('#variant-4-panel-6 a').attr('href')).toBe(
+      '/experiment/made-up-experiment-7'
+    )
+    expect($('#variant-4-panel-6 a').text()).toBe(
+      'Open made-up experiment 07 →'
+    )
+  })
+
+  test('fails the page for a diagram that is not built, rather than leave a gap', async () => {
+    backend.get.mockResolvedValue({
+      statusCode: 200,
+      payload: madeUpExperimentView(
+        withExample('scene', {
+          scene: madeUpProse('A scene.'),
+          diagramBelow: 'not-a-diagram'
+        })
+      )
+    })
+
+    const response = await server.inject({
+      url: '/experiment/made-up-experiment-4',
+      auth: signedIn()
+    })
+
+    expect(response.statusCode).toBe(500)
   })
 })

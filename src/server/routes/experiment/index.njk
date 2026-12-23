@@ -9,6 +9,7 @@
 {% from "prose/macro.njk" import appProse, appProseInline %}
 {% from "phase-cards/macro.njk" import appPhaseCards %}
 {% from "flip-card/macro.njk" import appFlipCard %}
+{% from "experiment-example/macro.njk" import appExperimentExample %}
 
 {#- The experiment's prose, with its placeholders, media and the words for videos -#}
 {% macro blocks(content) %}{{ appProse({} | assign(prose, { blocks: content })) }}{% endmacro %}
@@ -183,6 +184,10 @@
     </div>
     {% endif %}
   </div>
+  {% endcall %}
+
+  {% call section('05', text.exampleHeading, 'curated-scenario') %}
+  {{ appExperimentExample({ example: e.example, text: text, prose: prose }) }}
   {% endcall %}
 
   {% call section('06', headings.smallest, 'curated-smallest') %}

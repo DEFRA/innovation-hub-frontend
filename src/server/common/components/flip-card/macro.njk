@@ -1,8 +1,8 @@
 {#
   A two-sided card: the front shows the experiment, from the caller, and the back its
-  make-or-break question. Both faces are in the page. The turn buttons are hidden until the
-  flip-card script shows them and turns the card; until then, and without JavaScript, the back
-  follows the front.
+  make-or-break question. Both faces are in the page, as the enhanced card has them. The
+  flip-card script turns the card and makes the hidden face inert; without JavaScript, the
+  noscript stylesheet puts the back below the front and hides the turn buttons.
 
   params.index   the experiment's number
   params.text    the page's copy: flipFrontLabel, flipBackLabel, flipHint, flipTurnOverText,
@@ -24,7 +24,7 @@
       <div class="flip-body">{{ caller() }}</div>
       <div class="flip-foot">
         <span class="flip-hint">{{ text.flipHint }}</span>
-        <button class="flip-turn" type="button" aria-label="{{ text.flipTurnOverLabel }}" hidden>{{ turnIcon() }}{{ text.flipTurnOverText }}</button>
+        <button class="flip-turn" type="button" aria-label="{{ text.flipTurnOverLabel }}">{{ turnIcon() }}{{ text.flipTurnOverText }}</button>
       </div>
     </article>
     <article class="flip-face flip-back" aria-label="{{ text.flipBackLabel }}">
@@ -37,7 +37,7 @@
           <div><dt>{{ text.stopIfLabel }}</dt><dd>{{ params.back.stopIf }}</dd></div>
         </dl>
         <div class="flip-foot">
-          <button class="flip-turn" type="button" aria-label="{{ text.flipTurnBackLabel }}" hidden>{{ turnIcon() }}{{ text.flipTurnBackText }}</button>
+          <button class="flip-turn" type="button" aria-label="{{ text.flipTurnBackLabel }}">{{ turnIcon() }}{{ text.flipTurnBackText }}</button>
         </div>
       </div>
     </article>
