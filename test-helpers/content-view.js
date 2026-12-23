@@ -194,3 +194,35 @@ export function madeUpHomeView(changes = {}) {
     ...changes
   })
 }
+
+const areaPageText = {
+  metaTitle: '{{areaName}} / Made-up hub',
+  backLinkText: '← Made-up back',
+  exportLinkText: 'Export this made-up area',
+  contentsLabel: '{{areaName}} contents',
+  footerPreviousLabel: 'Previous made-up area',
+  footerPreviousLink: '← {{areaName}}',
+  footerAllAreasLabel: 'All made-up areas',
+  footerAllAreasLink: '← The made-up areas',
+  footerNextLabel: 'Next made-up area',
+  footerNextLink: '{{areaName}} →',
+  footerStartLabel: 'Back to the made-up start',
+  footerStartLink: 'The made-up areas ↗'
+}
+
+/**
+ * An area page's content, with the shared parts: the area with this key as the page, the
+ * area-page item's copy, with any more names a template asks for, and the experiments.
+ */
+export function madeUpAreaView(key, { text = {}, experiments = [] } = {}) {
+  const view = madeUpView({
+    items: {
+      'page/area-page': madeUpItem('page', 'area-page', {
+        text: { ...areaPageText, ...text }
+      })
+    },
+    kinds: { experiment: experiments }
+  })
+  view.page = view.kinds.area.find((area) => area.key === key)
+  return view
+}

@@ -1,6 +1,7 @@
 import inert from '@hapi/inert'
 
 import { home } from '../routes/home/index.js'
+import { area } from '../routes/area/index.js'
 import { accessRefused } from '../routes/access-refused/index.js'
 import { auth } from '../routes/auth/index.js'
 import { robots } from '../routes/robots/index.js'
@@ -23,6 +24,7 @@ export const router = {
       await server.register([
         auth,
         home,
+        area,
         accessRefused,
         robots,
         privacy,
