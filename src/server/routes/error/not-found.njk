@@ -1,0 +1,12 @@
+{#
+  "Page not found", in the pack's layout, for a signed-in reader: GOV.UK's wording, from the
+  layout page's copy.
+#}
+{% extends "layouts/curated.njk" %}
+
+{% block content %}
+<h1>{{ text.notFoundHeading }}</h1>
+<p>{{ text.notFoundTyped }}</p>
+<p>{{ text.notFoundPasted }}</p>
+<p><a href="/">{{ text.notFoundHomeLinkText }}</a></p>
+{% endblock %}

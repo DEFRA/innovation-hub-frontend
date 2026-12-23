@@ -43,6 +43,11 @@ describe('#addressesController', () => {
   })
 
   const open = (url, auth = signedIn()) => server.inject({ url, auth })
+  // What the backend was asked about addresses: the not-found page also reads its copy
+  const pathsAsked = () =>
+    backend.get.mock.calls
+      .map(([path]) => path)
+      .filter((path) => path.startsWith('/content/paths'))
 
   test('sends an old address on to its current address with a 301', async () => {
     const response = await open('/made-up-page/an-old-name')
@@ -64,7 +69,7 @@ describe('#addressesController', () => {
 
     expect(response.statusCode).toBe(404)
     expect($('title').text()).toMatch(/^Page not found/)
-    expect(backend.get).toHaveBeenCalledOnce()
+    expect(pathsAsked()).toEqual([`/content/paths${url}`])
   })
 
   test.each([
@@ -78,7 +83,7 @@ describe('#addressesController', () => {
       const response = await open(url)
 
       expect(response.statusCode).toBe(404)
-      expect(backend.get).not.toHaveBeenCalled()
+      expect(pathsAsked()).toEqual([])
     }
   )
 
@@ -125,7 +130,7 @@ describe('#addressesController', () => {
       const response = await open('/media/not-a-media-name')
 
       expect(response.statusCode).toBe(404)
-      expect(backend.get).not.toHaveBeenCalled()
+      expect(pathsAsked()).toEqual([])
     })
 
     test('the static files', async () => {

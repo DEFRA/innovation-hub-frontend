@@ -3,7 +3,7 @@
   favicon, the skip link first, and the footer.
 
   site   from siteContext: the layout item's copy (site.text), favicon and navigation
-  meta   the page's title and description, placeholders already filled
+  meta   the page's title and, if it has one, its description, placeholders already filled
 #}
 <!DOCTYPE html>
 <html lang="en">
@@ -11,7 +11,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ meta.title }}</title>
-    <meta name="description" content="{{ meta.description }}">
+    {% if meta.description %}<meta name="description" content="{{ meta.description }}">{% endif %}
     <link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
     <link href="{{ getAssetPath('src/client/stylesheets/application.scss') }}" rel="stylesheet">
     {# A page's own stylesheet, after the site's, as the publication and the style guide need #}

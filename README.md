@@ -179,6 +179,11 @@ Any other address goes to the catch-all route, [routes/addresses/](./src/server/
 It asks the backend whether the address is one of today's old addresses, and if so redirects to
 where that page is now, with a 301; otherwise it answers not found.
 
+A signed-in reader who reaches a missing page sees the pack's "Page not found" page, in its
+layout, with the copy from the content's `layout` page
+([common/helpers/errors.js](./src/server/common/helpers/errors.js)). Other errors, and a missing
+page when that copy cannot be read, show the plain error page.
+
 ### How a page gets its content
 
 Each page reads what it shows in one call to the backend's `GET /content/view`, as the signed-in
