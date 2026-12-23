@@ -1,0 +1,43 @@
+{#
+  An area laid out as groups of ideas, with a list of the groups at the top, unless the area's
+  groups are unnumbered. An entry whose idea has a page links to it; the rest are coming soon.
+#}
+{% extends "layouts/area.njk" %}
+
+{% macro entryBody(entry) %}
+<span>{{ entry.number if entry.number else text.newIdeaLabel }}</span>
+<div>
+  {#- The status stamp is black on cream: colour never signals status -#}
+  {% if entry.status %}<span class="status-stamp">{{ entry.status.label }}<span class="status-stamp-tip">{{ entry.status.note }}</span></span>{% endif %}
+  <h3>{{ entry.title }}</h3>
+  <p>{{ entry.line }}</p>
+  {% if entry.href %}
+  <span class="basics-card-action">{{ text.openExperimentText }} <b aria-hidden="true">↗</b></span>
+  {% else %}
+  <span class="basics-card-action basics-card-action-soon">{{ text.comingSoonText }}</span>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% block composition %}
+{%- set c = composition -%}
+<div class="themes-layout">
+  {% if c.numbered %}
+  <nav class="themes-jump" aria-label="{{ text.themeGroupsLabel | fillPlaceholders({ areaName: area.name }) }}">
+    {% for group in c.groups %}<a href="#group-{{ group.id }}"><span>{{ group.number }}</span><span>{{ group.name }}</span></a>{% endfor %}
+  </nav>
+  {% endif %}
+  {% for group in c.groups %}
+  <section class="basics-group{% if not c.numbered %} is-unnumbered{% endif %}" id="group-{{ group.id }}" aria-labelledby="group-title-{{ group.id }}" tabindex="-1">
+    <header>{% if c.numbered %}<span>{{ group.number }}</span>{% endif %}<div><h2 id="group-title-{{ group.id }}">{{ group.name }}</h2><p>{{ group.note }}</p></div><b>{{ text.themeGroupCount | fillPlaceholders({ ideaCount: group.count }) }}</b></header>
+    <div class="basics-list">
+      {% for entry in group.entries %}
+      <article>
+        {% if entry.href %}<a class="basics-card" href="{{ entry.href }}">{{ entryBody(entry) }}</a>{% else %}<div class="basics-card">{{ entryBody(entry) }}</div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

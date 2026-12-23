@@ -1,0 +1,23 @@
+{# An area of cards for inspiration only, one for each of its experiments. #}
+{% extends "layouts/area.njk" %}
+{% from "illustration/macro.njk" import appIllustration %}
+
+{% block composition %}
+<div class="wild-grid">
+  {% for card in composition.cards %}
+  {#- The whole card is one link; aria-labelledby keeps its accessible name to the title -#}
+  <article class="wild-card">
+    <a class="wild-card-link" href="/experiment/{{ card.slug }}" aria-labelledby="wild-title-{{ card.id }}">
+      <p class="wild-stamp">{{ text.wildCardStamp }}</p>
+      <div class="wild-card-main">
+        <span class="wild-card-visual">{{ appIllustration({ src: card.illustration }) }}</span>
+        <span class="wild-card-number">{{ card.number }}</span>
+        <h2 id="wild-title-{{ card.id }}">{{ card.title }}</h2>
+        <p class="wild-card-note">{{ card.note }}</p>
+        <span class="wild-card-action">{{ text.openExperimentText }} <b aria-hidden="true">↗</b></span>
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{#
+  An area laid out as the stages of a loop, each led by an experiment with its question. The loop's
+  introduction links to the concept video, when the content has one: the video itself, which the
+  concept-video script opens in a takeover. A stage with alternatives shows the ways to answer it.
+#}
+{% extends "layouts/area.njk" %}
+{% from "illustration/macro.njk" import appIllustration %}
+{% from "prose/macro.njk" import appProseInline %}
+
+{% block composition %}
+{%- set c = composition -%}
+<div class="policy-loop-map stage-map">
+  <header class="policy-loop-intro">
+    <h2>{{ text.policyLoopHeading }}</h2>
+    {% if c.loopContext %}
+    <p>{{ appProseInline(c.loopContext.content) }}{% if c.video %} <a class="concept-video-link" href="{{ c.video.src }}">{{ text.conceptVideoLinkText }}<span aria-hidden="true"> →</span></a>{% endif %}</p>
+    {% endif %}
+  </header>
+  <div class="policy-loop-grid stage-grid">
+    {% for stage in c.stages %}
+    <article class="stage-card">
+      <a class="stage-card-main" href="/experiment/{{ stage.slug }}">
+        <span class="stage-card-illustration">{{ appIllustration({ src: stage.illustration }) }}</span>
+        <span class="stage-number">{{ stage.number }}</span>
+        <h2>{{ stage.title }}</h2>
+        <p class="policy-loop-question"><mark>{{ stage.question }}</mark></p>
+        <p>{{ stage.note }}</p>
+        <span class="stage-action">{{ text.openExperimentText }} <b aria-hidden="true">↗</b></span>
+      </a>
+      {% if stage.alternatives %}
+      <div class="nested-alternatives">
+        <p class="map-label">{{ text.nestedAlternativesLabel | fillPlaceholders({ experimentNumber: stage.number }) }}</p>
+        {% for alternative in stage.alternatives %}
+        <div class="nested-alternative">
+          <span class="nested-alternative-visual">{{ appIllustration({ src: alternative.illustration }) }}</span>
+          <div><b>{{ text.nestedAlternativeTitle | fillPlaceholders({ exampleId: alternative.id, exampleTitle: alternative.title }) }}</b><p>{{ alternative.line }}</p><small>{{ alternative.reachFor }}</small><em>{{ text.nestedAlternativeLimit | fillPlaceholders({ limit: alternative.limit }) }}</em></div>
+        </div>
+        {% endfor %}
+        {% if stage.alternativesNote %}<p class="nested-note">{{ stage.alternativesNote }}</p>{% endif %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

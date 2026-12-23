@@ -96,4 +96,96 @@ function hub(area, content) {
   }
 }
 
-export const compositions = { sequencing, hub }
+const experimentsById = (content) =>
+  new Map(content.kinds.experiment.map((item) => [item.data.id, item]))
+
+/** The concept video the stages area links to, when the content has one. */
+function conceptVideo(content) {
+  const { data, media } = content.items['page/area-page']
+  if (!data.media?.conceptVideo) return undefined
+  return {
+    src: media[data.media.conceptVideo],
+    poster: media[data.media.conceptVideoPoster],
+    captions: media[data.media.conceptVideoCaptions]
+  }
+}
+
+/**
+ * The stages of a loop, each led by an experiment, with its question. A stage led by one of this
+ * area's experiments with alternatives shows the ways to answer it.
+ */
+function stages(area, content) {
+  const byId = experimentsById(content)
+
+  return {
+    // The standfirst's second paragraph introduces the loop
+    loopContext: area.data.standfirst[1],
+    video: conceptVideo(content),
+    stages: (area.data.loop ?? []).map(({ question, idea }) => {
+      if (!byId.has(idea)) {
+        throw new Error(
+          `Area ${area.key} has a stage for a missing experiment: ${idea}`
+        )
+      }
+      const experiment = byId.get(idea)
+      const { examples = [], examplesNote } = experiment.data
+      const nested = experiment.data.area === area.key && examples.length > 0
+      return {
+        ...experimentCard(experiment),
+        question,
+        ...(nested && {
+          alternatives: examples.map((example) => ({
+            id: example.id,
+            title: example.title,
+            line: example.line,
+            reachFor: example.reachFor,
+            limit: example.limit,
+            illustration: experiment.media[example.illustration]
+          })),
+          alternativesNote: examplesNote
+        })
+      }
+    })
+  }
+}
+
+/**
+ * Groups of ideas, numbered unless the area says not. An entry whose idea has a page links to
+ * it; one with no idea number is new.
+ */
+function themes(area, content) {
+  const byId = experimentsById(content)
+  const numbered = !area.data.groupsUnnumbered
+
+  return {
+    numbered,
+    groups: (area.data.groups ?? []).map((group, index) => ({
+      number: `0${index + 1}`,
+      id: index + 1,
+      name: group.name,
+      note: group.note,
+      count: group.entries.length,
+      entries: group.entries.map((entry) => ({
+        number: entry.idea === undefined ? undefined : ideaNumber(entry.idea),
+        title: entry.title,
+        line: entry.line,
+        status: entry.status,
+        href: byId.has(entry.idea)
+          ? `/experiment/${byId.get(entry.idea).key}`
+          : undefined
+      }))
+    }))
+  }
+}
+
+/** Every one of the area's experiments, as a card for inspiration. */
+function wild(area, content) {
+  return {
+    cards: inArea(area, content).map((experiment) => ({
+      ...experimentCard(experiment),
+      id: experiment.data.id
+    }))
+  }
+}
+
+export const compositions = { sequencing, hub, stages, themes, wild }

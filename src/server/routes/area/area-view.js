@@ -53,6 +53,6 @@ export function areaView(content) {
     area: { key: area.key, ...area.data },
     previous: neighbour(areas[index - 1]),
     next: neighbour(areas[index + 1]),
-    composition: compositions[area.data.template]?.(area, content)
+    composition: compositions[area.data.template](area, content)
   }
 }
