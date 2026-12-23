@@ -56,14 +56,17 @@ function hub(area, content) {
   const areas = new Map(content.kinds.area.map((item) => [item.key, item]))
 
   // Experiments from other areas that use the same capability come first
-  const shared = (area.data.alsoShows ?? []).map((id) => {
-    if (!byId.has(id)) {
-      throw new Error(`Area ${area.key} also shows a missing experiment: ${id}`)
-    }
-    const experiment = byId.get(id)
-    const home = areas.get(experiment.data.area)
-    return experimentCard(experiment, home.key === area.key ? undefined : home)
-  })
+  // One with no page, such as a card an editor has hidden, is left out
+  const shared = (area.data.alsoShows ?? [])
+    .filter((id) => byId.has(id))
+    .map((id) => {
+      const experiment = byId.get(id)
+      const home = areas.get(experiment.data.area)
+      return experimentCard(
+        experiment,
+        home.key === area.key ? undefined : home
+      )
+    })
   const flavours = [
     ...shared,
     ...withRole(experiments, 'flavour').map((experiment) =>
@@ -120,31 +123,29 @@ function stages(area, content) {
     // The standfirst's second paragraph introduces the loop
     loopContext: area.data.standfirst[1],
     video: conceptVideo(content),
-    stages: (area.data.loop ?? []).map(({ question, idea }) => {
-      if (!byId.has(idea)) {
-        throw new Error(
-          `Area ${area.key} has a stage for a missing experiment: ${idea}`
-        )
-      }
-      const experiment = byId.get(idea)
-      const { examples = [], examplesNote } = experiment.data
-      const nested = experiment.data.area === area.key && examples.length > 0
-      return {
-        ...experimentCard(experiment),
-        question,
-        ...(nested && {
-          alternatives: examples.map((example) => ({
-            id: example.id,
-            title: example.title,
-            line: example.line,
-            reachFor: example.reachFor,
-            limit: example.limit,
-            illustration: experiment.media[example.illustration]
-          })),
-          alternativesNote: examplesNote
-        })
-      }
-    })
+    // A stage whose experiment has no page, such as a card an editor has hidden, is left out
+    stages: (area.data.loop ?? [])
+      .filter(({ idea }) => byId.has(idea))
+      .map(({ question, idea }) => {
+        const experiment = byId.get(idea)
+        const { examples = [], examplesNote } = experiment.data
+        const nested = experiment.data.area === area.key && examples.length > 0
+        return {
+          ...experimentCard(experiment),
+          question,
+          ...(nested && {
+            alternatives: examples.map((example) => ({
+              id: example.id,
+              title: example.title,
+              line: example.line,
+              reachFor: example.reachFor,
+              limit: example.limit,
+              illustration: experiment.media[example.illustration]
+            })),
+            alternativesNote: examplesNote
+          })
+        }
+      })
   }
 }
 

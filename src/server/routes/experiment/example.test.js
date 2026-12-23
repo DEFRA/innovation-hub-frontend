@@ -324,7 +324,7 @@ describe('#exampleOf', () => {
       ])
     })
 
-    test('fails, naming it, for a perspective that links to a missing experiment', () => {
+    test('gives no link for a perspective that links to an experiment with no page, such as a hidden card', () => {
       const page = withExample('canvas', {
         variants: [
           {
@@ -337,9 +337,7 @@ describe('#exampleOf', () => {
         ]
       })
 
-      expect(() => exampleFor(page)).toThrow(
-        "Experiment 4's example links to a missing one: 9"
-      )
+      expect(exampleFor(page).canvas.scenes[0].link).toBeUndefined()
     })
   })
 })

@@ -16,7 +16,8 @@ export const pipelineCheckQuery = {
     'pipelineInitiative',
     'canvas',
     'setAside',
-    'experiment'
+    'experiment',
+    'originalExperiment'
   ]
 }
 
@@ -32,7 +33,10 @@ function find(map, key, what) {
 
 /** An idea's row: where it went, its rating, the closest work and everything related. */
 function rowMaker(content, text, relations) {
-  const idea = ideaLookup(content.kinds.experiment)
+  const idea = ideaLookup(content.kinds.experiment, {
+    originals: content.kinds.originalExperiment,
+    areas: content.kinds.area
+  })
   const notes = new Map(
     content.kinds.pipelineNote.map((note) => [Number(note.key), note.data])
   )

@@ -70,7 +70,7 @@
               <td class="pt-idea">
                 {#- The grid sits on a wrapper: a grid td stops being a table cell, and its border drifts off the row line #}
                 <div class="pt-idea-body">
-                  <a href="{{ row.href }}">{{ row.title }}</a>
+                  {% if row.href %}<a href="{{ row.href }}">{{ row.title }}</a>{% else %}{{ row.title }}{% endif %}
                   {% if row.aside %}<span class="pc-place is-aside">{{ text.setAsidePlace | fillPlaceholders({ reason: row.aside }) }}</span>{% endif %}
                   {% if row.group %}<span class="pc-place {{ row.group.toneClass }}">{{ text.groupedPlace | fillPlaceholders({ canvasName: row.group.name }) }}</span>{% endif %}
                 </div>
