@@ -5,6 +5,7 @@ import { load } from 'cheerio'
 import { createServer } from '#/server/server.js'
 import { roles } from '#/server/plugins/auth.js'
 import { getBackendClient } from '#/server/common/helpers/backend-client.js'
+import { madeUpHomeView } from '#/test-helpers/content-view.js'
 
 const backend = { get: vi.fn(), post: vi.fn() }
 
@@ -61,7 +62,12 @@ describe('#auth routes', () => {
     audit.mockClear()
     getBackendClient.mockReturnValue(backend)
     backend.post.mockResolvedValue({ statusCode: 204, payload: null })
-    backend.get.mockResolvedValue({ statusCode: 404, payload: null })
+    // The home page's content; the backend knows nothing else
+    backend.get.mockImplementation(async (url) =>
+      url.startsWith('/content/view?path=%2F&')
+        ? { statusCode: 200, payload: madeUpHomeView() }
+        : { statusCode: 404, payload: null }
+    )
     oidc.login.mockImplementation(async (_request, h) =>
       h.redirect('http://stub.example/authorize').takeover()
     )

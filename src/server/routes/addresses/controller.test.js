@@ -140,9 +140,10 @@ describe('#addressesController', () => {
 
       await open('/')
 
-      expect(backend.get).toHaveBeenCalledWith('/content/active', {
-        userToken: 'made-up-access-token'
-      })
+      expect(backend.get).toHaveBeenCalledWith(
+        expect.stringMatching(/^\/content\/view\?path=%2F&/),
+        { userToken: 'made-up-access-token' }
+      )
       expect(backend.get).not.toHaveBeenCalledWith(
         expect.stringMatching(/^\/content\/paths/),
         expect.anything()

@@ -1,25 +1,116 @@
-{% extends 'layouts/page.njk' %}
+{% extends 'layouts/curated.njk' %}
+{% from "prose/macro.njk" import appProse, appProseInline %}
 
 {% block content %}
-  {{ appHeading({
-    text: heading
-  }) }}
+<section class="curated-hero" id="top">
+  <div class="curated-hero-title">
+    <p class="eyebrow">{{ text.heroUpdatedText | fillPlaceholders({ lastUpdatedDate: contentDate | formatDate("d MMMM yyyy") }) }}</p>
+    <h1>{{ landing.title }}</h1>
+  </div>
+  <div class="curated-hero-intro">
+    <p>{{ landing.standfirst }}</p>
+    <a class="curated-hero-jump" href="#area-index">{{ text.heroJumpLinkText }} <b aria-hidden="true">↓</b></a>
+  </div>
+</section>
 
-  <p>This placeholder stands in for the pack's pages until they are rebuilt.</p>
+<section class="curated-briefing" aria-labelledby="briefing-title">
+  <div class="curated-section-label">
+    <span>{{ text.briefingLabel }}</span>
+    <span aria-hidden="true">↓</span>
+  </div>
+  <h2 id="briefing-title" class="visually-hidden">{{ text.briefingHeading }}</h2>
+  <div class="curated-briefing-grid">
+    {% for section in landing.sections %}
+    <article{% if section.starts %} class="is-start"{% endif %}>
+      <span class="curated-block-number">0{{ loop.index }}</span>
+      <h3>{{ section.heading }}</h3>
+      {{ appProse({ blocks: section.body }) }}
+      {% if section.starts %}
+      <ul class="curated-start-list">
+        {% for start in section.starts %}
+        <li>
+          {% if start.slug %}<a href="/experiment/{{ start.slug }}">{{ start.title }}</a>{% else %}<b>{{ start.title }}</b>{% endif %}
+          <p>{{ start.reason }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if section.closing %}<p class="curated-start-closing">{{ section.closing }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="curated-note">{{ landing.note }}</p>
+</section>
 
-  {% if contentVersion %}
-    <h2>Active content version</h2>
-    <dl data-testid="content-version">
-      <dt>Version</dt>
-      <dd>{{ contentVersion.id }}</dd>
-      <dt>Source</dt>
-      <dd>{{ contentVersion.source }}</dd>
-      <dt>Created</dt>
-      <dd>{{ contentVersion.createdAt | formatDate("d MMMM yyyy") }}</dd>
-    </dl>
-  {% else %}
-    <p data-testid="content-version">No content version is active.</p>
-  {% endif %}
+{# The whole card is one link, like the area cards below #}
+<section class="stories-signpost" aria-labelledby="stories-signpost-title">
+  <a class="stories-signpost-card" href="/inspired-by">
+    <span class="stories-signpost-copy">
+      <span class="eyebrow">{{ text.storiesEyebrow }}</span>
+      <h2 id="stories-signpost-title">{{ text.storiesHeadingStart }} <mark>{{ text.storiesHeadingMark }}</mark>{{ text.storiesHeadingEnd }}</h2>
+      <span class="stories-signpost-text">{{ text.storiesText }}</span>
+      <span class="stories-signpost-action">{{ text.storiesActionText }} <b aria-hidden="true">→</b></span>
+    </span>
+    <span class="stories-signpost-voices" aria-hidden="true">
+      {% for voice in voices %}
+      <span class="stories-voice">
+        <img src="{{ voice.portrait }}" alt="" width="312" height="312">
+        <span class="stories-voice-bubble">
+          <span class="stories-voice-role">{{ voice.name }}</span>
+          {{- text.storiesVoiceQuote | fillPlaceholders({ question: voice.question }) -}}
+        </span>
+      </span>
+      {% endfor %}
+      <span class="stories-signpost-faces">
+        {% for face in faces %}
+        <img src="{{ face }}" alt="" width="312" height="312">
+        {% endfor %}
+        <span class="stories-signpost-count">{{ text.storiesMoreText }}</span>
+      </span>
+    </span>
+  </a>
+</section>
 
-  <p><a href="/auth/sign-out">Sign out</a></p>
+<section class="stories-signpost investment-signpost" aria-labelledby="investment-signpost-title">
+  <a class="stories-signpost-card" href="/how-we-got-here">
+    <span class="stories-signpost-copy">
+      <span class="eyebrow">{{ text.investmentEyebrow }}</span>
+      <h2 id="investment-signpost-title">{{ text.investmentHeadingStart | fillPlaceholders({ ideaCount: ideaCount }) }} <mark>{{ text.investmentHeadingMark }}</mark>{{ text.investmentHeadingEnd }}</h2>
+      <span class="stories-signpost-text">{{ text.investmentText }}</span>
+      <span class="stories-signpost-action">{{ text.investmentActionText }} <b aria-hidden="true">→</b></span>
+    </span>
+    <span class="investment-signpost-starts" aria-hidden="true">
+      {% for start in starts %}
+      <span class="colour-{{ start.colour }}"><b>{{ start.number }}</b>{{ start.label }}</span>
+      {% endfor %}
+    </span>
+  </a>
+</section>
+
+<section class="area-index" id="area-index" aria-labelledby="area-index-title">
+  <div class="curated-section-heading">
+    <div>
+      <p class="eyebrow">{{ text.areaIndexEyebrow }}</p>
+      <h2 id="area-index-title">{{ text.areaIndexHeading }}</h2>
+    </div>
+    <p>{{ text.areaIndexIntro }}</p>
+  </div>
+  <div class="area-index-list">
+    {% for area in areas %}
+    <a class="area-index-card colour-{{ area.colour }}" href="/area/{{ area.key }}">
+      <span class="area-index-number">{{ area.number }}</span>
+      <span class="area-index-copy">
+        <span class="area-index-eyebrow">{{ area.eyebrow }}</span>
+        <strong>{{ area.name }}</strong>
+        {#- Today's card shows the standfirst as one run of text, its paragraphs side by side -#}
+        <span class="area-index-standfirst">{% for block in area.standfirst %}{{ appProseInline(block.content) }}{% if not loop.last %} {% endif %}{% endfor %}</span>
+      </span>
+      <span class="area-index-meta">
+        <span>{{ text[area.countText] | fillPlaceholders({ itemCount: area.count }) }}</span>
+        <b aria-hidden="true">→</b>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}
