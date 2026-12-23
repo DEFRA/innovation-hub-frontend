@@ -584,3 +584,600 @@
   width: 23.88px;
   height: 23.88px;
 }
+
+// Each story's own crops, which today's pages set from the story's data in inline styles. Like the
+// positions of each story's pieces (.story-<person> in the site's rules), they are the poster's.
+// The notes posters' portraits, cropped inside their circle
+.story-analyst .notes-portrait-crop {
+  top: 0.75px;
+  left: -63.09px;
+  width: 638.951px;
+  height: 492.17px;
+}
+
+.story-analyst .notes-portrait-crop img {
+  top: 0;
+  width: 638.951px;
+  height: 492.17px;
+}
+
+.story-policy-adviser .notes-portrait-crop {
+  top: 11.22px;
+  left: -120.67px;
+  width: 560.072px;
+  height: 316.365px;
+}
+
+.story-policy-adviser .notes-portrait-crop img {
+  top: -80.71px;
+  width: 560.072px;
+  height: 419.78px;
+}
+
+// The scene posters' illustrations and portraits, cropped to the part the poster shows from
+// 1180px up
+.story-farmer-a .scene-landscape img {
+  --crop-x: 0px;
+  --crop-y: -173.34px;
+  --crop-w: 1306.7px;
+  --crop-h: 980.5px;
+}
+
+.story-farmer-a .scene-portrait img {
+  --crop-x: -190.29px;
+  --crop-y: 0px;
+  --crop-w: 982.52px;
+  --crop-h: 737.18px;
+}
+
+.story-farmer-b .scene-landscape img {
+  --crop-x: 0px;
+  --crop-y: -197.75px;
+  --crop-w: 1091.67px;
+  --crop-h: 819.43px;
+}
+
+.story-farmer-b .scene-portrait img {
+  --crop-x: 0px;
+  --crop-y: 0px;
+  --crop-w: 502.911px;
+  --crop-h: 628.415px;
+}
+
+.story-farmer-c .scene-landscape img {
+  --crop-x: 0px;
+  --crop-y: 0px;
+  --crop-w: 1275.099px;
+  --crop-h: 955.567px;
+}
+
+// The icons poster: each theme by its place in the grid, its icon placed from its title. A box
+// shorter than its icon clips artwork that runs taller than its frame.
+.icons-theme:nth-child(1) {
+  --x: 118.64px;
+  --y: 370.72px;
+  --detail-top: 46.21px;
+}
+
+.icons-theme:nth-child(1) > .icons-icon {
+  --icon-x: -1.13px;
+  --icon-y: -117.62px;
+  width: 80.2217px;
+  height: 102.82px;
+}
+
+.icons-theme:nth-child(2) {
+  --x: 508.44px;
+  --y: 370.72px;
+  --detail-top: 46.21px;
+}
+
+.icons-theme:nth-child(2) > .icons-icon {
+  --icon-x: 4.58px;
+  --icon-y: -105.23px;
+  width: 98.2994px;
+  height: 88.7866px;
+}
+
+.icons-theme:nth-child(3) {
+  --x: 898.25px;
+  --y: 370.72px;
+  --detail-top: 46.21px;
+}
+
+.icons-theme:nth-child(3) > .icons-icon {
+  --icon-x: -2.25px;
+  --icon-y: -117.65px;
+  width: 105.447px;
+  height: 106.055px;
+}
+
+.icons-theme:nth-child(4) {
+  --x: 118.64px;
+  --y: 677.93px;
+  --detail-top: 45.67px;
+}
+
+.icons-theme:nth-child(4) > .icons-icon {
+  --icon-x: 2.3px;
+  --icon-y: -106.23px;
+  width: 99.4293px;
+  height: 99.4323px;
+}
+
+.icons-theme:nth-child(5) {
+  --x: 508.44px;
+  --y: 677.93px;
+  --detail-top: 45.67px;
+}
+
+.icons-theme:nth-child(5) > .icons-icon {
+  --icon-x: 4.58px;
+  --icon-y: -96.02px;
+  width: 79.0926px;
+  height: 79.0959px;
+}
+
+.icons-theme:nth-child(6) {
+  --x: 898.25px;
+  --y: 677.93px;
+  --detail-top: 45.2px;
+}
+
+.icons-theme:nth-child(6) > .icons-icon {
+  --icon-x: -2.25px;
+  --icon-y: -91.5px;
+  width: 108.469px;
+  height: 75.9279px;
+}
+
+// The examples poster: each piece's place, and each example's fixed composition, drawn at its
+// design size
+.examples-piece.examples-voice {
+  --x: 5.7px;
+  --y: 87.82px;
+  --fit-w: 547.232px;
+  --fit-h: 165.41px;
+}
+
+.examples-piece.examples-integration {
+  --x: 643.19px;
+  --y: 124.03px;
+  --fit-w: 479.022px;
+  --fit-h: 238.942px;
+}
+
+.examples-piece.examples-natural-capital {
+  --x: 640.37px;
+  --y: 389.87px;
+  --fit-w: 479.022px;
+  --fit-h: 219.03px;
+}
+
+.examples-piece.examples-scenario {
+  --x: 638.57px;
+  --y: 649.03px;
+  --fit-w: 488.289px;
+  --fit-h: 222.687px;
+}
+
+.examples-piece.examples-quote {
+  --x: 46.02px;
+  --y: 299.2px;
+}
+
+.examples-piece.examples-title {
+  --x: 656.81px;
+  --y: 64.7px;
+}
+
+.examples-voice-crop img {
+  top: -174.38px;
+  left: 0;
+  width: 547.232px;
+  height: 339.95px;
+}
+
+.examples-voice-patch {
+  top: 121.99px;
+  left: 55.82px;
+  width: 81.327px;
+  height: 24.812px;
+}
+
+.examples-voice-crop figcaption {
+  top: 121.98px;
+  left: 59.95px;
+  width: 73.056px;
+  height: 24.812px;
+}
+
+.examples-integration .examples-crop {
+  top: 18.2px;
+  left: 0;
+  width: 479.022px;
+  height: 211.634px;
+}
+
+.examples-integration .examples-crop img {
+  top: -26.18px;
+  left: 0;
+  width: 490.95px;
+  height: 260.98px;
+}
+
+.examples-natural-capital .examples-edge {
+  top: -27.31px;
+  left: -6.83px;
+  width: 477.499px;
+  height: 286.576px;
+}
+
+.examples-natural-capital .examples-crop {
+  top: 40.54px;
+  left: 23.63px;
+  width: 276.63px;
+  height: 205.527px;
+}
+
+.examples-natural-capital .examples-crop img {
+  top: -11.92px;
+  left: -13.47px;
+  width: 289.96px;
+  height: 217.37px;
+}
+
+// The heading is 168px wide, not the frame's 154px: the fallback font is a little wider than
+// GOV.UK's, and this keeps it to four lines above the tags
+.examples-natural-capital .examples-card-heading {
+  top: 73.46px;
+  left: 303.44px;
+  width: 168px;
+  height: 62px;
+}
+
+.examples-tags > li:nth-child(1) {
+  top: 142.67px;
+  left: 303.44px;
+}
+
+.examples-tags > li:nth-child(2) {
+  top: 160.35px;
+  left: 303.44px;
+}
+
+.examples-tags > li:nth-child(3) {
+  top: 178.12px;
+  left: 303.44px;
+}
+
+.examples-tags > li:nth-child(4) {
+  top: 160.35px;
+  left: 373.34px;
+}
+
+.examples-tags > li:nth-child(5) {
+  top: 142.67px;
+  left: 386.59px;
+}
+
+.examples-scenario .examples-edge {
+  top: -35.96px;
+  left: 1.74px;
+  width: 486.736px;
+  height: 292.12px;
+}
+
+.examples-scenario .examples-crop {
+  top: 47.78px;
+  left: 26.68px;
+  width: 261.425px;
+  height: 196.597px;
+}
+
+.examples-scenario .examples-crop img {
+  top: -11.27px;
+  left: -23.03px;
+  width: 288.8px;
+  height: 216.49px;
+}
+
+// The scenario map's hedgerow highlights: line art and white patches over the sketch, by their
+// place in the stack (after the sketch's crop)
+.examples-scenario .examples-layer:nth-child(2) {
+  top: 184.3px;
+  left: 150.34px;
+  width: 26.25px;
+  height: 21.32px;
+}
+
+.examples-scenario .examples-layer:nth-child(3) {
+  top: 185.36px;
+  left: 151.4px;
+  width: 24.13px;
+  height: 19.2px;
+}
+
+.examples-scenario .examples-layer:nth-child(4) {
+  top: 207.03px;
+  left: 174.83px;
+  width: 5.28px;
+  height: 19.91px;
+}
+
+.examples-scenario .examples-layer:nth-child(5) {
+  top: 208.09px;
+  left: 175.89px;
+  width: 3.17px;
+  height: 17.79px;
+}
+
+.examples-scenario .examples-layer:nth-child(6) {
+  top: 99.22px;
+  left: 138.89px;
+  width: 23.78px;
+  height: 8.28px;
+}
+
+.examples-scenario .examples-layer:nth-child(7) {
+  top: 100.28px;
+  left: 139.95px;
+  width: 21.67px;
+  height: 6.17px;
+}
+
+.examples-scenario .examples-layer:nth-child(8) {
+  top: 106.79px;
+  left: 117.4px;
+  width: 12.86px;
+  height: 5.22px;
+}
+
+.examples-scenario .examples-layer:nth-child(9) {
+  top: 107.85px;
+  left: 118.46px;
+  width: 10.75px;
+  height: 3.02px;
+}
+
+.examples-scenario .examples-layer:nth-child(10) {
+  top: 86.71px;
+  left: 108.77px;
+  width: 15.85px;
+  height: 5.99px;
+}
+
+.examples-scenario .examples-layer:nth-child(11) {
+  top: 85.12px;
+  left: 122.16px;
+  width: 13.39px;
+  height: 23.61px;
+}
+
+.examples-scenario .examples-layer:nth-child(12) {
+  top: 86.18px;
+  left: 123.22px;
+  width: 11.27px;
+  height: 21.49px;
+}
+
+.examples-scenario .examples-layer:nth-child(13) {
+  top: 154.18px;
+  left: 121.1px;
+  width: 5.99px;
+  height: 4.23px;
+}
+
+.examples-scenario .examples-layer:nth-child(14) {
+  top: 174.26px;
+  left: 88.33px;
+  width: 5.64px;
+  height: 4.23px;
+}
+
+.examples-scenario .examples-layer:nth-child(15) {
+  top: 179.2px;
+  left: 87.28px;
+  width: 5.64px;
+  height: 4.23px;
+}
+
+.examples-scenario .examples-layer:nth-child(16) {
+  top: 191.53px;
+  left: 123.21px;
+  width: 6.69px;
+  height: 7.05px;
+}
+
+.examples-scenario .examples-layer:nth-child(17) {
+  top: 131.28px;
+  left: 63.67px;
+  width: 6.69px;
+  height: 13.39px;
+}
+
+.examples-scenario .examples-layer:nth-child(18) {
+  top: 130.05px;
+  left: 79.88px;
+  width: 13.74px;
+  height: 12.17px;
+}
+
+.examples-scenario .examples-layer:nth-child(19) {
+  top: 131.11px;
+  left: 80.94px;
+  width: 11.63px;
+  height: 9.39px;
+}
+
+.examples-scenario .examples-layer:nth-child(20) {
+  top: 130.22px;
+  left: 115.81px;
+  width: 9.16px;
+  height: 11.28px;
+}
+
+.examples-scenario .examples-layer:nth-child(21) {
+  top: 131.28px;
+  left: 116.87px;
+  width: 7.05px;
+  height: 9.16px;
+}
+
+.examples-scenario .examples-layer:nth-child(22) {
+  top: 176.02px;
+  left: 134.14px;
+  width: 9.16px;
+  height: 10.92px;
+}
+
+.examples-scenario .examples-layer:nth-child(23) {
+  top: 177.08px;
+  left: 135.2px;
+  width: 7.05px;
+  height: 8.81px;
+}
+
+.examples-scenario .examples-layer:nth-child(24) {
+  top: 158.58px;
+  left: 88.91px;
+  width: 5.72px;
+  height: 12.51px;
+}
+
+.examples-scenario .examples-layer:nth-child(25) {
+  top: 159.64px;
+  left: 90.07px;
+  width: 3.28px;
+  height: 10.39px;
+}
+
+.examples-scenario .examples-layer:nth-child(26) {
+  top: 142.73px;
+  left: 116.34px;
+  width: 6.17px;
+  height: 10.57px;
+}
+
+.examples-scenario .examples-layer:nth-child(27) {
+  top: 143.79px;
+  left: 117.4px;
+  width: 4.05px;
+  height: 8.46px;
+}
+
+.examples-scenario .examples-layer:nth-child(28) {
+  top: 151.36px;
+  left: 118.98px;
+  width: 6.25px;
+  height: 10.92px;
+}
+
+.examples-scenario .examples-layer:nth-child(29) {
+  top: 152.42px;
+  left: 120.04px;
+  width: 3.94px;
+  height: 8.81px;
+}
+
+.examples-scenario .examples-layer:nth-child(30) {
+  top: 162.99px;
+  left: 68.6px;
+  width: 8.63px;
+  height: 22.72px;
+}
+
+.examples-scenario .examples-layer:nth-child(31) {
+  top: 164.05px;
+  left: 69.66px;
+  width: 6.52px;
+  height: 20.61px;
+}
+
+.examples-scenario .examples-layer:nth-child(32) {
+  top: 147.84px;
+  left: 65.43px;
+  width: 5.64px;
+  height: 10.75px;
+}
+
+.examples-scenario .examples-layer:nth-child(33) {
+  top: 148.9px;
+  left: 66.49px;
+  width: 3.52px;
+  height: 8.63px;
+}
+
+.examples-scenario .examples-layer:nth-child(34) {
+  top: 119.89px;
+  left: 64.37px;
+  width: 12.16px;
+  height: 10.68px;
+}
+
+.examples-scenario .examples-layer:nth-child(35) {
+  top: 121.03px;
+  left: 65.43px;
+  width: 10.04px;
+  height: 8.48px;
+}
+
+.examples-scenario .examples-layer:nth-child(36) {
+  top: 172.68px;
+  left: 80.05px;
+  width: 4.23px;
+  height: 8.1px;
+}
+
+.examples-scenario .examples-layer:nth-child(37) {
+  top: 173.74px;
+  left: 81.11px;
+  width: 2.11px;
+  height: 5.99px;
+}
+
+.examples-scenario .examples-layer:nth-child(38) {
+  top: 166.34px;
+  left: 133.78px;
+  width: 16.91px;
+  height: 19.2px;
+}
+
+.examples-scenario .examples-layer:nth-child(39) {
+  top: 167.4px;
+  left: 134.84px;
+  width: 14.8px;
+  height: 17.09px;
+}
+
+.examples-scenario .examples-layer:nth-child(40) {
+  top: 87.77px;
+  left: 109.83px;
+  width: 13.74px;
+  height: 3.88px;
+}
+
+.examples-scenario .examples-layer:nth-child(41) {
+  top: 84.95px;
+  left: 96.79px;
+  width: 6.34px;
+  height: 14.27px;
+}
+
+.examples-scenario .examples-layer:nth-child(42) {
+  top: 86.01px;
+  left: 97.85px;
+  width: 4.23px;
+  height: 12.16px;
+}
+
+.examples-scenario .examples-card-heading {
+  top: 80.44px;
+  left: 300.98px;
+}
+
+.examples-scenario .examples-list {
+  top: 101.95px;
+  left: 302.27px;
+  width: 143.684px;
+}

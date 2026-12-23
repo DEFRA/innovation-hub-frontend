@@ -1,0 +1,34 @@
+{#
+  The "icons" poster: a headline over a three-by-two grid of themes. From 1180px up each theme sits
+  where the poster puts it, by its place in the grid (tokens/_posters.scss); below that the themes
+  reflow as a grid.
+#}
+
+{#- Each place's icon size: the poster draws its icons at these sizes -#}
+{% set iconSizes = [
+  { width: 80.2217, height: 119.402 },
+  { width: 98.2994, height: 88.7866 },
+  { width: 105.447, height: 106.055 },
+  { width: 99.4293, height: 99.4323 },
+  { width: 79.0926, height: 79.0959 },
+  { width: 108.469, height: 75.9279 }
+] %}
+
+{% macro iconsPoster(story, text) %}
+<h2 class="icons-title">{{ story.title }}</h2>
+<ul class="icons-grid">
+  {% for theme in story.themes %}
+  {#- The poster has places for six themes -#}
+  {% if loop.index <= 6 %}
+  {% set size = iconSizes[loop.index0] %}
+  <li class="icons-theme">
+    <span class="icons-icon" aria-hidden="true"><img src="{{ story.media[theme.icon] }}" alt="" width="{{ size.width }}" height="{{ size.height }}"></span>
+    <h3>{{ theme.title }}</h3>
+    <div class="icons-detail">
+      {% for paragraph in theme.detail %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+  </li>
+  {% endif %}
+  {% endfor %}
+</ul>
+{% endmacro %}

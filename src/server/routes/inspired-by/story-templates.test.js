@@ -28,9 +28,20 @@ const text = {
 }
 
 const story = (key, path, data) => ({
-  ...madeUpItem('personStory', key, { layout: 'steps', ...data }),
+  ...madeUpItem(
+    'personStory',
+    key,
+    { layout: 'steps', ...data },
+    { 'media/drawing.svg': '/media/drawing-address.svg' }
+  ),
   path
 })
+
+// A poster body with nothing in it, for the tests of the page around it
+const emptyScene = {
+  landscape: { media: 'media/drawing.svg', alt: '', width: 4, height: 3 },
+  quote: []
+}
 
 const kinds = {
   inspirationPerson: [
@@ -44,18 +55,22 @@ const kinds = {
     story('grower-part-3', '/inspired-by/grower/3', {
       person: 'grower',
       part: 3,
-      layout: 'examples'
+      layout: 'scene',
+      ...emptyScene
     }),
     story('grower', '/inspired-by/grower', {
       person: 'grower',
       layout: 'scene',
+      ...emptyScene,
       team: 'Made-up growers',
       need: 'I need a made-up field.'
     }),
     story('grower-part-2', '/inspired-by/grower/2', {
       person: 'grower',
       part: 2,
-      layout: 'icons'
+      layout: 'icons',
+      title: 'Made-up themes',
+      themes: []
     }),
     {
       ...story('checker', '/inspired-by/checker', {

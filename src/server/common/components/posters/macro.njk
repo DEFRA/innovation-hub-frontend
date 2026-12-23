@@ -8,11 +8,19 @@
 {% from "posters/systems.njk" import systemsPoster %}
 {% from "posters/steps.njk" import stepsPoster %}
 {% from "posters/profile.njk" import profilePoster %}
+{% from "posters/notes.njk" import notesPoster %}
+{% from "posters/scene.njk" import scenePoster %}
+{% from "posters/icons.njk" import iconsPoster %}
+{% from "posters/examples.njk" import examplesPoster %}
 
 {% macro appPoster(params) %}
 {%- set layout = params.story.layout -%}
 {%- if layout == 'systems' %}{{ systemsPoster(params.story, params.text) }}
 {%- elif layout == 'steps' %}{{ stepsPoster(params.story, params.text) }}
 {%- elif layout == 'profile' %}{{ profilePoster(params.story, params.text) }}
+{%- elif layout == 'notes' %}{{ notesPoster(params.story, params.text) }}
+{%- elif layout == 'scene' %}{{ scenePoster(params.story, params.text) }}
+{%- elif layout == 'icons' %}{{ iconsPoster(params.story, params.text) }}
+{%- elif layout == 'examples' %}{{ examplesPoster(params.story, params.text) }}
 {%- endif %}
 {% endmacro %}
