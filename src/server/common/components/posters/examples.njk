@@ -19,7 +19,7 @@
 
 {% macro examplesPoster(story, text) %}
 {% set examples = story.examples %}
-<div class="scale-to-fit examples-piece examples-voice"><div class="scale-to-fit-inner">
+<div class="scale-to-fit examples-piece examples-voice" data-module="scale-to-fit"><div class="scale-to-fit-inner">
 <figure class="examples-voice-crop">
   <img src="{{ story.media[story.voice.media] }}" alt="{{ story.voice.alt }}" width="1922" height="1194">
   {#- The screenshot's own caption is out of date, so the poster covers it with the current role -#}
@@ -32,10 +32,10 @@
   <p>{{ story.quote }}</p>
 </blockquote>
 <h2 class="examples-piece examples-title">{{ story.title }}</h2>
-<div class="scale-to-fit examples-piece examples-card examples-integration"><div class="scale-to-fit-inner">
+<div class="scale-to-fit examples-piece examples-card examples-integration" data-module="scale-to-fit"><div class="scale-to-fit-inner">
 <span class="examples-crop"><img src="{{ story.media[examples.integration.media] }}" alt="{{ examples.integration.alt }}" width="2250" height="1196"></span>
 </div></div>
-<div class="scale-to-fit examples-piece examples-card examples-natural-capital"><div class="scale-to-fit-inner">
+<div class="scale-to-fit examples-piece examples-card examples-natural-capital" data-module="scale-to-fit"><div class="scale-to-fit-inner">
 <div class="examples-edge">
   <span class="examples-crop"><img src="{{ story.media[examples.naturalCapital.media] }}" alt="{{ examples.naturalCapital.alt }}" width="2732" height="2048"></span>
   <h3 class="examples-card-heading">{{ examples.naturalCapital.heading }}</h3>
@@ -44,7 +44,7 @@
   </ul>
 </div>
 </div></div>
-<div class="scale-to-fit examples-piece examples-card examples-scenario"><div class="scale-to-fit-inner">
+<div class="scale-to-fit examples-piece examples-card examples-scenario" data-module="scale-to-fit"><div class="scale-to-fit-inner">
 <div class="examples-edge">
   <span class="examples-crop"><img src="{{ story.media[examples.scenario.media] }}" alt="{{ examples.scenario.alt }}" width="2732" height="2048"></span>
   {%- for layer in scenarioLayers %}

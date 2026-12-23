@@ -13,7 +13,7 @@
   {#- Not shown: the poster carries the person's role, but screen readers still get a heading -#}
   <h1 class="visually-hidden">{{ name }}</h1>
 </section>
-<div class="story-frame">
+<div class="story-frame" data-module="story-frame">
   <article class="story-poster is-{{ story.layout }} {{ story.posterClass }}" aria-label="{{ story.label }}">
     <header class="story-header">
       {% if story.team %}<h2 class="story-banner">{{ story.team }}</h2>{% endif %}
