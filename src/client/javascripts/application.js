@@ -9,6 +9,7 @@ import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { exampleVideo } from './components/example-video.js'
 import { filters } from './components/filters.js'
 import { flipCard } from './components/flip-card.js'
+import { pipelineTable } from './components/pipeline-table.js'
 import { scaleToFit } from './components/scale-to-fit.js'
 import { scrollMemory } from './components/scroll-memory.js'
 import { siteHeader } from './components/site-header.js'
@@ -29,6 +30,7 @@ const modules = {
   'example-video': exampleVideo,
   filters,
   'flip-card': flipCard,
+  'pipeline-table': pipelineTable,
   'scale-to-fit': scaleToFit,
   'scroll-memory': scrollMemory,
   'site-header': siteHeader,

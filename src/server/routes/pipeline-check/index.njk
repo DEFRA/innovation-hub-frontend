@@ -1,0 +1,130 @@
+{#
+  The pipeline check: every idea in the pack compared with the work already in the DDTS pipeline,
+  one table per area, filtered by rating. The rating filter is a GET form, so a filtered view is
+  an address and works without JavaScript (spec 003 research R8); the filters module applies a
+  rating as it is chosen, and the pipeline-table module adds each row's button that opens and
+  closes its finding. Without script every finding shows.
+#}
+{% extends "layouts/curated.njk" %}
+{% from "back-link/macro.njk" import appBackLink %}
+
+{% block content %}
+<section class="area-hero investment-hero is-solo-title">
+  <div class="area-hero-crumbs">
+    {{ appBackLink({ href: '/how-we-got-here#canvases', text: site.text.backLinkText }) }}
+  </div>
+  <div class="area-hero-title">
+    <h1>{{ text.heroTitle }}</h1>
+  </div>
+</section>
+<div class="curated-detail-body investment-body" data-module="pipeline-table" data-show-text="{{ text.showFindingButton }}" data-hide-text="{{ text.hideFindingButton }}">
+  <section class="investment-pipeline-summary" aria-label="{{ text.summaryLabel }}">
+    <ul>
+      {% for each in summary %}
+      <li>
+        <strong>{{ each.count }}</strong>
+        <span class="investment-rating is-{{ each.rating }}">{{ each.label }}</span>
+        <span>{{ each.hint }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="investment-small">{{ sources }}</p>
+  </section>
+  <div class="pt" data-module="filters">
+    <form action="/how-we-got-here/pipeline-check" method="get" data-filters-region="filter">
+      <fieldset class="pt-filter">
+        <legend>{{ text.filterLegend }}</legend>
+        <div>
+          {% for option in options %}
+          <label{% if option.on %} class="is-on"{% endif %}>
+            <input type="radio" name="rating" value="{{ option.value }}" data-filters-key="{{ option.value or 'all' }}"{% if option.on %} checked{% endif %}>
+            {{ option.label }}
+          </label>
+          {% endfor %}
+        </div>
+        {#- Without script a choice needs sending; the filters module applies it as it is chosen #}
+        <button type="submit" data-filters-apply>{{ text.filterApplyButton }}</button>
+      </fieldset>
+    </form>
+    <p class="pt-count" role="status" data-filters-status>{{ text.countStatus | fillPlaceholders({ shownCount: shown, totalCount: total }) }}</p>
+    <div data-filters-region="areas">
+      {% for area in areas %}
+      <section class="pt-area" aria-labelledby="pt-area-{{ area.number }}">
+        <h2 id="pt-area-{{ area.number }}">
+          <span>{{ area.number }}</span> {{ area.name }}
+        </h2>
+        <table>
+          <caption class="visually-hidden">{{ text.tableCaption | fillPlaceholders({ areaName: area.name, ideaCount: area.rows.length }) }}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="pt-col-num">{{ text.tableHeadings[0] }}</th>
+              <th scope="col">{{ text.tableHeadings[1] }}</th>
+              <th scope="col" class="pt-col-check">{{ text.tableHeadings[2] }}</th>
+              <th scope="col" class="pt-col-closest">{{ text.tableHeadings[3] }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in area.rows %}
+            <tr id="idea-{{ row.id }}">
+              <td class="pt-num">{{ text.ideaNumber | fillPlaceholders({ ideaId: row.id }) }}</td>
+              <td class="pt-idea">
+                {#- The grid sits on a wrapper: a grid td stops being a table cell, and its border drifts off the row line #}
+                <div class="pt-idea-body">
+                  <a href="{{ row.href }}">{{ row.title }}</a>
+                  {% if row.aside %}<span class="pc-place is-aside">{{ text.setAsidePlace | fillPlaceholders({ reason: row.aside }) }}</span>{% endif %}
+                  {% if row.group %}<span class="pc-place {{ row.group.toneClass }}">{{ text.groupedPlace | fillPlaceholders({ canvasName: row.group.name }) }}</span>{% endif %}
+                </div>
+              </td>
+              <td>
+                <span class="investment-rating is-{{ row.rating }}">{{ ratings[row.rating].label }}</span>
+              </td>
+              <td class="pt-col-closest">
+                {% if row.closest %}
+                <span class="pt-closest">{{ row.closest.title }}</span>
+                <span class="pt-stage">{{ row.closest.stage }}</span>
+                {% if row.more > 0 %}<span class="pt-plus">{{ text.moreCount | fillPlaceholders({ moreCount: row.more }) }}</span>{% endif %}
+                {% else %}
+                <span class="pt-dash">
+                  <span aria-hidden="true">{{ text.noClosestDash }}</span>
+                  <span class="visually-hidden">{{ text.noClosestHidden }}</span>
+                </span>
+                {% endif %}
+              </td>
+            </tr>
+            <tr id="idea-{{ row.id }}-detail" class="pt-detail">
+              <td class="pt-num" aria-hidden="true"></td>
+              <td colspan="3">
+                <div class="pt-detail-body">
+                  <div>
+                    <h3>{{ text.findingHeading }}</h3>
+                    <p>{{ row.summary }}</p>
+                  </div>
+                  <div class="pt-rels">
+                    {% for group in row.work %}
+                    <div class="pt-rel">
+                      <h3>{{ group.heading }}</h3>
+                      <ul>
+                        {% for item in group.items %}
+                        <li>{{ item.title }} <span class="pt-stage">{{ item.stage }}</span></li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                    {% else %}
+                    <div class="pt-rel">
+                      <h3>{{ text.noRelatedHeading }}</h3>
+                      <p class="pt-none">{{ text.noRelatedText }}</p>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

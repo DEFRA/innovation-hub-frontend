@@ -13,6 +13,10 @@
  * A form that carries the value of another control (a hidden input with the search's name) is
  * kept up to date as the reader types, so choosing a filter keeps the search typed. If the
  * filtered address cannot be fetched, the browser goes to it instead.
+ *
+ * A filter of radios applies as one is chosen, so the button that sends it without script
+ * (marked `data-filters-apply`) is hidden. After each swap the root announces `filters:updated`,
+ * so a module on the page can prepare the parts that came back.
  */
 
 const pause = 300
@@ -50,6 +54,15 @@ function swap(root, next) {
       .querySelector(`[data-filters-key="${CSS.escape(focusKey)}"]`)
       ?.focus({ preventScroll: true })
   }
+
+  hideApplyButtons(root)
+  root.dispatchEvent(new CustomEvent('filters:updated', { bubbles: true }))
+}
+
+function hideApplyButtons(root) {
+  for (const button of root.querySelectorAll('[data-filters-apply]')) {
+    button.hidden = true
+  }
 }
 
 export function filters(root) {
@@ -81,6 +94,14 @@ export function filters(root) {
       window.location.assign(address)
     }
   }
+
+  hideApplyButtons(root)
+
+  root.addEventListener('change', (event) => {
+    const field = event.target
+    if (field.type !== 'radio' || field.form?.method !== 'get') return
+    show(addressFor(field.form))
+  })
 
   root.addEventListener('submit', (event) => {
     const form = event.target
