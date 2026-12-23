@@ -364,6 +364,131 @@ export function madeUpFullExperiment(id, area, data = {}) {
   )
 }
 
+// Made-up entries for a diagram's list: as many as the diagram has places for
+const madeUpList = (name, count) =>
+  Array.from({ length: count }, (_, index) => `Made-up ${name} ${index + 1}`)
+
+/** The diagram page items' made-up data, by key, each list as long as its diagram draws. */
+export const madeUpDiagramPages = {
+  'diagram-evidence-stack': {
+    text: {
+      eyebrow: 'From made-up foundation to answers',
+      foundationAriaLabel: 'Made-up foundation',
+      foundationTitle: 'The made-up foundation',
+      foundationSources: madeUpList('source', 4),
+      graphAriaLabel: 'Made-up graph',
+      graphTitle: 'The made-up graph',
+      graphSubtitle: 'connects made-up things',
+      graphImageTitle: 'Made-up entities, connected',
+      graphEntityLabels: madeUpList('entity', 7),
+      graphMeta: madeUpList('meta', 4),
+      capabilityAriaLabel: 'Made-up capability',
+      capabilityKicker: 'A made-up capability',
+      capabilityTitle: 'The made-up engine',
+      capabilityPrompt: 'What is made up?',
+      branchesAriaLabel: 'Made-up questions and answers',
+      branchQuestions: madeUpList('question', 3),
+      branchAnswers: madeUpList('answer', 3)
+    }
+  },
+  'diagram-inquiry-stack': {
+    text: {
+      eyebrow: 'From made-up information to an answer',
+      foundationAriaLabel: 'Made-up information',
+      foundationTitle: 'The made-up information',
+      foundationSources: madeUpList('source', 5),
+      engineAriaLabel: 'Made-up engine',
+      engineTitle: 'The made-up engine',
+      engineDimensions: madeUpList('dimension', 6),
+      branchesAriaLabel: 'Made-up questions and answers',
+      branchQuestions: madeUpList('question', 4),
+      branchHorizons: madeUpList('horizon', 4),
+      branchAnswers: madeUpList('answer', 4)
+    }
+  },
+  'diagram-assembly-line': {
+    text: {
+      stepKickers: madeUpList('step', 4),
+      stepTitles: madeUpList('title', 4),
+      passportSources: madeUpList('source', 4),
+      contextFileDetail: 'One made-up file.',
+      decideKicker: 'Made-up step 5',
+      branchQuestions: madeUpList('question', 3),
+      apiEyebrow: 'A made-up API line',
+      apiStepAriaLabels: madeUpList('API step', 5),
+      apiChecks: madeUpList('API check', 2),
+      apiOutputs: madeUpList('API output', 2),
+      apiBranchAnswers: madeUpList('API answer', 3),
+      uiEyebrow: 'A made-up UI line',
+      uiStepAriaLabels: madeUpList('UI step', 5),
+      uiChecks: madeUpList('UI check', 1),
+      uiOutputs: madeUpList('UI output', 1),
+      uiBranchAnswers: madeUpList('UI answer', 3)
+    }
+  },
+  'diagram-know-before-you-build': {
+    text: {
+      eyebrow: 'The made-up picture',
+      imageTitle: 'A made-up guide',
+      imageDescription: 'Made-up sources feed made-up guides.',
+      sourceLabels: madeUpList('source', 2),
+      guideLabels: madeUpList('guide', 4),
+      guideNotes: madeUpList('note', 4),
+      reachLabel: 'Where made-up teams reach it',
+      reachNote: 'Made-up places',
+      audienceLabel: 'Made-up teams',
+      caption: 'A made-up caption.'
+    }
+  },
+  'diagram-prevent-reconcile': {
+    text: {
+      caption: 'Made-up today versus tomorrow',
+      todayTitle: 'Made-up today',
+      todaySteps: madeUpList('step', 9),
+      tomorrowTitle: 'Made-up tomorrow',
+      tomorrowSteps: madeUpList('tomorrow', 2),
+      tomorrowQuote: 'Something made up may be wrong.',
+      checkInformation: 'Check the made-up information'
+    },
+    prose: {
+      inconsistencyPanel: [
+        ...madeUpProse('A made-up panel.'),
+        {
+          type: 'list',
+          ordered: false,
+          items: [
+            madeUpProse('A made-up signal'),
+            [
+              {
+                type: 'paragraph',
+                content: [{ text: 'A strong made-up signal', strong: true }]
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  'diagram-prevent-reconcile-shift': {
+    text: {
+      intro: 'This shifts made-up effort:',
+      join: 'and:',
+      shiftFrom: madeUpList('from', 2),
+      shiftTo: madeUpList('to', 2)
+    }
+  },
+  'diagram-know-before-team': { text: {} },
+  'diagram-living-land-shift': { text: {} },
+  'diagram-proactive-funding': { text: {} }
+}
+
+const diagramItems = Object.fromEntries(
+  Object.entries(madeUpDiagramPages).map(([key, data]) => [
+    `page/${key}`,
+    madeUpItem('page', key, data)
+  ])
+)
+
 /**
  * An experiment page's content, with the shared parts: the experiment as the page, the other
  * experiments, and the make-or-break questions and priority outcomes.
@@ -377,7 +502,8 @@ export function madeUpExperimentView(
     items: {
       'page/experiment-page': madeUpItem('page', 'experiment-page', {
         text: { ...experimentPageText, ...text }
-      })
+      }),
+      ...diagramItems
     },
     kinds: {
       experiment: experiments,

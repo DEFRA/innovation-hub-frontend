@@ -11,7 +11,7 @@
 {% from "prose/macro.njk" import appProse %}
 {% from "example-video/macro.njk" import appExampleVideo, appNarratedVideo %}
 {% from "illustration/macro.njk" import appIllustration %}
-{% from "diagram/macro.njk" import appDiagram %}
+{% from "diagrams/macro.njk" import appDiagram %}
 
 {#- Example prose: quoted lines in spans, as today's example narratives -#}
 {% macro exampleProse(blocks, media, prose) -%}
@@ -71,7 +71,7 @@
 <div class="curated-example">
   {% if c.tabs and not c.tabsAfterDrawing %}{{ tabList(c.tabs, text.perspectiveTabsLabel) }}{% endif %}
   <div class="example-canvas is-policy-example{% if c.drawing %} has-inquiry-stack{% endif %}">
-    {% if c.drawing %}{{ appDiagram({ name: c.drawing }) }}{% endif %}
+    {% if c.drawing %}{{ appDiagram({ name: c.drawing, pages: prose.diagrams }) }}{% endif %}
     {% for diagram in c.flows %}{{ flow(diagram, c.flows.length > 1) }}{% endfor %}
     {% if video.placement == 'under-drawing' or video.placement == 'above-scene' %}{{ exampleVideo(video, text, prose) }}{% endif %}
     {% if c.screens %}{{ fail('No screens are called ' + c.screens) }}{% endif %}
@@ -104,7 +104,7 @@
 {% macro appExperimentExample(params) %}
 {%- set example = params.example -%}
 <div class="scenario-section{% if example.frame.above %} has-stack-diagram{% endif %}{% if example.frame.unframed %} is-unframed{% endif %}">
-  {% if example.frame.above %}{{ appDiagram({ name: example.frame.above }) }}{% endif %}
+  {% if example.frame.above %}{{ appDiagram({ name: example.frame.above, pages: params.prose.diagrams }) }}{% endif %}
   <div class="scenario-card">
     {% if example.canvas %}
     {{ canvas(example, params.text, params.prose) }}
@@ -116,7 +116,7 @@
       {% if example.video %}{{ exampleVideo(example.video, params.text, params.prose) }}{% endif %}
     </div>
     {% endif %}
-    {% if example.frame.below %}{{ appDiagram({ name: example.frame.below }) }}{% endif %}
+    {% if example.frame.below %}{{ appDiagram({ name: example.frame.below, pages: params.prose.diagrams }) }}{% endif %}
   </div>
 </div>
 {% endmacro %}

@@ -1,0 +1,46 @@
+{#
+  The assembly line two building blocks share: a delivery passport feeds one service context
+  file, a tool generates a proof of concept, and the team decides what to do with it. Its words are
+  the diagram-assembly-line page item's, with what differs for each line under `api…` or `ui…`.
+  Both lines can sit on one page, so each step's name says which line it belongs to.
+
+  page  the page item
+  line  'api' or 'ui'
+#}
+{% from "diagrams/stack-parts.njk" import stackJoin, stackBranches %}
+
+{% macro appAssemblyLine(page, line) %}
+{%- set t = page.text -%}
+{%- set labels = t[line + 'StepAriaLabels'] -%}
+<figure class="evidence-stack-diagram assembly-line-diagram">
+  <p class="eyebrow">{{ t[line + 'Eyebrow'] }}</p>
+  <div class="evidence-stack">
+    <section class="evidence-stack-layer is-foundation" role="group" aria-label="{{ labels[0] }}">
+      <p class="evidence-stack-kicker">{{ t.stepKickers[0] }}</p>
+      <h3>{{ t.stepTitles[0] }}</h3>
+      <ul class="evidence-stack-sources">{% for source in t.passportSources %}<li>{{ source }}</li>{% endfor %}</ul>
+    </section>
+    {{ stackJoin() }}
+    <section class="evidence-stack-layer" role="group" aria-label="{{ labels[1] }}">
+      <p class="evidence-stack-kicker">{{ t.stepKickers[1] }}</p>
+      <h3>{{ t.stepTitles[1] }}</h3>
+      <p class="evidence-stack-sub">{{ t.contextFileDetail }}</p>
+    </section>
+    {{ stackJoin() }}
+    <section class="evidence-stack-layer is-capability" role="group" aria-label="{{ labels[2] }}">
+      <p class="evidence-stack-kicker">{{ t.stepKickers[2] }}</p>
+      <h3>{{ t.stepTitles[2] }}</h3>
+      <ul class="inquiry-stack-dimensions">{% for check in t[line + 'Checks'] %}<li>{{ check }}</li>{% endfor %}</ul>
+    </section>
+    {{ stackJoin() }}
+    <section class="evidence-stack-layer" role="group" aria-label="{{ labels[3] }}">
+      <p class="evidence-stack-kicker">{{ t.stepKickers[3] }}</p>
+      <h3>{{ t.stepTitles[3] }}</h3>
+      <ul class="inquiry-stack-dimensions">{% for output in t[line + 'Outputs'] %}<li>{{ output }}</li>{% endfor %}</ul>
+    </section>
+    {{ stackJoin() }}
+    <p class="evidence-stack-kicker assembly-line-decide">{{ t.decideKicker }}</p>
+    {{ stackBranches({ label: labels[4], questions: t.branchQuestions, answers: t[line + 'BranchAnswers'] }) }}
+  </div>
+</figure>
+{% endmacro %}

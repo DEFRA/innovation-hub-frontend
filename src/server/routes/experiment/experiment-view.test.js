@@ -10,7 +10,18 @@ describe('#experimentQuery', () => {
   test('reads the experiment’s page, its copy, and the kinds its sections draw on', () => {
     expect(experimentQuery('made-up-experiment-1')).toEqual({
       path: '/experiment/made-up-experiment-1',
-      items: ['page/experiment-page'],
+      items: [
+        'page/experiment-page',
+        'page/diagram-assembly-line',
+        'page/diagram-evidence-stack',
+        'page/diagram-inquiry-stack',
+        'page/diagram-know-before-team',
+        'page/diagram-know-before-you-build',
+        'page/diagram-living-land-shift',
+        'page/diagram-prevent-reconcile',
+        'page/diagram-prevent-reconcile-shift',
+        'page/diagram-proactive-funding'
+      ],
       kinds: [
         'experiment',
         'makeOrBreak',

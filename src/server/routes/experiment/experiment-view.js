@@ -1,6 +1,10 @@
 import { fillPlaceholders } from '#/config/nunjucks/filters/fill-placeholders.js'
 import { ideaNumber } from '#/config/nunjucks/filters/idea-number.js'
 import { plainText } from '#/server/common/helpers/plain-text.js'
+import {
+  diagramPages,
+  diagramsOf
+} from '#/server/common/helpers/diagram-pages.js'
 import { siteContext } from '#/server/common/helpers/site.js'
 import { exampleOf } from './example.js'
 
@@ -8,7 +12,10 @@ import { exampleOf } from './example.js'
 export function experimentQuery(slug) {
   return {
     path: `/experiment/${slug}`,
-    items: ['page/experiment-page'],
+    items: [
+      'page/experiment-page',
+      ...diagramPages.map((key) => `page/${key}`)
+    ],
     kinds: [
       'experiment',
       'makeOrBreak',
@@ -137,10 +144,12 @@ export function experimentView(content, { now = new Date() } = {}) {
       ...(data.looks ?? []).map((look) => `look-${look}`)
     ].join(' '),
     text,
-    // What the experiment's prose needs: its placeholders, its media and the words for videos
+    // What the experiment's prose needs: its placeholders, its media, the words for videos and the
+    // diagrams' words
     prose: {
       values: { currentYear: now.getFullYear() },
       media,
+      diagrams: diagramsOf(content),
       video: {
         silentLabel: text.silentVideoLabel,
         playText: text.videoPlayText,
