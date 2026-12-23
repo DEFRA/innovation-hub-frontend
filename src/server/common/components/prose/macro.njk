@@ -1,0 +1,80 @@
+{#
+  Prose from the content: headings, paragraphs, lists and quotes holding text that may be strong,
+  emphasised or a link, and breaks, videos and diagrams placed among them. Copy is always escaped:
+  the blocks hold text, never markup.
+
+  params.blocks   the prose field
+  params.variant  'narrative' (the default) or 'example', for the example narratives, which wrap
+                  each quoted line in a span
+  params.values   what the copy's placeholders stand for, such as { currentYear: 2026 }
+  params.media    the item's media map, for videos: package path to address
+  params.video    the page's words for videos: silentLabel (with {{experimentTitle}}),
+                  playText and playLabel, and experimentTitle
+#}
+{% from "example-video/macro.njk" import appExampleVideo %}
+
+{% macro appProseText(run, params) -%}
+  {%- set text = run.text | fillPlaceholders(params.values) -%}
+  {%- if run.strong and run.emphasis -%}<strong><em>{{ text }}</em></strong>
+  {%- elif run.strong -%}<strong>{{ text }}</strong>
+  {%- elif run.emphasis -%}<em>{{ text }}</em>
+  {%- else -%}{{ text }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro appProseInline(runs, params) -%}
+  {%- for run in runs -%}
+    {%- if run.link -%}
+      <a href="{{ run.link }}">{%- for part in run.content -%}{{ appProseText(part, params) }}{%- endfor -%}</a>
+    {%- else -%}
+      {{ appProseText(run, params) }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endmacro %}
+
+{% macro appProse(params) %}
+{% for block in params.blocks %}
+{% if block.type == 'heading' %}
+<h{{ block.level }}>{{ appProseInline(block.content, params) }}</h{{ block.level }}>
+{% elif block.type == 'paragraph' %}
+<p>{{ appProseInline(block.content, params) }}</p>
+{% elif block.type == 'list' %}
+{% set tag = 'ol' if block.ordered else 'ul' %}
+<{{ tag }}{% if block.style == 'flow' %} class="example-flow-list"{% endif %}>
+{% for item in block.items %}
+{#- An item of one paragraph is a tight list item, its text straight in the li, as today -#}
+{% if item.length == 1 and item[0].type == 'paragraph' %}
+<li>{{ appProseInline(item[0].content, params) }}</li>
+{% else %}
+<li>{{ appProse({ blocks: item, variant: params.variant, values: params.values, media: params.media, video: params.video }) }}</li>
+{% endif %}
+{% endfor %}
+</{{ tag }}>
+{% elif block.type == 'quote' %}
+<blockquote>
+{% for line in block.blocks %}
+{% if params.variant == 'example' %}
+<p><span>{{ appProseInline(line.content, params) }}</span></p>
+{% else %}
+<p>{{ appProseInline(line.content, params) }}</p>
+{% endif %}
+{% endfor %}
+</blockquote>
+{% elif block.type == 'break' %}
+<div class="example-break" aria-hidden="true"></div>
+{% elif block.type == 'video' %}
+{{ appExampleVideo({
+  media: params.media[block.media],
+  poster: params.media[block.poster] if block.poster else undefined,
+  label: params.video.silentLabel | fillPlaceholders({ experimentTitle: params.video.experimentTitle }),
+  playText: params.video.playText,
+  playLabel: params.video.playLabel
+}) }}
+{% elif block.type == 'diagram' %}
+{# The diagrams the site draws are added here by name as they are built #}
+{{ fail('No diagram is called ' + block.name) }}
+{% else %}
+{{ fail('No prose block is called ' + block.type) }}
+{% endif %}
+{% endfor %}
+{% endmacro %}
