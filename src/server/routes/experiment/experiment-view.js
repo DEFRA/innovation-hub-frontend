@@ -106,6 +106,14 @@ function questionsOf(questions, text) {
   }
 }
 
+/** The smallest experiment, its steps' closing paragraphs run together under the cards, as today. */
+function smallestOf({ steps, ...smallest }) {
+  return {
+    ...smallest,
+    steps: steps && { ...steps, condition: steps.condition?.join(' ') }
+  }
+}
+
 const neighbour = (item) => item && { slug: item.key, title: item.data.title }
 
 /**
@@ -184,7 +192,7 @@ export function experimentView(content, { now = new Date() } = {}) {
       questions: questionsOf(data.questions, text),
       value: { ...data.value, tags: whereTags(data.value, text) },
       example: exampleOf(content.page, content, text),
-      smallest: data.smallestExperiment,
+      smallest: smallestOf(data.smallestExperiment),
       makeOrBreak: makeOrBreak?.data,
       connections: {
         inPack: connectedIdeas.inPack.map((idea) =>

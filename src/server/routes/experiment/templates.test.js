@@ -388,7 +388,7 @@ describe('the experiment page', () => {
                 { heading: 'One', body: 'Made up.' },
                 { heading: 'Two', body: 'Made up.' }
               ],
-              condition: 'Go on if it works.'
+              condition: ['Go on if it works.', 'Then decide.']
             }
           }
         }),
@@ -413,6 +413,10 @@ describe('the experiment page', () => {
       expect(texts($, '.flip-front .flip-body > strong')).toEqual(['Try it.'])
       expect(texts($, '.flip-front .flip-body > p')).toEqual(['First, set up.'])
       expect(texts($, '.flip-front .agent-phases h3')).toEqual(['One', 'Two'])
+      // Its closing paragraphs run together under the cards, as today
+      expect(texts($, '.flip-front .agent-phase-condition')).toEqual([
+        'Go on if it works. Then decide.'
+      ])
       expect(texts($, '.flip-back .flip-question')).toEqual(['Would it work?'])
       expect(texts($, '.flip-back dl div')).toEqual([
         'Why it comes first, made upNothing else matters.',
