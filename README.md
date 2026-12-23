@@ -171,6 +171,7 @@ carries a strict content security policy (no inline styles or scripts) and `noin
 | `/styleguide`                                           | The style guide                                                             |                                 |
 | `/publication`                                          | The printable pack, as A4 sheets                                            | `area` (one area's sheets only) |
 | `/media/{name}`                                         | A media file of the active content version, from the bucket                 |                                 |
+| `/preview/cards/{id}`                                   | A playcard as its page will look, for its author or an editor (see below)   |                                 |
 | `/privacy`, `/cookies`, `/access-refused`               | The open pages                                                              |                                 |
 
 A filtered view is an address of its own, so it can be shared and works without JavaScript. An
@@ -184,6 +185,26 @@ A signed-in reader who reaches a missing page sees the pack's "Page not found" p
 layout, with the copy from the content's `layout` page
 ([common/helpers/errors.js](./src/server/common/helpers/errors.js)). Other errors, and a missing
 page when that copy cannot be read, show the plain error page.
+
+### Playcards
+
+Playcards are written and reviewed in the admin service, and the backend publishes each approved
+card as an experiment of a new content version. To this service a published card is an
+experiment like any other: its page, its area and the other views read it from the active
+version as they read the rest.
+
+- `/preview/cards/{id}` shows a card that is not yet published, or a change to one, as its page
+  will look: the experiment page's template, given the card from the backend's
+  `GET /playcards/{id}/view`. The backend answers only the card's author or an editor, and 404 to
+  anyone else, so a reader cannot see it. What is chosen at review, such as its number, area and
+  drawing, shows as a placeholder until then.
+- An editor can hide a published card. Its page then answers "Page not found", and it leaves its
+  area and the inspiration lanes, but other content may still name its number: a card's connected
+  ideas, a hub's other flavours, a stages loop, an example's link, the home page's suggested
+  starts, a workshop canvas. The pages name such an idea without a link, by its original idea's
+  title or its area entry, or by its number alone, and a hub or a loop leaves it out
+  ([common/helpers/ideas.js](./src/server/common/helpers/ideas.js)). So hiding a card never
+  breaks another page, and showing it again puts the links back.
 
 ### How a page gets its content
 
