@@ -2,19 +2,30 @@
 // Each comes from its openly licensed Fontsource package, a devDependency.
 // These are plain CSS imports, so Vite resolves each font file and copies it
 // into the build with a hashed name.
+//
+// Each family has the weights today's site asks its font provider for, and no others, as static
+// fonts: a weight the site's rules ask for that is not here is drawn with the nearest one, as
+// today, so text has today's weight and width.
 
-// Bricolage Grotesque: weight axis only, as today's site loads it, so every size is drawn at
-// the font's default optical size
-@import '@fontsource-variable/bricolage-grotesque/wght.css';
+// Bricolage Grotesque: 500, 600, 700 and 800
+@import '@fontsource/bricolage-grotesque/500.css';
+@import '@fontsource/bricolage-grotesque/600.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/bricolage-grotesque/800.css';
 
-// Inter: weight axis
-@import '@fontsource-variable/inter/index.css';
+// Inter: 400, 500, 600 and 700
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
 
-// Open Sans: weight axis, upright and italic
-@import '@fontsource-variable/open-sans/wght.css';
-@import '@fontsource-variable/open-sans/wght-italic.css';
+// Open Sans: 300, 400 and 700, and 700 italic
+@import '@fontsource/open-sans/300.css';
+@import '@fontsource/open-sans/400.css';
+@import '@fontsource/open-sans/700.css';
+@import '@fontsource/open-sans/700-italic.css';
 
-// IBM Plex Mono: not variable, so each weight in use
+// IBM Plex Mono: 400, 500 and 600
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 @import '@fontsource/ibm-plex-mono/600.css';
