@@ -13,6 +13,11 @@ Core delivery platform Node.js Frontend Template.
   - [Ports](#ports)
   - [Sign-in stub users](#sign-in-stub-users)
   - [Settings](#settings)
+- [Pages](#pages)
+  - [Addresses](#addresses)
+  - [How a page gets its content](#how-a-page-gets-its-content)
+  - [Scripts](#scripts)
+  - [Stylesheets](#stylesheets)
 - [Server-side Caching](#server-side-caching)
 - [Redis](#redis)
 - [Local Development](#local-development)
@@ -125,6 +130,114 @@ The defaults suit the local stack. The ones you might change:
 | `SESSION_CACHE_ENGINE`        | `memory` with `npm run dev`, `redis` with `npm start`          | Where sessions are kept                                                             |
 
 All settings, with their descriptions, are in [src/config/config.js](./src/config/config.js).
+
+## Pages
+
+The service rebuilds every page of today's pack. Pages are Nunjucks templates, under
+[src/server/routes/](./src/server/routes/), and each route has its own folder holding:
+
+- `index.js`, the route;
+- `controller.js`, which reads the content;
+- a `*-view.js`, which turns the content into what the template shows;
+- `index.njk`, the template;
+- tests.
+
+The copy comes from the content, never from the templates: this repo holds none of the pack's
+content, and its tests use made-up fixtures.
+
+Every page needs sign-in except `/health`, `/robots.txt`, sign-in and sign-out, `/privacy`,
+`/cookies`, `/access-refused`, and the stylesheet and fonts those pages need. Every response
+carries a strict content security policy (no inline styles or scripts) and `noindex`.
+
+### Addresses
+
+| Address                                                 | Page                                                                        | Query parameters                |
+| :------------------------------------------------------ | :-------------------------------------------------------------------------- | :------------------------------ |
+| `/`                                                     | The pack's home                                                             |                                 |
+| `/area/{id}`                                            | An area, laid out by its template (themes, sequencing, hub, stages or wild) |                                 |
+| `/experiment/{slug}`                                    | An experiment                                                               |                                 |
+| `/assess`                                               | Every idea, by its call                                                     | `call` (one call), `q` (search) |
+| `/assess/missions`                                      | The ideas by mission                                                        | `mission` (one mission), `q`    |
+| `/assess/teams`                                         | The ideas by team                                                           | `team` (one team), `q`          |
+| `/assess/personas`                                      | The ideas by person                                                         |                                 |
+| `/assess/themes`                                        | The ideas by theme                                                          |                                 |
+| `/workshop`, `/assess/workshop`                         | The workshop                                                                |                                 |
+| `/inspired-by`                                          | The people who inspired the pack                                            |                                 |
+| `/inspired-by/{person}`, `/inspired-by/{person}/{part}` | A person's story, and its later parts                                       |                                 |
+| `/how-we-got-here`                                      | How we got here                                                             |                                 |
+| `/how-we-got-here/pipeline-check`                       | The pipeline check                                                          | `rating` (one rating)           |
+| `/about`, `/challenges`, `/accessibility`               | The static pages                                                            |                                 |
+| `/styleguide`                                           | The style guide                                                             |                                 |
+| `/publication`                                          | The printable pack, as A4 sheets                                            | `area` (one area's sheets only) |
+| `/media/{name}`                                         | A media file of the active content version, from the bucket                 |                                 |
+| `/privacy`, `/cookies`, `/access-refused`               | The open pages                                                              |                                 |
+
+A filtered view is an address of its own, so it can be shared and works without JavaScript. An
+unknown value in a query parameter shows the whole list.
+
+Any other address goes to the catch-all route, [routes/addresses/](./src/server/routes/addresses/).
+It asks the backend whether the address is one of today's old addresses, and if so redirects to
+where that page is now, with a 301; otherwise it answers not found.
+
+### How a page gets its content
+
+Each page reads what it shows in one call to the backend's `GET /content/view`, as the signed-in
+reader, so every part of the page comes from the same content version
+([common/helpers/content.js](./src/server/common/helpers/content.js)). A page asks for:
+
+- its address;
+- the items it names, as `kind/key`;
+- the kinds it lists whole.
+
+[common/helpers/site.js](./src/server/common/helpers/site.js) adds what every page needs: the
+navigation and the footer.
+
+Dates in the copy, such as `{{currentYear}}`, come from the content version's `contentDate`, not
+the clock, so a page stays the same from one day to the next.
+
+### Scripts
+
+Pages work without JavaScript; scripts only add to them, and respect reduced motion. Each script
+is a module in [src/client/javascripts/components/](./src/client/javascripts/components/). It is
+started on any element whose `data-module` names it (see
+[application.js](./src/client/javascripts/application.js)).
+
+| Module                                             | What it adds                                                       |
+| :------------------------------------------------- | :----------------------------------------------------------------- |
+| `back-link`                                        | "Back" goes to the previous page when there is one                 |
+| `back-to-top`                                      | The floating "back to top" button                                  |
+| `carousel`                                         | Arrows, dots, keys and swipes for a carousel of slides             |
+| `chapter-rail`                                     | Marks the chapter being read in the contents rail                  |
+| `concept-video`                                    | Opens a concept video in its takeover dialog                       |
+| `dismiss-tooltips`                                 | Escape hides hover tooltips (WCAG 1.4.13)                          |
+| `example-video`                                    | Plays a silent animation while it is in view, with a pause button  |
+| `filters`                                          | Swaps a filtered list in place instead of loading the page         |
+| `flip-card`                                        | Turns a two-sided card                                             |
+| `pipeline-table`                                   | Opens and closes each idea's finding in the pipeline check         |
+| `publication-toolbar`                              | Chooses the publication's area in place, and adds the print button |
+| `scale-to-fit`                                     | Scales a fixed-size composition down to its box                    |
+| `scroll-memory`, `story-back`, `story-part-scroll` | Keep a reader's place between the stories and their parts          |
+| `site-header`                                      | The header's menu, and hiding the header on scroll                 |
+| `story-frame`                                      | Scales a person's story poster to the window                       |
+| `tabs`                                             | Shows one tab's panel at a time                                    |
+| `workshop`                                         | The workshop's notes, share link and download                      |
+
+### Stylesheets
+
+The site's own CSS is the only stylesheet, in
+[src/client/stylesheets/](./src/client/stylesheets/):
+
+| Stylesheet         | For                                                                                                             |
+| :----------------- | :-------------------------------------------------------------------------------------------------------------- |
+| `application.scss` | Every page. Holds today's stylesheet in `site/`, then the `scripted/` rules that scripts switch, then `tokens/` |
+| `noscript.scss`    | Linked inside `<noscript>`: shows what the scripts would reveal                                                 |
+| `publication.scss` | The publication's A4 sheets, on screen and in print                                                             |
+| `styleguide.scss`  | The style guide only                                                                                            |
+
+Today's pages set some values inline, such as an area's colour or a bar's length. Here they are
+classes instead, in `tokens/`, which the views pick with
+[common/helpers/style-tokens.js](./src/server/common/helpers/style-tokens.js), so no page needs an
+inline style.
 
 ## Server-side Caching
 
