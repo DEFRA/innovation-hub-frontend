@@ -1,0 +1,107 @@
+{#
+  /assess/missions: the six missions, and the ideas grouped by the one each might help most, with
+  a mission filter and a search. The filter and the search are the address (research R8): the
+  missions' buttons, "Show all" and the search box send GET forms, and the filters module swaps
+  the groups in place when it runs.
+#}
+{% extends "layouts/static.njk" %}
+
+{% macro card(idea) %}
+<article class="mission-card">
+  <div class="mission-card-topline">
+    <span>{{ text.cardExperimentLabel | fillPlaceholders({ experimentNumber: idea.number | ideaNumber }) }}</span>
+    <span>{{ idea.horizon }}</span>
+  </div>
+  <h4><a href="/experiment/{{ idea.slug }}">{{ idea.title }}</a></h4>
+  <p>{{ idea.proposition }}</p>
+  {% if idea.also %}
+  <p class="mission-card-secondary">
+    <span>{{ text.cardAlsoSupportsLabel }}</span>
+    {{ text.cardAlsoSupportsMission | fillPlaceholders({ missionNumber: idea.also.number, missionName: idea.also.name }) }}
+  </p>
+  {% endif %}
+  <div class="mission-value-chain">
+    <span>{{ text.cardValueChainLabel }}</span>
+    <ol>{% for step in idea.valueChain %}<li>{{ step }}</li>{% endfor %}</ol>
+  </div>
+  <a class="mission-card-link" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer">{{ text.cardLinkText }}<span class="visually-hidden">{{ text.cardLinkHidden | fillPlaceholders({ experimentTitle: idea.title }) }}</span> <span aria-hidden="true">↗</span></a>
+</article>
+{% endmacro %}
+
+{% block content %}
+<section class="mission-hero">
+  <div class="mission-hero-grid">
+    <h1>{{ text.heroTitle }}</h1>
+    <div>
+      <p>{{ text.heroIntro }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="mission-index" aria-labelledby="mission-index-title">
+  <div class="mission-index-heading">
+    <h2 id="mission-index-title">{{ text.indexHeading }}</h2>
+  </div>
+  {# Choosing the mission already chosen shows them all again, as today #}
+  <form class="mission-index-grid" id="mission-filters" action="/assess/missions" method="get" data-filters-region="missions">
+    <input type="hidden" name="q" value="{{ q }}"{% if not q %} disabled{% endif %}>
+    {% for each in index %}
+    <button type="submit"{% if not each.active %} name="mission" value="{{ each.key }}"{% endif %} data-filters-key="{{ each.key }}"{% if each.active %} class="is-active"{% endif %} aria-pressed="{{ 'true' if each.active else 'false' }}">
+      <span>{{ text.indexMissionLabel | fillPlaceholders({ missionNumber: each.number }) }}</span>
+      <strong>{{ each.name }}</strong>
+      <i>{{ each.count }}<span class="visually-hidden">{{ text.indexCountHidden }}</span></i>
+    </button>
+    {% endfor %}
+  </form>
+</section>
+
+<section class="mission-board" aria-labelledby="mission-board-title">
+  <div class="mission-board-heading">
+    <div>
+      <p class="eyebrow">{{ text.boardEyebrow }}</p>
+      <h2 id="mission-board-title">{{ text.boardHeading }}</h2>
+    </div>
+    <p role="status" data-filters-status>{{ text.boardShownStatus | fillPlaceholders({ shownCount: shown, totalCount: total }) }}</p>
+  </div>
+
+  <div class="mission-controls">
+    {# The search's form, which keeps the mission chosen; the search box is in it by its form attribute #}
+    <form id="mission-search" action="/assess/missions" method="get" hidden data-filters-region="search">
+      <input type="hidden" name="mission" value="{{ mission or '' }}"{% if not mission %} disabled{% endif %}>
+    </form>
+    <label>
+      <span>{{ text.searchLabel }}</span>
+      <input type="search" name="q" value="{{ q }}" placeholder="{{ text.searchPlaceholder }}" form="mission-search">
+    </label>
+    {# Sends the missions' form without a mission, so it keeps the search #}
+    <button type="submit" form="mission-filters" data-filters-region="show-all" data-filters-key="show-all"{% if not mission %} class="is-active"{% endif %}>{{ text.showAllButton }}</button>
+  </div>
+
+  <div class="mission-groups" data-filters-region="groups">
+    {% for group in groups %}
+    <section class="mission-group mission-{{ group.key }}" aria-labelledby="mission-{{ group.key }}">
+      <header>
+        <div class="mission-group-number"><span>{{ text.groupNumberLabel }}</span>{{ group.number }}</div>
+        <div>
+          <h3 id="mission-{{ group.key }}">{{ group.name }}</h3>
+          <p>{{ group.prompt }}</p>
+        </div>
+        <strong>{{ text.groupPrimaryCount | fillPlaceholders({ primaryCount: group.total }) }}</strong>
+      </header>
+      {% if group.cards | length %}
+      <div class="mission-card-grid">
+        {% for idea in group.cards %}{{ card(idea) }}{% endfor %}
+      </div>
+      {% else %}
+      <p class="mission-group-empty">{{ text.groupEmptyMessage }}</p>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+  <p class="mission-empty" data-filters-region="empty"{% if shown %} hidden{% endif %}>{{ text.emptyMessage }}</p>
+</section>
+
+<section class="mission-footnote">
+  <p>{{ text.footnote }}</p>
+</section>
+{% endblock %}
