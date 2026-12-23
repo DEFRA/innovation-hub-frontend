@@ -1,0 +1,218 @@
+{#
+  The delivery passport's concept screens: a carousel of seven slides, each a note beside a
+  drawn screen in a GOV.UK-style Defra layout. Nothing inside a screen is a control: its
+  buttons, links and fields are drawn, so focus lands only on the carousel's own controls.
+
+  Every slide is in the page, those after the first hidden: the carousel module moves between
+  them, and without JavaScript the noscript stylesheet shows them one after another, without the
+  controls. The words are the diagram-delivery-passport page item's, each list drawn in order.
+
+  page  the page item
+#}
+
+{#- The example data's states, which the screens draw as colours: each route stage's tag, and
+    which checks found their evidence -#}
+{% set stageTones = ['green', 'green', 'yellow', 'blue', 'grey', 'grey', 'grey', 'grey'] %}
+{% set stagesDone = 2 %}
+{% set platformStage = 4 %}
+{% set checksFound = [false, false, true, true, true] %}
+
+{% macro tag(tone, text) %}<span class="dp-tag is-{{ tone }}">{{ text }}</span>{% endmacro %}
+{% macro button(text) %}<span class="dp-button">{{ text }}</span>{% endmacro %}
+{% macro link(text) %}<span class="dp-link">{{ text }}</span>{% endmacro %}
+
+{#- A screen of the service, with the navigation item it shows as current -#}
+{% macro screen(t, current) %}
+<div class="dp-screen">
+  <div class="dp-header">
+    <span class="dp-logotype">{% for line in t.screenLogotypeLines %}<span>{{ line }}</span>{% endfor %}</span>
+    <span class="dp-service-name">{{ t.screenServiceName }}</span>
+  </div>
+  <div class="dp-nav">
+    {% for item in t.screenNavItems %}<span{% if loop.index0 == current %} class="is-current"{% endif %}>{{ item }}</span>{% endfor %}
+  </div>
+  <div class="dp-body">{{ caller() }}</div>
+</div>
+{% endmacro %}
+
+{% set passportNav = 0 %}
+{% set routeNav = 1 %}
+{% set aboutNav = 2 %}
+
+{% macro describeScreen(t) %}
+{% call screen(t, aboutNav) %}
+<p class="dp-caption">{{ t.describeCaption }}</p>
+<p class="dp-h1">{{ t.describeHeading }}</p>
+<p class="dp-label">{{ t.describeLabels[0] }}</p>
+<div class="dp-textarea">{{ t.describeValues[0] }}</div>
+<p class="dp-label">{{ t.describeLabels[1] }}</p>
+<div class="dp-input is-select">{{ t.describeValues[1] }}</div>
+<p class="dp-label">{{ t.describeLabels[2] }}</p>
+<div class="dp-input is-short">{{ t.describeValues[2] }}</div>
+{{ button(t.describeButton) }}
+{% endcall %}
+{% endmacro %}
+
+{% macro checkScreen(t) %}
+{% call screen(t, aboutNav) %}
+{{ link(t.checkBackLink) }}
+<p class="dp-h1">{{ t.checkHeading }}</p>
+<dl class="dp-summary">
+  {% for key in t.checkKeys %}
+  <div>
+    <dt>{{ key }}</dt>
+    <dd>{{ t.checkValues[loop.index0] }}<small>{{ t.checkSuggestedNote }}</small></dd>
+    <dd class="dp-summary-action">{{ link(t.checkChangeLink) }}</dd>
+  </div>
+  {% endfor %}
+</dl>
+{{ button(t.checkButton) }}
+{% endcall %}
+{% endmacro %}
+
+{% macro routeScreen(t) %}
+{% call screen(t, routeNav) %}
+<p class="dp-caption">{{ t.serviceCaption }}</p>
+<p class="dp-h1">{{ t.routeHeading }}</p>
+<p class="dp-hint">{{ t.routeHint }}</p>
+<div class="dp-warning">
+  <span class="dp-warning-icon" aria-hidden="true">!</span>
+  <strong>{{ t.routeWarning }}</strong>
+</div>
+<ol class="dp-steps">
+  {% for stage in t.routeStageNames %}
+  {%- set done = loop.index0 < stagesDone -%}
+  <li{% if done %} class="is-done"{% endif %}>
+    <span class="dp-step-number">{{ loop.index }}</span>
+    <span>{{ stage }}</span>
+    {% if done %}{{ tag('green', t.routeDoneTag) }}{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{{ button(t.routeButton) }}
+{% endcall %}
+{% endmacro %}
+
+{% macro stampsScreen(t) %}
+{% call screen(t, passportNav) %}
+<p class="dp-caption">{{ t.serviceCaption }}</p>
+<p class="dp-h1">{{ t.passportHeading }}</p>
+<p class="dp-inset">{{ t.passportInset }}</p>
+<ul class="dp-stamps">
+  {% for stage in t.routeStageNames.slice(0, 6) %}
+  <li>
+    <span class="dp-stamp-name">
+      {{ loop.index }}. {{ stage }}
+      {% if loop.index0 == platformStage %}<small>{{ t.passportPlatformNote }}</small>{% endif %}
+    </span>
+    {{ tag(stageTones[loop.index0], t.routeStageStatuses[loop.index0]) }}
+  </li>
+  {% endfor %}
+</ul>
+{% endcall %}
+{% endmacro %}
+
+{% macro askScreen(t) %}
+{% call screen(t, passportNav) %}
+{{ link(t.backToPassportLink) }}
+<p class="dp-caption">{{ t.askCaption }}</p>
+<p class="dp-h1">{{ t.askHeading }}</p>
+<p class="dp-h2">{{ t.askSubheading }}</p>
+<p class="dp-question">{{ t.askQuestion }}</p>
+<div class="dp-answer">
+  <p>{{ t.askAnswerIntro }}</p>
+  <ul>{% for item in t.askAnswerItems %}<li>{{ item }}</li>{% endfor %}</ul>
+  {{ link(t.askAnswerSource) }}
+</div>
+<div class="dp-ask">
+  <span class="dp-input is-placeholder">{{ t.askInputPlaceholder }}</span>
+  {{ button(t.askButton) }}
+</div>
+{% endcall %}
+{% endmacro %}
+
+{% macro bookScreen(t) %}
+{% call screen(t, passportNav) %}
+{{ link(t.backToPassportLink) }}
+<p class="dp-caption">{{ t.bookCaption }}</p>
+<p class="dp-h1">{{ t.bookHeading }}</p>
+<dl class="dp-summary is-compact">
+  <div><dt>{{ t.bookSummaryKeys[0] }}</dt><dd>{{ tag('grey', t.bookStatus) }}</dd></div>
+  <div><dt>{{ t.bookSummaryKeys[1] }}</dt><dd>{{ t.bookOwner }}</dd></div>
+</dl>
+<p class="dp-h2">{{ t.bookSubheading }}</p>
+<ul class="dp-checks">
+  {% for check in t.bookChecks %}
+  <li>
+    <span>{{ check }}</span>
+    <strong class="{{ 'is-found' if checksFound[loop.index0] else 'is-missing' }}">{{ t.bookCheckResults[loop.index0] }}</strong>
+  </li>
+  {% endfor %}
+</ul>
+{{ button(t.bookButton) }}
+{% endcall %}
+{% endmacro %}
+
+{% macro readyScreen(t) %}
+{% call screen(t, passportNav) %}
+<p class="dp-caption">{{ t.serviceCaption }}</p>
+<div class="dp-panel">
+  <strong>{{ t.readyPanelTitle }}</strong>
+  <span>{{ t.readyPanelDetail }}</span>
+</div>
+<ul class="dp-stamps is-compact">
+  {% for stage in t.routeStageNames %}
+  <li>
+    <span class="dp-stamp-name">{{ loop.index }}. {{ stage }}</span>
+    {{ tag('green', t.readyStatusTag) }}
+  </li>
+  {% endfor %}
+</ul>
+{{ button(t.readyButton) }}
+{% endcall %}
+{% endmacro %}
+
+{#- Each slide's screen, in the order of the slides' titles -#}
+{% set screens = [describeScreen, checkScreen, routeScreen, stampsScreen, askScreen, bookScreen, readyScreen] %}
+
+{% macro appDeliveryPassport(page) %}
+{%- set t = page.text -%}
+{%- set count = t.slideTitles.length -%}
+{%- if count != screens.length -%}{{ fail('The delivery passport draws ' + screens.length + ' screens, not ' + count) }}{%- endif -%}
+<section class="dp-carousel" data-module="carousel" aria-roledescription="{{ t.carouselRoleDescription }}" aria-label="{{ t.carouselAriaLabel }}">
+  <div class="dp-carousel-head">
+    <p class="dp-carousel-eyebrow">{{ t.eyebrow }}</p>
+    <p class="dp-carousel-disclaimer">{{ t.disclaimer }}</p>
+  </div>
+
+  <div class="dp-carousel-viewport">
+    {% for title in t.slideTitles %}
+    {%- set slide = { slideNumber: loop.index, slideCount: count, slideTitle: title } -%}
+    <div class="dp-slide" role="group" aria-roledescription="{{ t.slideRoleDescription }}" aria-label="{{ t.slideAriaLabel | fillPlaceholders(slide) }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="dp-slide-text">
+        <span class="dp-slide-number">{{ loop.index | ideaNumber }}</span>
+        <h3>{{ title }}</h3>
+        <p class="dp-slide-lead">{{ t.slideLeads[loop.index0] }}</p>
+        <p>{{ t.slideNotes[loop.index0] }}</p>
+      </div>
+      <div class="dp-slide-screen">{{ screens[loop.index0](t) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="dp-carousel-controls">
+    <button type="button" class="dp-carousel-arrow" disabled aria-label="{{ t.previousLabel }}">
+      <span aria-hidden="true">←</span>
+    </button>
+    <ol class="dp-carousel-dots">
+      {% for title in t.slideTitles %}
+      <li><button type="button" aria-label="{{ t.dotLabel | fillPlaceholders({ slideNumber: loop.index, slideTitle: title }) }}"{% if loop.first %} aria-current="true"{% endif %}></button></li>
+      {% endfor %}
+    </ol>
+    <button type="button" class="dp-carousel-arrow" aria-label="{{ t.nextLabel }}">
+      <span aria-hidden="true">→</span>
+    </button>
+    <p class="dp-carousel-status" aria-live="polite" data-status="{{ t.status }}">{{ t.status | fillPlaceholders({ slideNumber: 1, slideCount: count }) }}</p>
+  </div>
+</section>
+{% endmacro %}

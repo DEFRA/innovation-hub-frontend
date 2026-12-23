@@ -828,6 +828,22 @@ describe('the experiment page’s example', () => {
     )
   })
 
+  test('draws the concept screens the canvas names, above its scene', async () => {
+    const $ = await open(
+      withExample('canvas', {
+        scene: madeUpProse('A scene.'),
+        screens: 'delivery-passport'
+      })
+    )
+
+    const canvas = $('.example-canvas')
+    expect(canvas.find('> section.dp-carousel')).toHaveLength(1)
+    expect(canvas.find('.dp-slide')).toHaveLength(7)
+    expect(
+      canvas.find('section.dp-carousel').nextAll('.example-scene')
+    ).toHaveLength(1)
+  })
+
   test('draws the diagrams the example names: above its card, in its canvas, and after it', async () => {
     const view = (id) => ({
       id,
