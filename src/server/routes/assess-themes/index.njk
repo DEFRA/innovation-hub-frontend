@@ -1,0 +1,55 @@
+{#
+  /assess/themes: the ideas grouped by theme, with links to jump to each theme.
+#}
+{% extends "layouts/static.njk" %}
+{% from "illustration/macro.njk" import appIllustration %}
+
+{% block content %}
+<section class="theme-hero">
+  <div class="theme-hero-grid">
+    <h1>{{ text.heroTitle }}</h1>
+    <p>{{ text.heroIntro }}</p>
+  </div>
+  <nav class="theme-jump-links" aria-label="{{ text.jumpLinksAriaLabel }}">
+    {% for theme in themes %}<a href="#theme-{{ theme.key }}"><span>{{ theme.number }}</span>{{ theme.title }}</a>{% endfor %}
+  </nav>
+</section>
+
+<div class="theme-landscape">
+  {% for theme in themes %}
+  {%- set count = theme.ideas | length %}
+  <section class="theme-row" id="theme-{{ theme.key }}">
+    <header class="theme-row-heading">
+      <div class="theme-row-number">{{ theme.number }}</div>
+      <p class="theme-row-label">{{ text.themeLabel }}</p>
+      <h2>{{ theme.title }}</h2>
+      <p>{{ theme.summary }}</p>
+      <span>{{ (text.themeExperimentCountOne if count == 1 else text.themeExperimentCountOther) | fillPlaceholders({ experimentCount: count }) }}</span>
+    </header>
+    <div class="theme-thumbnail-grid">
+      {% for idea in theme.ideas %}
+      {%- set number = idea.number | ideaNumber %}
+      <a class="theme-thumbnail colour-{{ idea.colour }}" href="/experiment/{{ idea.slug }}" target="_blank" rel="noopener noreferrer" aria-label="{{ text.thumbnailAriaLabel | fillPlaceholders({ experimentNumber: number, experimentTitle: idea.title }) }}">
+        <div class="theme-thumbnail-topline">
+          <span>{{ text.thumbnailExperimentLabel }}</span>
+          <strong>{{ number }}</strong>
+        </div>
+        <div class="theme-thumbnail-illustration">{{ appIllustration({ src: idea.illustration }) }}</div>
+        <h3>{{ idea.title }}</h3>
+        <p>{{ idea.proposition }}</p>
+        <div class="theme-thumbnail-footer">
+          <span>{{ idea.horizon }}</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="theme-page-note">
+  <h2>{{ text.noteHeading }}</h2>
+  <p>{{ text.noteText }}</p>
+</section>
+{% endblock %}
