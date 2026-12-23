@@ -11,9 +11,12 @@
 <link href="{{ getAssetPath('src/client/stylesheets/styleguide.scss') }}" rel="stylesheet">
 {% endblock %}
 
-{#- An experiment card, as the pack showed them #}
+{#-
+  An experiment card, as the pack showed them. Its name is its words, as they are what a reader
+  sees on it (WCAG 2.5.3).
+#}
 {% macro experimentCard(card, compact) %}
-<a href="{{ card.href }}" class="experiment-card variant-{{ card.variant }} {{ card.colour }}{% if card.dreamBig %} is-dream-big{% endif %}{% if compact %} is-compact{% endif %}" aria-label="{{ card.label }}"{% if card.dreamBig %} data-label="{{ text.dreamBigCardLabel }}"{% endif %}>
+<a href="{{ card.href }}" class="experiment-card variant-{{ card.variant }} {{ card.colour }}{% if card.dreamBig %} is-dream-big{% endif %}{% if compact %} is-compact{% endif %}"{% if card.dreamBig %} data-label="{{ text.dreamBigCardLabel }}"{% endif %}>
   <div class="card-visual">
     <div class="card-illustration">{{ appIllustration({ src: card.illustration }) }}</div>
     <span class="card-number" aria-hidden="true">{{ card.number }}</span>

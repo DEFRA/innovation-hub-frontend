@@ -63,7 +63,6 @@ function card(idea, text) {
     variant: data.cardVariant,
     colour: colourClass(data.cardColour),
     dreamBig: data.primaryTags.includes(text.dreamBigTag),
-    label: fillPlaceholders(text.cardLinkLabel, { number, title: data.title }),
     kicker: fillPlaceholders(text.cardKicker, { number }),
     title: data.title,
     whatIf: data.whatIf,

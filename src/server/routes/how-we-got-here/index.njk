@@ -195,6 +195,7 @@
   </li>
   {% endif %}{% endfor %}
 </ul>
+{% if merged.length %}
 <details class="inv-more">
   <summary>{{ text.mergedSummary }}</summary>
   <ul>
@@ -211,6 +212,7 @@
     {% endfor %}
   </ul>
 </details>
+{% endif %}
 {% endmacro %}
 
 {% macro quadrantLabel(key, class) -%}

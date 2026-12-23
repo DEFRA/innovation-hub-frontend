@@ -117,7 +117,6 @@ const text = {
   cardSpecimenKeys: ['02-made-up-standard', '25-made-up-big'],
   dreamBigTag: 'MADE-UP BIG',
   cardKicker: 'Made-up experiment {{number}}',
-  cardLinkLabel: 'Open made-up experiment {{number}}: {{title}}',
   capabilityStripLabel: 'Made-up capabilities: {{capabilities}}',
   capabilityJoin: ' and ',
   capabilityDemo: ['KNOW', 'USE']
@@ -355,9 +354,7 @@ describe('/styleguide', () => {
     const [standard, big, compact] = cards.toArray().map((el) => $(el))
     expect(standard.attr('href')).toBe('/experiment/02-made-up-standard')
     expect(standard.attr('class')).toBe('experiment-card variant-b colour-cyan')
-    expect(standard.attr('aria-label')).toBe(
-      'Open made-up experiment 02: Made-up idea 2'
-    )
+    expect(standard.attr('aria-label')).toBeUndefined()
     expect(standard.find('.card-kicker').text()).toBe('Made-up experiment 02')
     expect(standard.find('.card-illustration img').attr('src')).toBe(
       '/media/web.svg'

@@ -353,6 +353,22 @@ describe('/how-we-got-here', () => {
     expect(merge.find('a').attr('href')).toBe('/experiment/made-up-1')
   })
 
+  test('leaves out the merged ideas when the pack names none', async () => {
+    const view = madeUpView({
+      page: madeUpItem('page', 'how-we-got-here', { text, prose }),
+      items: { 'investment/investment': investment },
+      kinds
+    })
+    const { merged, ...pack } = view.items['pack/pack'].data
+    view.items['pack/pack'] = { ...view.items['pack/pack'], data: pack }
+    backend.get.mockResolvedValue({ statusCode: 200, payload: view })
+
+    const $ = await open()
+
+    expect(merged).toHaveLength(1)
+    expect($('summary:contains("Made-up merges")')).toHaveLength(0)
+  })
+
   test('places counters on the matrix by score, fanning out shared points, and moved ones where the group put them', async () => {
     const $ = await open()
 
