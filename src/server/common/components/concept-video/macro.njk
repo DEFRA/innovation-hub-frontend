@@ -1,0 +1,40 @@
+{#
+  A narrated concept video. The link sits in running text and leads to the video itself, which
+  plays without JavaScript. The concept-video script opens the takeover instead: a modal dialog in
+  the frame of the story pages, where the browser traps focus, closes on Escape and returns focus
+  to the link.
+
+  appConceptVideoLink:
+  params.id     the takeover's id
+  params.src    the video's address
+  params.text   the link's words
+
+  appConceptVideoTakeover:
+  params.id             the takeover's id, as the link gives it
+  params.video          src, poster and captions addresses
+  params.title          the takeover's eyebrow, and its accessible name
+  params.label          the video's accessible name
+  params.caption        the line under the video
+  params.backText       the close button's words
+  params.captionsLabel  the captions track's name
+#}
+{% macro appConceptVideoLink(params) -%}
+<a class="concept-video-link" href="{{ params.src }}" data-module="concept-video" data-dialog="{{ params.id }}">{{ params.text }}<span aria-hidden="true"> →</span></a>
+{%- endmacro %}
+
+{% macro appConceptVideoTakeover(params) %}
+<dialog id="{{ params.id }}" class="video-takeover" aria-labelledby="{{ params.id }}-title">
+  <div class="story-intro video-takeover-intro">
+    <button type="button" class="story-back video-takeover-back"><span aria-hidden="true">←</span> {{ params.backText }}</button>
+    <p class="eyebrow" id="{{ params.id }}-title">{{ params.title }}</p>
+  </div>
+  <figure class="video-takeover-frame">
+    <video controls playsinline preload="none" poster="{{ params.video.poster }}" aria-label="{{ params.label }}">
+      <source src="{{ params.video.src }}" type="video/mp4">
+      {#- Captions are also burned into the picture; the track serves assistive technology and caption settings -#}
+      <track kind="captions" src="{{ params.video.captions }}" srclang="en" label="{{ params.captionsLabel }}">
+    </video>
+    <figcaption>{{ params.caption }}</figcaption>
+  </figure>
+</dialog>
+{% endmacro %}
