@@ -2,6 +2,7 @@
 import { startModules } from './start-modules.js'
 import { backLink } from './components/back-link.js'
 import { backToTop } from './components/back-to-top.js'
+import { conceptVideo } from './components/concept-video.js'
 import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { siteHeader } from './components/site-header.js'
 
@@ -9,6 +10,7 @@ import { siteHeader } from './components/site-header.js'
 const modules = {
   'back-link': backLink,
   'back-to-top': backToTop,
+  'concept-video': conceptVideo,
   'dismiss-tooltips': dismissTooltips,
   'site-header': siteHeader
 }

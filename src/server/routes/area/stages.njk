@@ -1,11 +1,12 @@
 {#
   An area laid out as the stages of a loop, each led by an experiment with its question. The loop's
   introduction links to the concept video, when the content has one: the video itself, which the
-  concept-video script opens in a takeover. A stage with alternatives shows the ways to answer it.
+  concept-video script opens in its takeover. A stage with alternatives shows the ways to answer it.
 #}
 {% extends "layouts/area.njk" %}
 {% from "illustration/macro.njk" import appIllustration %}
 {% from "prose/macro.njk" import appProseInline %}
+{% from "concept-video/macro.njk" import appConceptVideoLink, appConceptVideoTakeover %}
 
 {% block composition %}
 {%- set c = composition -%}
@@ -13,9 +14,21 @@
   <header class="policy-loop-intro">
     <h2>{{ text.policyLoopHeading }}</h2>
     {% if c.loopContext %}
-    <p>{{ appProseInline(c.loopContext.content) }}{% if c.video %} <a class="concept-video-link" href="{{ c.video.src }}">{{ text.conceptVideoLinkText }}<span aria-hidden="true"> →</span></a>{% endif %}</p>
+    <p>{{ appProseInline(c.loopContext.content) }}{% if c.video %} {{ appConceptVideoLink({ id: 'concept-video', src: c.video.src, text: text.conceptVideoLinkText }) }}{% endif %}</p>
     {% endif %}
   </header>
+  {% if c.video %}
+  {#- The takeover sits outside the paragraph, which can only hold phrasing content -#}
+  {{ appConceptVideoTakeover({
+    id: 'concept-video',
+    video: c.video,
+    title: text.conceptVideoTitle,
+    label: text.conceptVideoLabel,
+    caption: text.conceptVideoCaption,
+    backText: text.conceptVideoBackText | fillPlaceholders({ areaName: area.name }),
+    captionsLabel: text.conceptVideoCaptionsTrackLabel
+  }) }}
+  {% endif %}
   <div class="policy-loop-grid stage-grid">
     {% for stage in c.stages %}
     <article class="stage-card">

@@ -30,6 +30,11 @@ const text = {
   hubFlavoursLabel: 'Made-up flavours',
   policyLoopHeading: 'From made-up intent to made-up outcomes',
   conceptVideoLinkText: 'Watch the made-up video',
+  conceptVideoTitle: 'A made-up concept video',
+  conceptVideoLabel: 'A made-up concept video, with captions',
+  conceptVideoCaption: 'A made-up video, one second long.',
+  conceptVideoBackText: 'Back to {{areaName}}',
+  conceptVideoCaptionsTrackLabel: 'Made-up English',
   nestedAlternativesLabel: 'Two made-up ways to answer {{experimentNumber}}',
   nestedAlternativeTitle: '{{exampleId}} · {{exampleTitle}}',
   nestedAlternativeLimit: 'Made-up limit: {{limit}}',
@@ -246,6 +251,27 @@ describe('the area templates', () => {
         'And a second paragraph. Watch the made-up video →'
       ])
       expect($('.concept-video-link').attr('href')).toBe('/media/video-key.mp4')
+      expect($('.concept-video-link').attr('data-module')).toBe('concept-video')
+    })
+
+    test('holds the video’s takeover, outside the paragraph, ready for the script', async () => {
+      const $ = await open(stagesArea({ video: true }))
+      const dialog = $('.policy-loop-map > dialog#concept-video')
+
+      expect($('.concept-video-link').attr('data-dialog')).toBe('concept-video')
+      expect(dialog.attr('class')).toBe('video-takeover')
+      expect(texts($, '.video-takeover-back')).toEqual([
+        '← Back to Made-up sequence'
+      ])
+      expect($('#concept-video-title').text()).toBe('A made-up concept video')
+      expect(dialog.find('video source').attr('src')).toBe(
+        '/media/video-key.mp4'
+      )
+      expect(dialog.find('video').attr('poster')).toBe('/media/poster-key.jpg')
+      expect(dialog.find('track').attr('src')).toBe('/media/captions-key.vtt')
+      expect(dialog.find('figcaption').text()).toBe(
+        'A made-up video, one second long.'
+      )
     })
 
     test('has no video link when the content has no video', async () => {
@@ -255,6 +281,7 @@ describe('the area templates', () => {
         'And a second paragraph.'
       ])
       expect($('.concept-video-link')).toHaveLength(0)
+      expect($('dialog')).toHaveLength(0)
     })
 
     test('shows each stage with its question, and the ways to answer one', async () => {
