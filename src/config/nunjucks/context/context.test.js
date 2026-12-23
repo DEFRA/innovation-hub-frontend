@@ -64,7 +64,7 @@ describe('context and cache', () => {
         expect(contextResult).toMatchObject({
           assetPath: '/public/assets',
           getAssetPath: expect.any(Function),
-          serviceName: 'innovation-hub-frontend',
+          serviceName: 'Innovation Hub',
           serviceUrl: '/'
         })
       })
@@ -148,7 +148,7 @@ describe('context and cache', () => {
         expect(contextResult).toMatchObject({
           assetPath: '/public/assets',
           getAssetPath: expect.any(Function),
-          serviceName: 'innovation-hub-frontend',
+          serviceName: 'Innovation Hub',
           serviceUrl: '/'
         })
       })
