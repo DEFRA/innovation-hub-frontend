@@ -67,6 +67,12 @@
   display: none;
 }
 
+// The workshop's notes need a script, which would say the notes are loaded; the page's message
+// that they need JavaScript is shown instead
+.workshop-status {
+  display: none;
+}
+
 @media (max-width: 620px) {
   // The menu button needs a script, so the navigation is shown open instead
   .mobile-menu-toggle {

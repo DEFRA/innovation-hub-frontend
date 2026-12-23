@@ -162,6 +162,21 @@ describe('#application stylesheet build', () => {
     )
   })
 
+  test('hides the workshop parts the module hides, after the rules that would show them', () => {
+    expect(rulesFor(css, '[data-workshop-part][hidden]')).toContain(
+      'display:none'
+    )
+    expect(css.indexOf('[data-workshop-part][hidden]')).toBeGreaterThan(
+      css.lastIndexOf('.text-button{')
+    )
+  })
+
+  test('the noscript sheet hides the workshop’s status, which only the module sets', () => {
+    expect(rulesFor(pageSheets.noscript, '.workshop-status')).toEqual([
+      'display:none'
+    ])
+  })
+
   test('the noscript sheet shows every tab panel under its name, without the tabs', () => {
     expect(rulesFor(pageSheets.noscript, '[role=tablist]')).toContain(
       'display:none'
