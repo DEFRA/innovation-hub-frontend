@@ -1,0 +1,44 @@
+// A card's preview: the banner that says it is not published, and the placeholders for what an
+// editor adds at review. The Hub's own, beside today's stylesheet, with its tokens.
+.preview-banner {
+  padding: var(--space-md) var(--curated-gutter);
+  background: var(--foreground);
+  color: var(--offwhite);
+}
+
+.preview-banner p {
+  max-width: 70ch;
+  margin: 0;
+}
+
+.preview-banner p + p {
+  margin-top: var(--space-xs);
+}
+
+// A dashed box where the part will be, saying what goes there
+.preview-placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  border: 2px dashed var(--foreground);
+  text-align: center;
+}
+
+.preview-placeholder p {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.preview-placeholder--illustration {
+  min-height: 18rem;
+  margin: var(--space-xl);
+  border-radius: var(--radius-card);
+}
+
+.preview-placeholder--place {
+  min-height: 10rem;
+  padding: var(--space-xl) var(--curated-gutter);
+  border-width: 2px 0 0;
+}
