@@ -177,9 +177,8 @@ describe('/assess/personas', () => {
     expect(cards.eq(1).attr('href')).toBe('/experiment/01-made-up-idea')
     expect(cards.eq(1).attr('target')).toBe('_blank')
     expect(cards.eq(1).attr('rel')).toBe('noopener noreferrer')
-    expect(cards.eq(1).attr('aria-label')).toBe(
-      'Open made-up idea 01: Made-up idea 1 in a new tab'
-    )
+    // Named by what it shows, so its name holds its visible words (WCAG 2.5.3)
+    expect(cards.eq(1).attr('aria-label')).toBeUndefined()
     expect(
       texts($, '#persona-grower .persona-experiment-topline span').slice(2)
     ).toEqual(['Idea 01', 'Later'])
