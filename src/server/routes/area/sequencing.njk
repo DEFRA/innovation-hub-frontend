@@ -1,0 +1,63 @@
+{#
+  An area laid out in tiers: its foundation first, then its extension, then what they make
+  possible, with connectors between them.
+#}
+{% extends "layouts/area.njk" %}
+{% from "experiment-node/macro.njk" import appExperimentNode %}
+
+{% macro node(card, emphasis) %}
+{{ appExperimentNode({ card: card, emphasis: emphasis, openText: text.openExperimentText, homeText: text.sharedCardHome }) }}
+{% endmacro %}
+
+{% macro tier(label, index) %}
+<div class="sequence-tier">
+  <div class="sequence-rail"><span>{{ index }}</span><b>{{ label }}</b></div>
+  <div>{{ caller() }}</div>
+</div>
+{% endmacro %}
+
+{#- One connector down to a single card, or one that forks to two or more -#}
+{% macro relationship(label, branch) %}
+<div class="sequence-relationship{% if branch %} is-branch{% endif %}">
+  <div class="sequence-connector">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {% if branch %}
+      <path class="sequence-connector-stitch sequence-connector-desktop" d="M50 0V44H25V100"></path>
+      <path class="sequence-connector-stitch sequence-connector-desktop" d="M50 44H75V100"></path>
+      <path class="sequence-connector-line sequence-connector-desktop" d="M50 0V44H25V100"></path>
+      <path class="sequence-connector-line sequence-connector-desktop" d="M50 44H75V100"></path>
+      <path class="sequence-connector-stitch sequence-connector-mobile" d="M50 0V100"></path>
+      <path class="sequence-connector-line sequence-connector-mobile" d="M50 0V100"></path>
+      {% else %}
+      <path class="sequence-connector-stitch" d="M50 0V100"></path>
+      <path class="sequence-connector-line" d="M50 0V100"></path>
+      {% endif %}
+    </svg>
+    <span>{{ label }}</span>
+    {% if branch %}
+    <i class="sequence-arrow-tip is-left sequence-connector-desktop" aria-hidden="true"></i>
+    <i class="sequence-arrow-tip is-right sequence-connector-desktop" aria-hidden="true"></i>
+    <i class="sequence-arrow-tip is-centre sequence-connector-mobile" aria-hidden="true"></i>
+    {% else %}
+    <i class="sequence-arrow-tip is-centre" aria-hidden="true"></i>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% block composition %}
+{%- set c = composition -%}
+<div class="sequence-map">
+  {% call tier(text.sequenceFirstTier, '01') %}{% if c.core %}{{ node(c.core, true) }}{% endif %}{% endcall %}
+  {{ relationship(text.sequenceFirstConnector, false) }}
+  {% call tier(text.sequenceSecondTier, '02') %}{% if c.next %}{{ node(c.next) }}{% endif %}{% endcall %}
+  {{ relationship(text.sequenceSecondConnectorOne if c.single else text.sequenceSecondConnectorMany, not c.single) }}
+  {% call tier(text.sequenceThirdTierOne if c.single else text.sequenceThirdTierMany, '03') %}
+    {%- if c.single -%}
+    {{ node(c.unlocked[0]) }}
+    {%- else -%}
+    <div class="sequence-branches">{% for card in c.unlocked %}{{ node(card) }}{% endfor %}</div>
+    {%- endif -%}
+  {% endcall %}
+</div>
+{% endblock %}

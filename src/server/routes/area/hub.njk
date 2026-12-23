@@ -1,0 +1,35 @@
+{#
+  An area built round one capability: its foundation, then branches to the flavours of question
+  it answers, from this area and others. Each branch arrow sits at its card's centre by a class
+  (tokens/_branches.scss), as the page has no inline styles.
+#}
+{% extends "layouts/area.njk" %}
+{% from "experiment-node/macro.njk" import appExperimentNode %}
+
+{% block composition %}
+{%- set c = composition -%}
+<div class="hub-map">
+  <p class="map-label hub-core-label">{{ text.hubCoreLabel }}</p>
+  <div class="hub-map-core">
+    {% if c.core %}{{ appExperimentNode({ card: c.core, emphasis: true, openText: text.openExperimentText, homeText: text.sharedCardHome }) }}{% endif %}
+  </div>
+  <div class="hub-connector">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hub-connector-stitch" d="{{ c.branchPath }}"></path>
+      <path class="hub-connector-line" d="{{ c.branchPath }}"></path>
+    </svg>
+    <span>{{ text.hubConnectorLabel }}</span>
+    {% for branch in c.branches %}
+    <i class="hub-arrow is-branch {{ branch }}" aria-hidden="true"></i>
+    {% endfor %}
+    {#- On one column the flavours stack below the core, so a single downward arrow replaces the branches -#}
+    <i class="hub-arrow is-stack" aria-hidden="true"></i>
+  </div>
+  <p class="map-label hub-flavours-label">{{ text.hubFlavoursLabel }}</p>
+  <div class="hub-map-flavours">
+    {% for card in c.flavours %}
+    {{ appExperimentNode({ card: card, openText: text.openExperimentText, homeText: text.sharedCardHome }) }}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
