@@ -10,8 +10,8 @@ const maxPathLength = 200
 /**
  * Any address no other route answers. The backend says what it means in the active content
  * version: an old address of today's site is sent on to its current address with a 301; anything
- * else is not found. Pages for current addresses are rebuilt in a later spec, so until then they
- * are not found here too.
+ * else is not found. A current address of a page is answered by that page's own route, so one
+ * that reaches here is not found too.
  */
 export const addressesController = {
   async handler(request, h) {
