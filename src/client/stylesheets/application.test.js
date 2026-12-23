@@ -153,6 +153,15 @@ describe('#application stylesheet build', () => {
     expect(css.search(rule)).toBeGreaterThan(css.indexOf('.domain-value{'))
   })
 
+  test('hides the parts of a filtered view the server hides, after the rules that would show them', () => {
+    expect(rulesFor(css, '[data-filters-region][hidden]')).toContain(
+      'display:none'
+    )
+    expect(css.indexOf('[data-filters-region][hidden]')).toBeGreaterThan(
+      css.indexOf('.assessment-empty{')
+    )
+  })
+
   test('the noscript sheet shows every tab panel under its name, without the tabs', () => {
     expect(rulesFor(pageSheets.noscript, '[role=tablist]')).toContain(
       'display:none'

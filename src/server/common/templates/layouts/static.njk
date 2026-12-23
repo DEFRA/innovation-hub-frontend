@@ -3,7 +3,8 @@
 
   pageClass  classes for the page's wrapper
   header     the page's header copy (headerWordmark, headerHomeLabel, navLabel) and its links,
-             each { href, text }
+             each { href, text, current }
+  mainModule the module that runs on the page's main content, if any, such as filters
 #}
 {% extends "layouts/site.njk" %}
 {% from "static-header/macro.njk" import appStaticHeader %}
@@ -11,7 +12,7 @@
 {% block page %}
 <div{% if pageClass %} class="{{ pageClass }}"{% endif %}>
   {{ appStaticHeader(header) }}
-  <main id="main-content" tabindex="-1">
+  <main id="main-content" tabindex="-1"{% if mainModule %} data-module="{{ mainModule }}"{% endif %}>
     {% block content %}{% endblock %}
   </main>
 </div>
