@@ -49,14 +49,35 @@ describe('#application stylesheet build', () => {
     await rm(outDir, { recursive: true, force: true })
   })
 
+  test.each(['Bricolage Grotesque', 'Inter', 'Open Sans', 'IBM Plex Mono'])(
+    'declares the %s font',
+    (family) => {
+      expect(css).toMatch(new RegExp(`@font-face\\{font-family:"?${family}"?;`))
+    }
+  )
+
   test.each([
-    'Bricolage Grotesque Variable',
-    'Inter Variable',
-    'Open Sans Variable',
-    'IBM Plex Mono'
-  ])('declares the %s font', (family) => {
-    expect(css).toMatch(new RegExp(`@font-face\\{font-family:"?${family}"?;`))
-  })
+    ['Bricolage Grotesque', ['500', '600', '700', '800']],
+    ['Inter', ['400', '500', '600', '700']],
+    ['Open Sans', ['300', '400', '700', '700 italic']],
+    ['IBM Plex Mono', ['400', '500', '600']]
+  ])(
+    'has only the weights of %s that today’s site loads',
+    (family, weights) => {
+      const declared = new Set(
+        [...css.matchAll(/@font-face\{([^}]*)\}/g)]
+          .map(([, rule]) => rule)
+          .filter((rule) => new RegExp(`font-family:"?${family}"?;`).test(rule))
+          .map((rule) => {
+            const weight = rule.match(/font-weight:([^;}]+)/)[1]
+            const italic = /font-style:italic/.test(rule)
+            return italic ? `${weight} italic` : weight
+          })
+      )
+
+      expect([...declared].sort()).toEqual(weights)
+    }
+  )
 
   test('serves every font and icon from the service itself: fonts open, icons behind sign-in', () => {
     const urls = [...css.matchAll(/url\(([^)]+)\)/g)].map(([, url]) => url)
