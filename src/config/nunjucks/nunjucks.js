@@ -16,7 +16,8 @@ export const nunjucksEnvironment = nunjucks.configure(
   ],
   {
     autoescape: true,
-    throwOnUndefined: false,
+    // Missing copy is an error, not a blank on the page (spec 003 research R3)
+    throwOnUndefined: true,
     trimBlocks: true,
     lstripBlocks: true,
     watch: config.get('nunjucks.watch'),
