@@ -23,6 +23,19 @@ test('gives the wordmark and the four links, none marked as the page', () => {
   })
 })
 
+test('takes other links, such as the style guide’s own', () => {
+  const header = staticHeader(
+    { ...text, navLinkTexts: [...text.navLinkTexts, 'Guide'] },
+    ['/a', '/b', '/c', '/d', '/guide']
+  )
+
+  expect(header.links.at(-1)).toEqual({
+    href: '/guide',
+    text: 'Guide',
+    current: false
+  })
+})
+
 test('refuses copy with the wrong number of link texts', () => {
   expect(() => staticHeader({ ...text, navLinkTexts: ['One'] })).toThrow(
     'needs 4 link texts, not 1'

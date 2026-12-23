@@ -13,6 +13,7 @@ import { howWeGotHere } from '../routes/how-we-got-here/index.js'
 import { inspiredBy } from '../routes/inspired-by/index.js'
 import { about } from '../routes/about/index.js'
 import { accessibility } from '../routes/accessibility/index.js'
+import { styleguide } from '../routes/styleguide/index.js'
 import { challenges } from '../routes/challenges/index.js'
 import { pipelineCheck } from '../routes/pipeline-check/index.js'
 import { accessRefused } from '../routes/access-refused/index.js'
@@ -51,6 +52,7 @@ export const router = {
         about,
         challenges,
         accessibility,
+        styleguide,
         accessRefused,
         robots,
         privacy,

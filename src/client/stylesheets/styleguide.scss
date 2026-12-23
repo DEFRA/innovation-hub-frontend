@@ -428,3 +428,143 @@
     grid-template-columns: 5.5rem 1fr;
   }
 }
+
+// --- what today's page set inline ------------------------------------
+// The page set these with style attributes, which the content security policy refuses; they are
+// classes here instead, with the same values (spec 003 research R5).
+
+// The core colour chips
+.sg-chip-background {
+  background: var(--background);
+}
+
+.sg-chip-foreground {
+  background: var(--foreground);
+}
+
+.sg-chip-muted {
+  background: var(--muted);
+}
+
+.sg-chip-line {
+  background: var(--line);
+}
+
+// A palette chip, proving foreground text reads on it
+.sg-swatch-sample {
+  display: grid;
+  place-items: center;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.sg-rules.is-spaced {
+  margin-top: var(--space-xl);
+}
+
+// The type specimens, in the order of the copy's labels: each scaled down to fit the page
+$sg-specimens: (
+  1: (
+    display,
+    3.4rem,
+    800,
+    0.87
+  ),
+  2: (
+    display,
+    2.9rem,
+    700,
+    0.92
+  ),
+  3: (
+    display,
+    2.2rem,
+    700,
+    0.95
+  ),
+  4: (
+    display,
+    1.9rem,
+    700,
+    0.96
+  ),
+  5: (
+    display,
+    1.9rem,
+    500,
+    0.98
+  ),
+  6: (
+    body,
+    1.18rem,
+    400,
+    1.55
+  ),
+  7: (
+    body,
+    1rem,
+    400,
+    1.35
+  ),
+  8: (
+    mono,
+    0.74rem,
+    600,
+    1.4
+  ),
+  9: (
+    mono,
+    0.72rem,
+    600,
+    1.4
+  )
+);
+
+@each $number, $specimen in $sg-specimens {
+  $font: nth($specimen, 1);
+
+  .sg-specimen-#{$number} {
+    font-family: var(--font-#{$font});
+    font-size: nth($specimen, 2);
+    font-weight: nth($specimen, 3);
+    line-height: nth($specimen, 4);
+    text-transform: if($font == mono, uppercase, none);
+  }
+}
+
+// The spacing bars, each as wide as its step
+$sg-space-steps: (
+  xs: 7.2px,
+  sm: 12px,
+  md: 16px,
+  lg: 24px,
+  xl: 38.4px,
+  2xl: 64px
+);
+
+@each $step, $width in $sg-space-steps {
+  .sg-space-#{$step} {
+    width: $width;
+  }
+}
+
+.sg-radius-tile {
+  min-width: 150px;
+  min-height: 64px;
+}
+
+.sg-demo.is-block {
+  display: block;
+}
+
+.sg-inverted-sample {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.sg-commitments {
+  max-width: 880px;
+  line-height: 1.6;
+}
