@@ -1,0 +1,38 @@
+{#
+  The "scene" poster: a large illustration behind a quote, with a portrait, notes or a list. From
+  1180px up each piece sits where the person's poster puts it (.story-<person>), and each image is
+  cropped to the part the poster shows (tokens/_posters.scss); below that it reads top to bottom.
+#}
+
+{% macro image(story, picture) -%}
+<img src="{{ story.media[picture.media] }}" alt="{{ picture.alt }}" width="{{ picture.width }}" height="{{ picture.height }}">
+{%- endmacro %}
+
+{% macro scenePoster(story, text) %}
+<div class="scene-landscape"{% if not story.landscape.alt %} aria-hidden="true"{% endif %}>
+  {{ image(story, story.landscape) }}
+  {% if story.landscape.fade %}<span class="scene-fade"></span>{% endif %}
+</div>
+{% if story.portrait %}
+<div class="scene-portrait">
+  {{ image(story, story.portrait) }}
+</div>
+{% endif %}
+<div class="scene-copy{% if story.card %} is-card{% endif %}">
+  <blockquote class="scene-quote">
+    <span class="scene-quote-mark" aria-hidden="true">“</span>
+    {% for paragraph in story.quote %}<p>{{ paragraph }}</p>{% endfor %}
+  </blockquote>
+  {% if story.notes %}
+  <div class="scene-notes">
+    {% for item in story.notes %}<p>{{ item }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  {% if story.lead %}<p class="scene-lead">{{ story.lead }}</p>{% endif %}
+  {% if story.list %}
+  <ul class="scene-list">
+    {% for item in story.list %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endmacro %}

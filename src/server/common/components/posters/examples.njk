@@ -1,0 +1,61 @@
+{#
+  The "examples" poster: a leader's quote and a pull quote on the left, three example screens on
+  the right. Each example is a fixed composition, drawn at its design size and scaled to fit on
+  phones (a scale-to-fit box); from 1180px up every piece sits where the poster puts it
+  (tokens/_posters.scss).
+#}
+
+{#- The scenario map's hedgerow highlights, in the order they stack: line art by its artwork's
+    name, or a white patch where there is none -#}
+{% set scenarioLayers = [
+  'scenarioV25', 'scenarioV26', 'scenarioV27', 'scenarioV28', 'scenarioV29', 'scenarioV30',
+  'scenarioV31', 'scenarioV32', 'scenarioV33', 'scenarioV3', 'scenarioV4', null, null, null,
+  null, null, 'scenarioV1', 'scenarioV2', 'scenarioV5', 'scenarioV6', 'scenarioV7',
+  'scenarioV8', 'scenarioV9', 'scenarioV10', 'scenarioV11', 'scenarioV12', 'scenarioV13',
+  'scenarioV14', 'scenarioV15', 'scenarioV16', 'scenarioV17', 'scenarioV18', 'scenarioV19',
+  'scenarioV20', 'scenarioV21', 'scenarioV22', 'scenarioV23', 'scenarioV24', 'scenarioV34',
+  'scenarioV35', 'scenarioV36'
+] %}
+
+{% macro examplesPoster(story, text) %}
+{% set examples = story.examples %}
+<div class="scale-to-fit examples-piece examples-voice"><div class="scale-to-fit-inner">
+<figure class="examples-voice-crop">
+  <img src="{{ story.media[story.voice.media] }}" alt="{{ story.voice.alt }}" width="1922" height="1194">
+  {#- The screenshot's own caption is out of date, so the poster covers it with the current role -#}
+  <span class="examples-voice-patch" aria-hidden="true"></span>
+  <figcaption>{{ story.voice.role }}</figcaption>
+</figure>
+</div></div>
+<blockquote class="examples-piece examples-quote">
+  <span class="examples-quote-mark" aria-hidden="true">“</span>
+  <p>{{ story.quote }}</p>
+</blockquote>
+<h2 class="examples-piece examples-title">{{ story.title }}</h2>
+<div class="scale-to-fit examples-piece examples-card examples-integration"><div class="scale-to-fit-inner">
+<span class="examples-crop"><img src="{{ story.media[examples.integration.media] }}" alt="{{ examples.integration.alt }}" width="2250" height="1196"></span>
+</div></div>
+<div class="scale-to-fit examples-piece examples-card examples-natural-capital"><div class="scale-to-fit-inner">
+<div class="examples-edge">
+  <span class="examples-crop"><img src="{{ story.media[examples.naturalCapital.media] }}" alt="{{ examples.naturalCapital.alt }}" width="2732" height="2048"></span>
+  <h3 class="examples-card-heading">{{ examples.naturalCapital.heading }}</h3>
+  <ul class="examples-tags">
+    {%- for tag in examples.naturalCapital.tags %}<li>{{ tag }}</li>{% endfor -%}
+  </ul>
+</div>
+</div></div>
+<div class="scale-to-fit examples-piece examples-card examples-scenario"><div class="scale-to-fit-inner">
+<div class="examples-edge">
+  <span class="examples-crop"><img src="{{ story.media[examples.scenario.media] }}" alt="{{ examples.scenario.alt }}" width="2732" height="2048"></span>
+  {%- for layer in scenarioLayers %}
+  {%- if layer %}<img class="examples-layer" src="{{ story.art[layer] }}" alt="">{% else %}<span class="examples-layer examples-patch"></span>{% endif %}
+  {%- endfor %}
+  <h3 class="examples-card-heading is-scenario">{{ examples.scenario.heading }}</h3>
+  <ul class="examples-list">
+    {%- for item in examples.scenario.list %}
+    <li>{% if item.strongFirst %}<strong>{{ item.strong }}</strong>{{ item.text }}{% else %}{{ item.text }}{% if item.strong %}<strong>{{ item.strong }}</strong>{% endif %}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</div>
+</div></div>
+{% endmacro %}

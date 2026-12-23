@@ -1,0 +1,38 @@
+{#
+  The "notes" poster: a portrait in a circle and a quote, with blocks of notes around them. It
+  shares the circle portrait's styles with the profile poster. From 1180px up each block sits
+  where the person's poster puts it (.story-<person>); below that it reads top to bottom.
+#}
+
+{% macro note(item) %}
+<div class="notes-note">
+  {% for paragraph in item.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  {% if item.list %}
+  <ul>
+    {% for point in item.list %}<li>{{ point }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro notesPoster(story, text) %}
+<div class="profile-portrait notes-portrait">
+  <img class="profile-portrait-circle" src="{{ story.art.portraitCircle }}" alt="" width="311.631" height="311.648">
+  {#- Cropped to the part the poster shows (tokens/_posters.scss) -#}
+  <span class="notes-portrait-crop"><img src="{{ story.media[story.portrait.media] }}" alt="{{ story.portrait.alt }}" width="{{ story.portrait.width }}" height="{{ story.portrait.height }}"></span>
+  {#- The circle's shadow does not export with its artwork, so the stylesheet draws it. Some
+      portraits have a solid white ground, so the shade sits over the photo, not under it -#}
+  <span class="profile-portrait-shade" aria-hidden="true"></span>
+</div>
+{% for block in story.blocks %}
+<div class="notes-block notes-block-{{ loop.index }}">
+  {% for paragraph in block.paragraphs %}<p{% if paragraph.strong %} class="is-strong"{% endif %}>{{ paragraph.text }}</p>{% endfor %}
+  {% if block.note %}{{ note(block.note) }}{% endif %}
+</div>
+{% endfor %}
+<blockquote class="profile-quote notes-quote">
+  <span class="profile-quote-mark" aria-hidden="true">“</span>
+  <p>{{ story.quote }}</p>
+  {% if story.quoteNote %}{{ note(story.quoteNote) }}{% endif %}
+</blockquote>
+{% endmacro %}

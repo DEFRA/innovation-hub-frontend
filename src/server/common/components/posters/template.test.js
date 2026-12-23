@@ -247,3 +247,200 @@ describe('the profile poster', () => {
     ])
   })
 })
+
+describe('the notes poster', () => {
+  const story = {
+    layout: 'notes',
+    portrait: {
+      media: 'media/photo.png',
+      alt: 'A made-up portrait',
+      width: 400,
+      height: 300
+    },
+    blocks: [
+      {
+        paragraphs: [
+          { text: 'A made-up block', strong: true },
+          { text: 'and more.' }
+        ],
+        note: { paragraphs: ['A note.'], list: ['A point', 'Another point'] }
+      },
+      { paragraphs: [{ text: 'A second block.' }] }
+    ],
+    quote: 'A made-up quote.',
+    quoteNote: { paragraphs: ['A note on the quote.'] }
+  }
+
+  test('crops the portrait inside the circle, with the shade over it', () => {
+    const $ = render(story)
+
+    const portrait = $('.profile-portrait.notes-portrait')
+    expect(
+      portrait
+        .children()
+        .map((_i, el) => $(el).attr('class'))
+        .get()
+    ).toEqual([
+      'profile-portrait-circle',
+      'notes-portrait-crop',
+      'profile-portrait-shade'
+    ])
+    const photo = portrait.find('.notes-portrait-crop img')
+    expect([photo.attr('src'), photo.attr('alt'), photo.attr('width')]).toEqual(
+      ['/media/photo-address.png', 'A made-up portrait', '400']
+    )
+  })
+
+  test('numbers the blocks, marks strong paragraphs and adds their notes', () => {
+    const $ = render(story)
+
+    expect(
+      $('.notes-block')
+        .map((_i, el) => $(el).attr('class'))
+        .get()
+    ).toEqual(['notes-block notes-block-1', 'notes-block notes-block-2'])
+    expect($('.notes-block-1 p.is-strong').text()).toBe('A made-up block')
+    expect($('.notes-block-1 .notes-note li')).toHaveLength(2)
+    expect($('.notes-block-2 .notes-note')).toHaveLength(0)
+    expect($('.notes-quote .notes-note p').text()).toBe('A note on the quote.')
+  })
+})
+
+describe('the scene poster', () => {
+  const image = (alt) => ({
+    media: 'media/photo.png',
+    alt,
+    width: 400,
+    height: 300
+  })
+
+  test('hides a decorative landscape, fades it if asked, and adds the portrait and notes', () => {
+    const $ = render({
+      layout: 'scene',
+      landscape: { ...image(''), fade: true },
+      portrait: image('A made-up portrait'),
+      quote: ['A made-up quote,', 'in two parts.'],
+      notes: ['A note.']
+    })
+
+    expect($('.scene-landscape').attr('aria-hidden')).toBe('true')
+    expect($('.scene-landscape .scene-fade')).toHaveLength(1)
+    expect($('.scene-portrait img').attr('alt')).toBe('A made-up portrait')
+    expect($('.scene-copy').attr('class')).toBe('scene-copy')
+    expect($('.scene-quote p')).toHaveLength(2)
+    expect($('.scene-notes p').text()).toBe('A note.')
+    expect($('.scene-lead, .scene-list')).toHaveLength(0)
+  })
+
+  test('shows a described landscape, with a lead and list on a card', () => {
+    const $ = render({
+      layout: 'scene',
+      landscape: image('A made-up room'),
+      quote: ['A made-up quote.'],
+      lead: 'A made-up lead:',
+      list: ['One', 'Two'],
+      card: true
+    })
+
+    expect($('.scene-landscape').attr('aria-hidden')).toBeUndefined()
+    expect($('.scene-fade, .scene-portrait, .scene-notes')).toHaveLength(0)
+    expect($('.scene-copy').attr('class')).toBe('scene-copy is-card')
+    expect($('.scene-lead').text()).toBe('A made-up lead:')
+    expect($('.scene-list li')).toHaveLength(2)
+  })
+})
+
+describe('the icons poster', () => {
+  test('lays out the themes the poster has places for, each icon at its place’s size', () => {
+    const themes = Array.from({ length: 7 }, (_, index) => ({
+      title: `Theme ${index + 1}`,
+      detail: ['Made up.'],
+      icon: 'media/photo.png'
+    }))
+    const $ = render({ layout: 'icons', title: 'Made-up themes', themes })
+
+    expect($('h2.icons-title').text()).toBe('Made-up themes')
+    expect($('.icons-theme')).toHaveLength(6)
+    expect($('.icons-icon img').first().attr('src')).toBe(
+      '/media/photo-address.png'
+    )
+    expect($('.icons-icon img').first().attr('width')).toBe('80.2217')
+    expect($('.icons-icon img').last().attr('height')).toBe('75.9279')
+  })
+})
+
+describe('the examples poster', () => {
+  const screen = (data) => ({
+    media: 'media/photo.png',
+    alt: 'A made-up screen',
+    ...data
+  })
+  const story = {
+    layout: 'examples',
+    voice: {
+      media: 'media/photo.png',
+      alt: 'A made-up leader',
+      role: 'A made-up role'
+    },
+    quote: 'A made-up pull quote.',
+    title: 'Made-up examples',
+    examples: {
+      integration: screen(),
+      naturalCapital: screen({
+        heading: 'A made-up heading',
+        tags: ['One', 'Two']
+      }),
+      scenario: screen({
+        heading: 'A made-up scenario',
+        list: [
+          { strong: 'First:', text: ' made up', strongFirst: true },
+          { strong: 'second', text: 'Made up, ' },
+          { text: 'Nothing strong' }
+        ]
+      })
+    }
+  }
+
+  test('draws each example as a fixed composition that scales to fit', () => {
+    const $ = render(story)
+
+    expect(
+      $('.scale-to-fit')
+        .map((_i, el) => $(el).attr('class'))
+        .get()
+    ).toEqual([
+      'scale-to-fit examples-piece examples-voice',
+      'scale-to-fit examples-piece examples-card examples-integration',
+      'scale-to-fit examples-piece examples-card examples-natural-capital',
+      'scale-to-fit examples-piece examples-card examples-scenario'
+    ])
+    expect($('.scale-to-fit > .scale-to-fit-inner')).toHaveLength(4)
+    expect($('.examples-voice figcaption').text()).toBe('A made-up role')
+    expect($('.examples-title').text()).toBe('Made-up examples')
+    expect($('.examples-tags li')).toHaveLength(2)
+  })
+
+  test('stacks the scenario’s highlights over its sketch, art and patches in order', () => {
+    const $ = render(story)
+
+    const layers = $('.examples-scenario .examples-layer')
+    expect(layers).toHaveLength(41)
+    expect(layers.first().attr('src')).toBe('/media/scenarioV25.svg')
+    expect(layers.eq(11).is('span.examples-patch')).toBe(true)
+    expect(layers.last().attr('src')).toBe('/media/scenarioV36.svg')
+  })
+
+  test('puts each list item’s strong words first or last, as written', () => {
+    const $ = render(story)
+
+    expect(
+      $('.examples-list li')
+        .map((_i, li) => $(li).html())
+        .get()
+    ).toEqual([
+      '<strong>First:</strong> made up',
+      'Made up, <strong>second</strong>',
+      'Nothing strong'
+    ])
+  })
+})
