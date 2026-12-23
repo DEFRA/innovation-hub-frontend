@@ -21,7 +21,7 @@ const domainTabs = [
 ]
 
 /** The original experiment with an experiment's number, whose example its page can show. */
-function originalOf(content, id) {
+export function originalOf(content, id) {
   const original = content.kinds.originalExperiment.find(
     ({ data }) => data.id === id
   )

@@ -1,0 +1,268 @@
+{#
+  The printable pack: A4 sheets for the cover, the introduction, each area's opener and each
+  experiment, and the back cover, as today's publication. Each area's sheets take its colour from
+  their wrapper's tone class (research R5).
+
+  The area choice is a GET form, so it works without script: the server marks the sheets it leaves
+  out `hidden`. The publication-toolbar module changes the choice in place and records it in the
+  address, and adds the print button, which needs script.
+#}
+{% extends "layouts/publication.njk" %}
+{% from "prose/macro.njk" import appProse, appProseInline %}
+{% from "illustration/macro.njk" import appIllustration %}
+{% from "diagrams/macro.njk" import appDiagram %}
+
+{#- A boxed piece of copy: a mono label over a rule, then the text -#}
+{% macro block(title, tone) %}
+<section class="pub-copy{% if tone %} is-{{ tone }}{% endif %}">
+  <h3>{{ title }}</h3>
+  {{ caller() }}
+</section>
+{% endmacro %}
+
+{#- Prose as print shows it, its placeholders filled and its media from `media` -#}
+{% macro printProse(blocks, media) %}
+<div class="pub-prose">{{ appProse({ blocks: blocks, values: prose.values, media: media, diagrams: prose.diagrams }) }}</div>
+{% endmacro %}
+
+{#- A paragraph's text, inside an element of the caller's -#}
+{% macro inline(paragraph) -%}
+{%- if paragraph.type != 'paragraph' %}{{ fail('Print shows only a paragraph here, not a ' + paragraph.type) }}{% endif -%}
+{{ appProseInline(paragraph.content, prose) }}
+{%- endmacro %}
+
+{#- Paragraphs run together, inside one element of the caller's, as today's print shows them -#}
+{% macro joined(paragraphs) -%}
+{%- for paragraph in paragraphs %}{{ inline(paragraph) }}{% if not loop.last %} {% endif %}{% endfor -%}
+{%- endmacro %}
+
+{#- One group of a themed area: its name and note, then each idea as a box -#}
+{% macro groupOfIdeas(group) %}
+<div class="pub-group">
+  <h3 class="pub-group-title">{{ group.name }}</h3>
+  <p class="pub-group-note">{{ group.note }}</p>
+  <div class="pub-grid">
+    {% for entry in group.entries %}
+    {% call block(entry.number, 'evidence') %}
+    <h4>{{ entry.title }}</h4>
+    <p>{{ entry.line }}</p>
+    {% if entry.soon %}<p class="pub-soon">{{ text.comingSoonText }}</p>{% endif %}
+    {% endcall %}
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{% macro experimentSheets(e) %}
+<section class="pub-page pub-exp is-wash" data-experiment="{{ e.id }}">
+  <div class="pub-hero">
+    <div>
+      <p class="pub-eyebrow">{{ e.eyebrow }}</p>
+      {% if e.wild %}<p class="pub-stamp">{{ text.wildCardStamp }}</p>{% endif %}
+      <h2>{{ e.title }}</h2>
+      <p class="pub-standfirst">{{ e.roleNote }}</p>
+    </div>
+    <span class="pub-bignum">{{ e.number }}</span>
+  </div>
+  <div class="pub-illustration{% if e.illustration.right %} is-right{% endif %}">{{ appIllustration(e.illustration) }}</div>
+  <dl class="pub-strip">
+    <div><dt>{{ text.runAloneLabel }}</dt><dd>{{ text.standaloneText if e.standalone else text.notStandaloneText }}</dd></div>
+    <div><dt>{{ text.priorityOutcomesLabel }}</dt><dd>{% for outcome in e.outcomes %}{{ outcome.name }}{% if not loop.last %} / {% endif %}{% endfor %}</dd></div>
+  </dl>
+  <div class="pub-grid">
+    {% call block(text.ideaHeading, 'idea') %}
+    <p class="pub-lead">{{ inline(e.idea.lead) }}</p>
+    {% if e.idea.notes.length %}
+    <ul class="pub-notes">
+      {% for note in e.idea.notes %}<li>{{ inline(note) }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% endcall %}
+    {% if e.hypothesis %}
+    {% call block(text.hypothesisHeading, 'hypothesis') %}
+    <p class="pub-lead">{{ joined(e.hypothesis) }}</p>
+    {% endcall %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="pub-page pub-exp pub-cont">
+  <div class="pub-cont-head">
+    <p class="pub-eyebrow">{{ e.continuedEyebrow }}</p>
+    <h2>{{ e.title }}</h2>
+  </div>
+  {% if e.diagram %}<div class="pub-diagram">{{ appDiagram({ name: e.diagram, pages: prose.diagrams }) }}</div>{% endif %}
+  <div class="pub-grid pub-cont-intro">
+    {% call block(text.problemHeading) %}
+    <p class="pub-lead">{{ inline(e.problem.lead) }}</p>
+    {% for paragraph in e.problem.more %}<p>{{ inline(paragraph) }}</p>{% endfor %}
+    {% endcall %}
+    {% call block(text.evidenceHeading, 'evidence') %}
+    <p class="pub-lead">{{ e.evidence.who }}</p>
+    {% if e.evidence.narrative %}{{ printProse(e.evidence.narrative, e.media) }}{% endif %}
+    {% for quote in e.evidence.quotes %}
+    <blockquote>
+      <p>“{{ quote.text }}”</p>
+      {% if quote.role %}<footer>{{ quote.role }}</footer>{% endif %}
+    </blockquote>
+    {% endfor %}
+    {% if e.evidence.gap %}<p class="pub-gap"><b>{{ text.evidenceGapLabel }}</b> {{ e.evidence.gap }}</p>{% endif %}
+    {% endcall %}
+  </div>
+  <div class="pub-cols">
+    <div class="pub-col">
+      {% call block(text.benefitsHeading) %}
+      <dl class="pub-facts">
+        <div><dt>{{ text.whereLabel }}</dt><dd>{% if e.value.where %}{{ e.value.where }}{% endif %}<small>{{ e.value.whereNote }}</small></dd></div>
+        <div><dt>{{ text.whoLabel }}</dt><dd>{{ e.value.who }}</dd></div>
+        <div><dt>{{ text.whatLabel }}</dt><dd>{{ e.value.what }}</dd></div>
+        <div><dt>{{ e.headings.why }}</dt><dd>{{ e.value.howMuch }}</dd></div>
+      </dl>
+      {% if e.value.stats.length %}
+      <p class="pub-small">{{ text.statsContextNote }}</p>
+      <ul class="pub-stats">
+        {% for stat in e.value.stats %}<li><strong>{{ stat.figure }}</strong><span>{{ stat.label }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if e.value.points %}
+      <ul>
+        {% for point in e.value.points %}<li>{{ point }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% endcall %}
+      {% if e.howItCouldWork %}{% call block(e.headings.howItCouldWork) %}{{ printProse(e.howItCouldWork, e.media) }}{% endcall %}{% endif %}
+      {% if e.aiRole %}{% call block(text.aiOpportunityHeading) %}{{ printProse(e.aiRole, e.media) }}{% endcall %}{% endif %}
+    </div>
+    <div class="pub-col">
+      {% call block(text.exampleHeading, 'scenario') %}
+      {% for part in e.example %}
+      <div class="pub-example">
+        {% if part.label %}<h4>{{ part.label }}</h4>{% endif %}
+        {{ printProse(part.blocks, part.media) }}
+        {% if part.value %}<p class="pub-outcome"><b>{{ text.exampleOutcomeLabel }}</b> {{ part.value }}</p>{% endif %}
+      </div>
+      {% endfor %}
+      {% endcall %}
+      {% call block(e.headings.smallest, 'test') %}
+      <p class="pub-lead">{{ e.smallest.first }}</p>
+      {% if e.smallest.detail %}{{ printProse(e.smallest.detail, e.media) }}{% endif %}
+      {% if e.makeOrBreak %}
+      <div class="pub-question-box">
+        <h4>{{ text.makeOrBreakHeading }}</h4>
+        <p class="pub-lead">{{ e.makeOrBreak.question }}</p>
+        <p><b>{{ text.whyFirstLabel }}</b> {{ e.makeOrBreak.why }}</p>
+        <p><b>{{ text.stopIfLabel }}</b> {{ e.makeOrBreak.stopIf }}</p>
+      </div>
+      {% endif %}
+      {% endcall %}
+    </div>
+  </div>
+  <div class="pub-grid pub-cont-grid">
+    {% if e.stillToLearn %}{% call block(e.headings.stillToLearn) %}{{ printProse(e.stillToLearn, e.media) }}{% endcall %}{% endif %}
+    {% if e.caution %}{% call block(e.headings.caution, 'test') %}{{ printProse(e.caution, e.media) }}{% endcall %}{% endif %}
+    {% call block(text.connectionsHeading) %}
+    <ul>
+      {% for idea in e.connections.inPack %}<li>{{ idea.number }} · {{ idea.title }}</li>{% endfor %}
+      {% for work in e.connections.defraWork %}<li>{{ work }}</li>{% endfor %}
+    </ul>
+    {% if e.connections.note %}<p class="pub-small">{{ e.connections.note }}</p>{% endif %}
+    {% endcall %}
+    {% call block(text.whereItFitsHeading) %}
+    <p><b>{{ text.whereItFitsStandalone if e.standalone else text.whereItFitsNotStandalone }}</b> {{ e.standaloneNote }}</p>
+    <ul>
+      {% for outcome in e.outcomes %}<li><b>{{ outcome.name }}:</b> {{ outcome.text }}</li>{% endfor %}
+    </ul>
+    {% endcall %}
+  </div>
+</section>
+{% endmacro %}
+
+{% block content %}
+<nav class="pub-toolbar" aria-label="{{ text.toolbarLabel }}" data-print-text="{{ text.printButton }}">
+  <a href="/">{{ text.backToPackLink }}</a>
+  <div class="pub-scope" role="group" aria-label="{{ text.scopeLabel }}">
+    <span>{{ text.scopeHeading }}</span>
+    {% for scope in toolbar.scopes %}
+    <button type="submit" form="publication-scope"{% if scope.value %} name="area"{% endif %} value="{{ scope.value }}" aria-pressed="{{ 'true' if scope.pressed else 'false' }}" data-count-text="{{ scope.countText }}">{{ scope.text }}</button>
+    {% endfor %}
+  </div>
+  <p data-publication-count>{{ toolbar.countText }}</p>
+</nav>
+{#- The toolbar's buttons choose through this form, from where they sit -#}
+<form id="publication-scope" action="/publication" method="get"></form>
+
+<div class="pub-pages">
+  <section class="pub-page pub-cover" data-pack-only{% if chosen %} hidden{% endif %}>
+    <p class="pub-eyebrow">{{ cover.eyebrow }}</p>
+    <h1>{{ landing.title }}</h1>
+    <p class="pub-cover-subtitle">{{ landing.standfirst }}</p>
+    <div class="pub-cover-mark" aria-hidden="true">
+      <span>{{ cover.firstArea }}</span>
+      <i></i>
+      <span>{{ cover.lastArea }}</span>
+    </div>
+    <p class="pub-cover-note">{{ cover.note }}</p>
+  </section>
+
+  <section class="pub-page pub-intro" data-pack-only{% if chosen %} hidden{% endif %}>
+    <p class="pub-eyebrow">{{ text.introEyebrow }}</p>
+    <h2 class="pub-title">{{ text.introHeading }}</h2>
+    <div class="pub-grid">
+      {% for section in landing.sections %}
+      {% call block(section.heading, 'idea' if section.starts else '') %}
+      {{ appProse({ blocks: section.body, values: prose.values }) }}
+      {% if section.starts %}
+      <ul class="pub-starts">
+        {% for start in section.starts %}<li><b>{{ start.title }}</b> {{ start.reason }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if section.closing %}<p>{{ section.closing }}</p>{% endif %}
+      {% endcall %}
+      {% endfor %}
+    </div>
+    <p class="pub-statement">{{ landing.note }}</p>
+  </section>
+
+  {% for area in areas %}
+  <div class="pub-area-group {{ area.tone }}" data-area-id="{{ area.key }}"{% if chosen and chosen != area.key %} hidden{% endif %}>
+    <section class="pub-page pub-area is-wash">
+      <div class="pub-hero">
+        <div>
+          <p class="pub-eyebrow">{{ area.eyebrow }}</p>
+          <h2>{{ area.name }}</h2>
+          <p class="pub-standfirst">{{ joined(area.standfirst) }}</p>
+        </div>
+        <span class="pub-bignum">{{ area.number }}</span>
+      </div>
+      {% if area.themed %}
+      {% if area.firstGroup %}{{ groupOfIdeas(area.firstGroup) }}{% endif %}
+      {% else %}
+      <div class="pub-grid pub-group">
+        {% for card in area.cards %}
+        {% call block(card.number, 'evidence') %}
+        <h4>{{ card.title }}</h4>
+        <p>{{ card.note }}</p>
+        {% endcall %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% if area.laterGroups.length %}
+    <section class="pub-page pub-area is-wash">
+      <div class="pub-cont-head">
+        <p class="pub-eyebrow">{{ area.continuedEyebrow }}</p>
+      </div>
+      {% for group in area.laterGroups %}{{ groupOfIdeas(group) }}{% endfor %}
+    </section>
+    {% endif %}
+    {% for experiment in area.experiments %}{{ experimentSheets(experiment) }}{% endfor %}
+  </div>
+  {% endfor %}
+
+  <section class="pub-page pub-back" data-pack-only{% if chosen %} hidden{% endif %}>
+    <p class="pub-eyebrow">{{ text.backCoverEyebrow }}</p>
+    <h2>{{ text.backCoverHeading }}</h2>
+    <p>{{ text.backCoverBody }}</p>
+  </section>
+</div>
+{% endblock %}

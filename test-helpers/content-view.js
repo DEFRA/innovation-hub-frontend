@@ -618,6 +618,113 @@ export function madeUpExperimentView(
   })
 }
 
+const publicationText = {
+  metaTitle: 'Made-up publication',
+  metaDescription: 'Made-up metaDescription',
+  toolbarLabel: 'Made-up toolbarLabel',
+  backToPackLink: 'Made-up backToPackLink',
+  scopeLabel: 'Made-up scopeLabel',
+  scopeHeading: 'Made-up scopeHeading',
+  scopeWholePack: 'Made-up scopeWholePack',
+  scopeAreaButton: '{{areaNumber}} {{areaName}}',
+  pageCount: '{{experimentCount}} made-up pages',
+  printButton: 'Made-up printButton',
+  monthNames: [
+    'Made-up January',
+    'Made-up February',
+    'Made-up March',
+    'Made-up April',
+    'Made-up May',
+    'Made-up June',
+    'Made-up July',
+    'Made-up August',
+    'Made-up September',
+    'Made-up October',
+    'Made-up November',
+    'Made-up December'
+  ],
+  coverEyebrow: 'Made-up pack / {{monthName}} {{year}}',
+  coverNote:
+    '{{areaCount}} made-up areas and {{experimentCount}} made-up experiments.',
+  introEyebrow: 'Made-up introEyebrow',
+  introHeading: 'Made-up introHeading',
+  areaContinuedEyebrow: '{{areaName}} / made-up continued',
+  newIdeaNumber: 'Made-up new',
+  comingSoonText: 'Made-up comingSoonText',
+  experimentEyebrow: 'Made-up experiment {{experimentNumber}}',
+  experimentContinuedEyebrow:
+    'Made-up experiment {{experimentNumber}} / continued',
+  wildCardStamp: 'Made-up wildCardStamp',
+  illustrationTitle: 'A made-up drawing of {{experimentTitle}}',
+  runAloneLabel: 'Made-up runAloneLabel',
+  standaloneText: 'Made-up standaloneText',
+  notStandaloneText: 'Made-up notStandaloneText',
+  priorityOutcomesLabel: 'Made-up priorityOutcomesLabel',
+  ideaHeading: 'Made-up ideaHeading',
+  hypothesisHeading: 'Made-up hypothesisHeading',
+  problemHeading: 'Made-up problemHeading',
+  evidenceHeading: 'Made-up evidenceHeading',
+  evidenceGapLabel: 'Made-up evidenceGapLabel',
+  benefitsHeading: 'Made-up benefitsHeading',
+  whereLabel: 'Made-up whereLabel',
+  whoLabel: 'Made-up whoLabel',
+  whatLabel: 'Made-up whatLabel',
+  whyLabel: 'Made-up whyLabel',
+  statsContextNote: 'Made-up statsContextNote',
+  howItCouldWorkHeading: 'Made-up howItCouldWorkHeading',
+  aiOpportunityHeading: 'Made-up aiOpportunityHeading',
+  exampleHeading: 'Made-up exampleHeading',
+  exampleDomainFarming: 'Made-up exampleDomainFarming',
+  exampleDomainWaste: 'Made-up exampleDomainWaste',
+  exampleDomainTrade: 'Made-up exampleDomainTrade',
+  exampleOutcomeLabel: 'Made-up exampleOutcomeLabel',
+  smallestHeading: 'Made-up smallestHeading',
+  makeOrBreakHeading: 'Made-up makeOrBreakHeading',
+  whyFirstLabel: 'Made-up whyFirstLabel',
+  stopIfLabel: 'Made-up stopIfLabel',
+  ordinalWords: ['one', 'two', 'three'],
+  phaseLine: 'Made-up phase {{ordinal}}: {{heading}}. {{body}}',
+  missionLine: 'Made-up mission {{ordinal}}: {{heading}}. {{body}}',
+  partLine: '{{heading}}, made up. {{body}}',
+  stillToLearnHeading: 'Made-up stillToLearnHeading',
+  cautionHeading: 'Made-up cautionHeading',
+  connectionsHeading: 'Made-up connectionsHeading',
+  connectionNewLabel: 'MADE-UP NEW',
+  whereItFitsHeading: 'Made-up whereItFitsHeading',
+  whereItFitsStandalone: 'Made-up whereItFitsStandalone',
+  whereItFitsNotStandalone: 'Made-up whereItFitsNotStandalone',
+  backCoverEyebrow: 'Made-up backCoverEyebrow',
+  backCoverHeading: 'Made-up backCoverHeading',
+  backCoverBody: 'Made-up backCoverBody'
+}
+
+/**
+ * The publication's content, with the shared parts: the experiments it prints and what their
+ * sheets read.
+ */
+export function madeUpPublicationView({
+  experiments = [],
+  text = {},
+  kinds = {}
+} = {}) {
+  return madeUpView({
+    items: {
+      'page/publication': madeUpItem('page', 'publication', {
+        text: { ...publicationText, ...text }
+      }),
+      ...diagramItems
+    },
+    kinds: {
+      experiment: experiments,
+      originalExperiment: [],
+      makeOrBreak: [],
+      priorityOutcomeMap: [],
+      priorityOutcome: [],
+      ...kinds
+    }
+  })
+}
+
 /** A made-up original idea, as the assessment pages list it, with its illustration's address. */
 export const madeUpOriginal = (id, data = {}) =>
   madeUpItem(

@@ -43,7 +43,7 @@ const exploreParts = [
 ]
 
 /** An item of a kind keyed by idea number, such as make-or-break, if the idea has one. */
-const byIdea = (items, id) => items.find(({ key }) => key === String(id))
+export const byIdea = (items, id) => items.find(({ key }) => key === String(id))
 
 /**
  * An idea elsewhere in the pack: linked when it has a page, and new when it has no number yet.
@@ -61,7 +61,7 @@ function connection({ idea, title }, experiments, text) {
 }
 
 /** The priority outcomes an idea contributes to, strongest first, each with what it means. */
-function priorityOutcomes(id, content) {
+export function priorityOutcomes(id, content) {
   const map = byIdea(content.kinds.priorityOutcomeMap, id)
   if (!map) return []
   const outcomes = new Map(
