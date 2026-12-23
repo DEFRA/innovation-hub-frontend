@@ -92,6 +92,10 @@ describe.each([
     expect(body.indexOf('site-footer')).toBeGreaterThan(body.indexOf('</main>'))
   })
 
+  test('starts the tooltip dismissal on every page', () => {
+    expect($('body').attr('data-module')).toBe('dismiss-tooltips')
+  })
+
   test('has no inline styles or scripts', () => {
     expect($('[style]')).toHaveLength(0)
     expect($('style')).toHaveLength(0)

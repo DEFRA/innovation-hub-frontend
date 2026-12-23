@@ -1,0 +1,11 @@
+{#
+  The floating "back to top" button. It stays hidden, and out of the tab order, until the
+  back-to-top script shows it once the reader is down the page.
+
+  params.label  the button's accessible name, from the layout item
+#}
+{% macro appBackToTop(params) %}
+<button type="button" class="back-to-top" aria-label="{{ params.label }}" tabindex="-1" aria-hidden="true" data-module="back-to-top">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"></path></svg>
+</button>
+{% endmacro %}
