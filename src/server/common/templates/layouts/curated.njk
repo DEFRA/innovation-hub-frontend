@@ -4,6 +4,7 @@
 
   pageClass  classes added to the page's curated-pack wrapper
   mainClass  classes for main
+  mainModule the module that runs on the page's main content, if any, such as scroll-memory
   current    the area key, 'stories' or 'investment', to mark in the header
   hideOnScroll  slide the header away while reading down the page
 #}
@@ -13,7 +14,7 @@
 {% block page %}
 <div class="curated-pack{% if pageClass %} {{ pageClass }}{% endif %}">
   {{ appCuratedHeader({ site: site, current: current, hideOnScroll: hideOnScroll }) }}
-  <main id="main-content" tabindex="-1"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
+  <main id="main-content" tabindex="-1"{% if mainClass %} class="{{ mainClass }}"{% endif %}{% if mainModule %} data-module="{{ mainModule }}"{% endif %}>
     {% block content %}{% endblock %}
   </main>
 </div>
