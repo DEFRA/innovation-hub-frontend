@@ -120,7 +120,7 @@ const neighbour = (item) => item && { slug: item.key, title: item.data.title }
  * An experiment's page, from content read with `withSite(experimentQuery(slug))`. Its sections and
  * their headings follow the experiment's own fields (research R4).
  */
-export function experimentView(content, { now = new Date() } = {}) {
+export function experimentView(content) {
   const site = siteContext(content)
   const { key, data, media } = content.page
   const text = content.items['page/experiment-page'].data.text
@@ -155,7 +155,10 @@ export function experimentView(content, { now = new Date() } = {}) {
     // What the experiment's prose needs: its placeholders, its media, the words for videos and the
     // diagrams' words
     prose: {
-      values: { currentYear: now.getFullYear() },
+      // The copy's year is the content's, not today's (research R9)
+      values: {
+        currentYear: new Date(content.version.contentDate).getUTCFullYear()
+      },
       media,
       diagrams: diagramsOf(content),
       video: {

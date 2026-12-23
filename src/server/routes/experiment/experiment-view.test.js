@@ -36,9 +36,7 @@ describe('#experimentQuery', () => {
 
 describe('#experimentView', () => {
   const view = (page, options) =>
-    experimentView(madeUpExperimentView(page, options), {
-      now: new Date('2026-12-23T00:00:00Z')
-    })
+    experimentView(madeUpExperimentView(page, options))
 
   test('gives the hero, the page’s title and description, and the area’s colour', () => {
     const page = experiment(4, 'made-up-sequence', {
@@ -68,6 +66,20 @@ describe('#experimentView', () => {
       }
     })
     expect(result.prose.values).toEqual({ currentYear: 2026 })
+  })
+
+  test('fills the copy’s year from the content’s date, not the clock', () => {
+    vi.useFakeTimers({ now: new Date('2031-06-01T00:00:00Z') })
+    try {
+      const content = madeUpExperimentView(experiment(4, 'made-up-sequence'))
+      content.version.contentDate = '2025-12-31T23:00:00.000Z'
+
+      expect(experimentView(content).prose.values).toEqual({
+        currentYear: 2025
+      })
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   test('adds a class for each of the experiment’s looks, and marks a wild card', () => {
