@@ -50,6 +50,23 @@
   display: none;
 }
 
+// The delivery passport's slides one after another, without the controls that move between them
+.dp-slide {
+  grid-area: auto;
+}
+
+.dp-slide[hidden] {
+  visibility: visible;
+}
+
+.dp-slide + .dp-slide {
+  margin-top: var(--space-xl);
+}
+
+.dp-carousel-controls {
+  display: none;
+}
+
 // A silent loop's button needs a script; the video's own controls play it instead
 .example-video-toggle {
   display: none;

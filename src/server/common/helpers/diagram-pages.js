@@ -4,6 +4,7 @@
  */
 export const diagramPages = [
   'diagram-assembly-line',
+  'diagram-delivery-passport',
   'diagram-evidence-stack',
   'diagram-inquiry-stack',
   'diagram-know-before-team',

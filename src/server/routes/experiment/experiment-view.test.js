@@ -13,6 +13,7 @@ describe('#experimentQuery', () => {
       items: [
         'page/experiment-page',
         'page/diagram-assembly-line',
+        'page/diagram-delivery-passport',
         'page/diagram-evidence-stack',
         'page/diagram-inquiry-stack',
         'page/diagram-know-before-team',

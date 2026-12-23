@@ -13,6 +13,7 @@
 {% from "example-video/macro.njk" import appExampleVideo, appNarratedVideo %}
 {% from "illustration/macro.njk" import appIllustration %}
 {% from "diagrams/macro.njk" import appDiagram %}
+{% from "delivery-passport/macro.njk" import appDeliveryPassport %}
 
 {#- Example prose: quoted lines in spans, as today's example narratives -#}
 {% macro exampleProse(blocks, media, prose) -%}
@@ -74,7 +75,7 @@
     {% if c.drawing %}{{ appDiagram({ name: c.drawing, pages: prose.diagrams }) }}{% endif %}
     {% for diagram in c.flows %}{{ flow(diagram, c.flows.length > 1) }}{% endfor %}
     {% if video.placement == 'under-drawing' or video.placement == 'above-scene' %}{{ exampleVideo(video, text, prose) }}{% endif %}
-    {% if c.screens %}{{ fail('No screens are called ' + c.screens) }}{% endif %}
+    {% if c.screens == 'delivery-passport' %}{{ appDeliveryPassport(prose.diagrams['diagram-delivery-passport']) }}{% elif c.screens %}{{ fail('No screens are called ' + c.screens) }}{% endif %}
     {% if c.tabs and c.tabsAfterDrawing %}{{ tabList(c.tabs, text.perspectiveTabsLabel, 'is-after-diagram') }}{% endif %}
     {% for scene in c.scenes %}
     <div id="{{ scene.panelId }}" class="example-scene"{% if scene.tabId %} role="tabpanel" aria-labelledby="{{ scene.tabId }}"{% if not scene.selected %} hidden{% endif %}{% endif %}>

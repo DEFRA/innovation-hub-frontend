@@ -167,6 +167,14 @@ describe('#application stylesheet build', () => {
     expect(rules('.flip-turn')).toEqual(['display:none'])
   })
 
+  test('the noscript sheet shows every delivery passport slide, without the controls', () => {
+    const rules = (selector) => rulesFor(pageSheets.noscript, selector)
+
+    expect(rules('.dp-slide')).toEqual(['grid-area:auto'])
+    expect(rules('.dp-slide[hidden]')).toEqual(['visibility:visible'])
+    expect(rules('.dp-carousel-controls')).toEqual(['display:none'])
+  })
+
   test('has a rule for every class the style tokens can name', () => {
     const missing = allTokenClasses().filter(
       (name) => !new RegExp(`\\.${name}\\{`).test(css)
