@@ -58,7 +58,8 @@ const siteItems = {
         navLabel: 'Made-up areas',
         navStoriesLinkText: 'Made-up stories',
         navInvestmentLinkText: 'How it was made up',
-        footerText: 'A made-up footer'
+        footerText: 'A made-up footer',
+        backLinkText: '← Made-up back'
       },
       media: { favicon: 'media/images/icon.svg' }
     },
@@ -90,7 +91,15 @@ const siteItems = {
       ],
       note: 'A made-up note.',
       voices: ['made-up-voice']
-    }
+    },
+    merged: [
+      {
+        idea: 11,
+        title: 'A made-up merged idea',
+        into: 1,
+        why: 'It was made up twice.'
+      }
+    ]
   })
 }
 

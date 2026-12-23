@@ -4,3 +4,10 @@
     flex-grow: $count;
   }
 }
+
+// A row of equal columns, in whole counts: steps-3 lays a row out in three
+@for $count from 1 through 6 {
+  .steps-#{$count} {
+    --steps: #{$count};
+  }
+}

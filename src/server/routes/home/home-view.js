@@ -1,3 +1,4 @@
+import { liveIdeas } from '#/server/common/helpers/ideas.js'
 import { siteContext } from '#/server/common/helpers/site.js'
 
 /** What the home page reads, with the shared parts (spec 003 research R2). */
@@ -32,18 +33,6 @@ function areaCount(area, experiments) {
     count,
     countText: `areaCardCount${unit}${count === 1 ? ending.one : ending.many}`
   }
-}
-
-/** Every idea live in the pack: each experiment, and each numbered entry of an area's groups. */
-function liveIdeaCount(areas, experiments) {
-  return new Set([
-    ...experiments.map((experiment) => experiment.data.id),
-    ...areas.flatMap((area) =>
-      (area.data.groups ?? []).flatMap((group) =>
-        group.entries.map((entry) => entry.idea).filter(Number.isInteger)
-      )
-    )
-  ]).size
 }
 
 /** The home page's context, from content read with `withSite(homeQuery)`. */
@@ -82,7 +71,7 @@ export function homeView(content) {
     faces: people
       .filter((person) => !landing.voices.includes(person.key))
       .map(portrait),
-    ideaCount: liveIdeaCount(areas, experiments),
+    ideaCount: liveIdeas(areas, experiments).length,
     // The first suggested starts, numbered and coloured as on the scoring chart
     starts: firstTier.items.map(({ scored: key }) => {
       const item = find(scoredByKey, key, 'scored item')

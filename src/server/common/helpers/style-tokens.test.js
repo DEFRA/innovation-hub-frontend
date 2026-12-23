@@ -3,13 +3,15 @@ import {
   branchClass,
   growClass,
   matrixClasses,
+  stepsClass,
   toneClass
 } from './style-tokens.js'
 
 describe('#styleTokens', () => {
-  test('names a colour, a share, a matrix point and a branch', () => {
+  test('names a colour, a share, a row of columns, a matrix point and a branch', () => {
     expect(toneClass('lavender')).toBe('tone-lavender')
     expect(growClass(12)).toBe('grow-12')
+    expect(stepsClass(3)).toBe('steps-3')
     expect(
       matrixClasses({ deliverability: 3, impact: 8.5, offset: -1.5 })
     ).toBe('matrix-deliverability-3 matrix-impact-8-5 matrix-offset-minus-1-5')
@@ -24,6 +26,7 @@ describe('#styleTokens', () => {
     ['a share of 0', () => growClass(0)],
     ['a share over 40', () => growClass(41)],
     ['a share that is not whole', () => growClass(2.5)],
+    ['seven columns', () => stepsClass(7)],
     [
       'an impact under 3',
       () => matrixClasses({ deliverability: 1, impact: 2 })
@@ -51,6 +54,6 @@ describe('#styleTokens', () => {
     const classes = allTokenClasses()
 
     expect(new Set(classes).size).toBe(classes.length)
-    expect(classes).toHaveLength(10 + 40 + 5 + 13 + 15 + 36)
+    expect(classes).toHaveLength(10 + 40 + 6 + 5 + 13 + 15 + 36)
   })
 })

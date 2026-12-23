@@ -21,6 +21,7 @@ export const tones = [
 
 export const scales = {
   grow: { min: 1, max: 40 },
+  steps: { min: 1, max: 6 },
   deliverability: { min: 1, max: 3 },
   impact: { min: 3, max: 9 },
   offset: { min: -3.5, max: 3.5 },
@@ -61,6 +62,12 @@ export function growClass(count) {
   return `grow-${count}`
 }
 
+/** A row of equal columns: steps-3 lays it out in three. */
+export function stepsClass(count) {
+  check('A number of columns', count, scales.steps)
+  return `steps-${count}`
+}
+
 /** Where a counter sits on the impact matrix, and how far it fans out from others on its point. */
 export function matrixClasses({ deliverability, impact, offset = 0 }) {
   check('Deliverability', deliverability, scales.deliverability, 0.5)
@@ -90,6 +97,7 @@ export function allTokenClasses() {
   return [
     ...tones.map(toneClass),
     ...counts(scales.grow).map(growClass),
+    ...counts(scales.steps).map(stepsClass),
     ...halves(scales.deliverability).map(
       (value) => `matrix-deliverability-${halfName(value)}`
     ),
