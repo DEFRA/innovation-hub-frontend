@@ -10,6 +10,8 @@ import { filters } from './components/filters.js'
 import { flipCard } from './components/flip-card.js'
 import { scrollMemory } from './components/scroll-memory.js'
 import { siteHeader } from './components/site-header.js'
+import { storyBack } from './components/story-back.js'
+import { storyPartScroll } from './components/story-part-scroll.js'
 import { tabs } from './components/tabs.js'
 import { workshop } from './components/workshop.js'
 
@@ -25,6 +27,8 @@ const modules = {
   'flip-card': flipCard,
   'scroll-memory': scrollMemory,
   'site-header': siteHeader,
+  'story-back': storyBack,
+  'story-part-scroll': storyPartScroll,
   tabs,
   workshop
 }
