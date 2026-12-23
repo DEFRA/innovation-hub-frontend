@@ -4,6 +4,7 @@ import { backLink } from './components/back-link.js'
 import { backToTop } from './components/back-to-top.js'
 import { conceptVideo } from './components/concept-video.js'
 import { dismissTooltips } from './components/dismiss-tooltips.js'
+import { exampleVideo } from './components/example-video.js'
 import { siteHeader } from './components/site-header.js'
 
 // Each module by the name pages give it in data-module
@@ -12,6 +13,7 @@ const modules = {
   'back-to-top': backToTop,
   'concept-video': conceptVideo,
   'dismiss-tooltips': dismissTooltips,
+  'example-video': exampleVideo,
   'site-header': siteHeader
 }
 
