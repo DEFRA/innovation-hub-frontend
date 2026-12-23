@@ -8,6 +8,7 @@ import { dismissTooltips } from './components/dismiss-tooltips.js'
 import { exampleVideo } from './components/example-video.js'
 import { filters } from './components/filters.js'
 import { flipCard } from './components/flip-card.js'
+import { scrollMemory } from './components/scroll-memory.js'
 import { siteHeader } from './components/site-header.js'
 import { tabs } from './components/tabs.js'
 import { workshop } from './components/workshop.js'
@@ -22,6 +23,7 @@ const modules = {
   'example-video': exampleVideo,
   filters,
   'flip-card': flipCard,
+  'scroll-memory': scrollMemory,
   'site-header': siteHeader,
   tabs,
   workshop

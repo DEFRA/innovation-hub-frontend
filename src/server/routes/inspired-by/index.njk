@@ -1,0 +1,164 @@
+{#
+  The stories: why the people matter, the map of who inspired what, and a lane for each area with
+  the people behind it and its ideas. The scroll-memory module keeps the reader's place, so a story
+  page's way back returns them to it.
+#}
+{% extends "layouts/curated.njk" %}
+{% from "back-link/macro.njk" import appBackLink %}
+{% from "back-to-top/macro.njk" import appBackToTop %}
+
+{% macro highlighted(parts) %}
+{%- for part in parts %}{% if part.mark %}<mark>{{ part.text }}</mark>{% else %}{{ part.text }}{% endif %}{% endfor -%}
+{% endmacro %}
+
+{% block content %}
+{{ appBackToTop({ label: text.backToTopLabel }) }}
+<section class="inspo-hero" aria-labelledby="inspo-title">
+  <div class="area-hero-crumbs">
+    {{ appBackLink({ href: '/', text: text.backLinkText }) }}
+  </div>
+  <div class="inspo-hero-copy">
+    <p class="eyebrow">{{ text.heroEyebrow }}</p>
+    <h1 id="inspo-title">{{ highlighted(heroTitle) }}</h1>
+    <p class="inspo-hero-standfirst">{{ text.heroStandfirst }}</p>
+  </div>
+</section>
+<section class="inspo-why" aria-labelledby="inspo-why-title">
+  <div class="inspo-why-intro">
+    <p class="eyebrow">{{ text.whyEyebrow }}</p>
+    <h2 id="inspo-why-title">{{ text.whyHeading }}</h2>
+    <p>{{ highlighted(whyBody) }}</p>
+  </div>
+  <ol class="inspo-vision">
+    {% for item in outcomes %}
+    <li>
+      <span class="inspo-vision-number">{{ loop.index | ideaNumber }}</span>
+      <p class="inspo-vision-outcome">{{ item.outcome }}</p>
+      <ul class="inspo-vision-people" aria-label="{{ text.visionPeopleLabel }}">
+        {%- for person in item.people %}<li><img src="{{ person.portrait }}" alt="{{ person.name }}" width="312" height="312"></li>{% endfor -%}
+      </ul>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="inspo-map-section" aria-labelledby="inspo-map-title">
+  <div class="inspo-section-heading">
+    <p class="eyebrow">{{ text.mapEyebrow }}</p>
+    <h2 id="inspo-map-title">{{ text.mapHeading }}</h2>
+  </div>
+  <p class="inspo-map-hint">{{ text.mapHint }}</p>
+  <div class="inspo-map-scroll">
+    <svg class="inspo-map" viewBox="{{ map.viewBox }}" role="group" aria-labelledby="inspo-map-svg-title">
+      <title id="inspo-map-svg-title">{{ text.mapTitle }}</title>
+      <defs>
+        <marker id="inspo-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="inspo-arrowhead"></path>
+        </marker>
+        {% for person in map.people %}
+        <clipPath id="inspo-clip-{{ person.key }}">
+          <circle cx="{{ person.x }}" cy="{{ person.y }}" r="{{ person.clipR }}"></circle>
+        </clipPath>
+        {% endfor %}
+      </defs>
+      {% for branch in map.branches %}
+      <g class="inspo-map-branch">
+        <path class="inspo-thread-ink is-branch" d="{{ branch.d }}" marker-end="url(#inspo-arrow)"></path>
+        <text x="{{ branch.captionX }}" y="{{ branch.captionY }}" text-anchor="middle" class="inspo-map-caption">{{ text.mapBranchCaption }}</text>
+      </g>
+      {% endfor %}
+      {% for area in map.areas %}
+      <a href="#lane-{{ area.key }}" class="inspo-map-area" aria-label="{{ area.linkLabel }}">
+        <rect class="inspo-map-shadow" x="{{ area.shadow.x }}" y="{{ area.shadow.y }}" width="{{ area.width }}" height="{{ area.height }}" rx="8"></rect>
+        <rect class="inspo-map-box {{ area.toneClass }}{% if area.isBranch %} is-branch{% endif %}" x="{{ area.x }}" y="{{ area.y }}" width="{{ area.width }}" height="{{ area.height }}" rx="8"></rect>
+        <rect class="inspo-map-focus" x="{{ area.focus.x }}" y="{{ area.focus.y }}" width="{{ area.focus.width }}" height="{{ area.focus.height }}" rx="12"></rect>
+        <text x="{{ area.label.x }}" y="{{ area.label.y }}" class="inspo-map-label">{{ area.label.text }}</text>
+        {% for line in area.lines %}
+        <text x="{{ line.x }}" y="{{ line.y }}" class="inspo-map-area-name">{{ line.text }}</text>
+        {% endfor %}
+      </a>
+      {% endfor %}
+      {% for person in map.people %}
+      <a href="{{ person.href }}" class="inspo-map-person" aria-label="{{ person.linkLabel }}">
+        {% for thread in person.threads %}
+        <g class="inspo-thread is-{{ thread.link }}">
+          {% if thread.link == 'inspired' %}<path class="inspo-thread-stitch" d="{{ thread.d }}"></path>{% endif %}
+          <path class="inspo-thread-ink" d="{{ thread.d }}" marker-end="url(#inspo-arrow)"></path>
+        </g>
+        {% endfor %}
+        <circle class="inspo-map-shadow" cx="{{ person.shadow.x }}" cy="{{ person.shadow.y }}" r="{{ person.r }}"></circle>
+        <circle class="inspo-map-face" cx="{{ person.x }}" cy="{{ person.y }}" r="{{ person.r }}"></circle>
+        <image href="{{ person.portrait }}" x="{{ person.image.x }}" y="{{ person.image.y }}" width="{{ person.image.size }}" height="{{ person.image.size }}" clip-path="url(#inspo-clip-{{ person.key }})" preserveAspectRatio="xMidYMid slice"></image>
+        <circle class="inspo-map-ring" cx="{{ person.x }}" cy="{{ person.y }}" r="{{ person.r }}"></circle>
+        <circle class="inspo-map-focus" cx="{{ person.x }}" cy="{{ person.y }}" r="{{ person.focusR }}"></circle>
+        {% for line in person.lines %}
+        <text x="{{ line.x }}" y="{{ line.y }}" text-anchor="middle" class="inspo-map-name">{{ line.text }}</text>
+        {% endfor %}
+      </a>
+      {% endfor %}
+    </svg>
+  </div>
+  <ul class="inspo-legend" aria-label="{{ text.legendLabel }}">
+    <li><span class="inspo-key is-inspired" aria-hidden="true"></span>{{ text.legendInspired }}</li>
+    <li><span class="inspo-key is-tied" aria-hidden="true"></span>{{ text.legendTied }}</li>
+    <li><span class="inspo-key is-branch" aria-hidden="true"></span>{{ text.legendBranch }}</li>
+  </ul>
+</section>
+<section class="inspo-lanes" aria-labelledby="inspo-lanes-title">
+  <div class="inspo-section-heading">
+    <p class="eyebrow">{{ text.lanesEyebrow }}</p>
+    <h2 id="inspo-lanes-title">{{ text.lanesHeading }}</h2>
+  </div>
+  {% for lane in lanes %}
+  <article id="lane-{{ lane.key }}" class="inspo-lane {{ lane.washClass }}{% if lane.isBranch %} is-branch{% endif %}" aria-labelledby="lane-title-{{ lane.key }}">
+    {% if lane.isBranch %}
+    <p class="inspo-branch-note"><span aria-hidden="true">↳</span> {{ text.laneBranchNote }}</p>
+    {% endif %}
+    <ul class="inspo-people" aria-label="{{ lane.peopleLabel }}">
+      {% for person in lane.people %}
+      <li id="person-{{ person.key }}" class="inspo-person{% if person.isTied %} is-tied{% endif %}">
+        <img class="inspo-portrait" src="{{ person.portrait }}" alt="" width="312" height="312">
+        <div class="inspo-person-copy">
+          <p class="inspo-person-role"><span>{{ text.personTiedLabel if person.isTied else text.personInspiredLabel }}</span> {{ person.role }}</p>
+          {#- h3: the people come before their area's h3, so h4 would skip a level -#}
+          <h3 class="inspo-person-name">
+            {%- if person.href %}<a href="{{ person.href }}">{{ person.name }}&nbsp;<b aria-hidden="true">↗</b></a>{% else %}{{ person.name }}{% endif -%}
+          </h3>
+          {% if person.question %}<blockquote class="inspo-bubble"><p>“{{ person.question }}”</p></blockquote>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="inspo-connector" aria-hidden="true">
+      <span>{{ text.laneConnectorBranch if lane.isBranch else text.laneConnectorInspired }}</span>
+      <i></i>
+    </div>
+    <div class="inspo-area">
+      <p class="inspo-area-eyebrow">
+        {%- if lane.isBranch -%}
+        <span>{{ text.laneWildCardEyebrow }}</span> {{ text.laneWildCardTheme }}
+        {%- else -%}
+        <span>{{ text.laneAreaEyebrow | fillPlaceholders({ areaNumber: lane.number }) }}</span> {{ lane.theme }}
+        {%- endif -%}
+      </p>
+      <h3 id="lane-title-{{ lane.key }}">
+        {%- if lane.href %}<a href="{{ lane.href }}">{{ lane.name }}</a>{% else %}{{ lane.name }}{% endif -%}
+      </h3>
+      <div class="inspo-spark">
+        <p><mark>{{ lane.spark }}</mark></p>
+      </div>
+      <p class="inspo-experiments-label">{{ lane.experimentsLabel }}</p>
+      <ul class="inspo-experiments">
+        {% for idea in lane.ideas %}
+        <li>
+          <a href="{{ idea.href }}"><span class="inspo-experiment-number">{{ idea.id | ideaNumber }}</span><span class="inspo-experiment-title">{{ idea.title }}</span><b aria-hidden="true">↗</b></a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+<footer class="inspo-foot">
+  <a class="inspo-back-link" href="/"><b aria-hidden="true">←</b> {{ text.backToPackLink }}</a>
+</footer>
+{% endblock %}
