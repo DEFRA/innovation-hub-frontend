@@ -1,0 +1,38 @@
+{#
+  A card's preview: the experiment page, under a banner that says it is not published, with a
+  placeholder for each part the editor adds at review. Each block shows the experiment page's own
+  part once it is there, without super(), which Nunjucks would render even when it is not.
+#}
+{% extends "experiment/index.njk" %}
+{% from "illustration/macro.njk" import appIllustration %}
+
+{% block banner %}
+<div class="preview-banner" role="region" aria-labelledby="preview-banner-title" data-testid="preview-banner">
+  <p id="preview-banner-title"><strong>Preview: not published</strong></p>
+  <p>This is how the card’s page will look to readers. Its number, its place in the pack and its illustration are chosen by an editor at review.</p>
+</div>
+{% endblock %}
+
+{#- Until it has its drawing, a placeholder in its place, without the faded number behind it -#}
+{% block mark %}
+<div class="curated-detail-mark">
+  {% if experiment.illustration.src %}
+  <span aria-hidden="true">{{ experiment.number }}</span>
+  {{ appIllustration(experiment.illustration) }}
+  {% else %}
+  <div class="preview-placeholder preview-placeholder--illustration" data-testid="illustration-placeholder">
+    <p>Illustration chosen at review</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block pager %}
+{% if area %}
+{% include "experiment/pager.njk" %}
+{% else %}
+<div class="preview-placeholder preview-placeholder--place" data-testid="place-placeholder">
+  <p>Its place in the pack is chosen at review, with the cards either side of it.</p>
+</div>
+{% endif %}
+{% endblock %}

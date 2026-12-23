@@ -125,16 +125,23 @@ export function experimentView(content) {
   const { key, data, media } = content.page
   const text = content.items['page/experiment-page'].data.text
   const area = content.kinds.area.find(({ key }) => key === data.area)
-  if (!area) {
+  // A card's preview may not be placed yet: it has no area, and no number, until review
+  const unplaced = content.preview && data.area === null
+  if (!area && !unplaced) {
     throw new Error(`Experiment ${key} belongs to a missing area: ${data.area}`)
   }
 
   const experiments = content.kinds.experiment
-  const siblings = experiments.filter((item) => item.data.area === data.area)
+  const siblings = area
+    ? experiments.filter((item) => item.data.area === data.area)
+    : []
   const index = siblings.findIndex((item) => item.key === key)
   const headings = data.headings ?? {}
   const heading = (name, fallback) => headings[name] ?? text[fallback]
-  const number = ideaNumber(data.id)
+  const number =
+    data.id === null && content.preview
+      ? text.newIdeaLabel
+      : ideaNumber(data.id)
   const values = { experimentTitle: data.title, experimentNumber: number }
   const makeOrBreak = byIdea(content.kinds.makeOrBreak, data.id)
   const { connectedIdeas } = data
@@ -145,10 +152,10 @@ export function experimentView(content) {
       title: fillPlaceholders(text.metaTitle, values),
       description: plainText(data.theIdea)
     },
-    current: area.key,
+    current: area?.key,
     pageClass: [
       'curated-detail',
-      `colour-wash-${area.data.colour}`,
+      ...(area ? [`colour-wash-${area.data.colour}`] : []),
       ...(data.looks ?? []).map((look) => `look-${look}`)
     ].join(' '),
     text,
@@ -170,7 +177,11 @@ export function experimentView(content) {
         experimentTitle: data.title
       }
     },
-    area: { key: area.key, name: area.data.name, colour: area.data.colour },
+    area: area && {
+      key: area.key,
+      name: area.data.name,
+      colour: area.data.colour
+    },
     experiment: {
       number,
       title: data.title,

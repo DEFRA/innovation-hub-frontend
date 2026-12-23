@@ -3,6 +3,7 @@ import inert from '@hapi/inert'
 import { home } from '../routes/home/index.js'
 import { area } from '../routes/area/index.js'
 import { experiment } from '../routes/experiment/index.js'
+import { preview } from '../routes/preview/index.js'
 import { assess } from '../routes/assess/index.js'
 import { assessMissions } from '../routes/assess-missions/index.js'
 import { assessTeams } from '../routes/assess-teams/index.js'
@@ -41,6 +42,7 @@ export const router = {
         home,
         area,
         experiment,
+        preview,
         assess,
         assessMissions,
         assessTeams,

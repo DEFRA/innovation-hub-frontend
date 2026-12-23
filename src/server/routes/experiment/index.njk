@@ -34,7 +34,8 @@
 
 {% block content %}
 {%- set e = experiment -%}
-<section class="curated-detail-hero colour-{{ area.colour }}">
+{% block banner %}{% endblock %}
+<section class="curated-detail-hero{% if area %} colour-{{ area.colour }}{% endif %}">
   <div class="detail-crumbs">
     {{ appBackLink({ href: '/', text: text.backLinkText }) }}
   </div>
@@ -45,10 +46,12 @@
       <h1>{{ e.title }}</h1>
       <p class="curated-role-note">{{ e.roleNote }}</p>
     </div>
+    {% block mark %}
     <div class="curated-detail-mark">
       <span aria-hidden="true">{{ e.number }}</span>
       {{ appIllustration(e.illustration) }}
     </div>
+    {% endblock %}
   </div>
 </section>
 
@@ -257,16 +260,5 @@
   {% endif %}
 </div>
 
-<footer class="curated-detail-pager">
-  {% if previous %}
-  <a href="/experiment/{{ previous.slug }}"><span>{{ text.pagerPreviousLabel }}</span><b>{{ text.pagerPreviousLink | fillPlaceholders({ previousTitle: previous.title }) }}</b></a>
-  {% else %}
-  <a href="/area/{{ area.key }}"><span>{{ text.pagerReturnLabel }}</span><b>{{ text.pagerReturnFirstLink | fillPlaceholders({ areaName: area.name }) }}</b></a>
-  {% endif %}
-  {% if next %}
-  <a href="/experiment/{{ next.slug }}"><span>{{ text.pagerNextLabel }}</span><b>{{ text.pagerNextLink | fillPlaceholders({ nextTitle: next.title }) }}</b></a>
-  {% else %}
-  <a href="/area/{{ area.key }}"><span>{{ text.pagerReturnLabel }}</span><b>{{ text.pagerReturnLastLink | fillPlaceholders({ areaName: area.name }) }}</b></a>
-  {% endif %}
-</footer>
+{% block pager %}{% include "experiment/pager.njk" %}{% endblock %}
 {% endblock %}

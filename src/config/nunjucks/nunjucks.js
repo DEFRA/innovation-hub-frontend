@@ -12,7 +12,10 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export const nunjucksEnvironment = nunjucks.configure(
   [
     path.resolve(dirname, '../../server/common/templates'),
-    path.resolve(dirname, '../../server/common/components')
+    path.resolve(dirname, '../../server/common/components'),
+    // The pages' own templates, so one page can extend another's, as a card's preview extends the
+    // experiment page
+    path.resolve(dirname, '../../server/routes')
   ],
   {
     autoescape: true,

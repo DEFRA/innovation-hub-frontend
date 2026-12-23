@@ -12,19 +12,27 @@ import { isSafeRedirect } from '#/server/common/helpers/is-safe-redirect.js'
  * Answers the content, or `{ redirectTo }` when the address is an old one. A missing address is
  * not found; a named item the version lacks, or any other answer, is a bad gateway. Errors name
  * statuses and keys, never copy.
+ *
+ * `from` is the backend's view to read: a card's preview reads its own, in the same shape, and
+ * as what a person may not see is not there for them, `refusedIsNotFound` answers its refusal as
+ * not found. A page's own refusal is a fault, so stays a bad gateway.
  */
-export async function readContent(request, { path, items = [], kinds = [] }) {
+export async function readContent(
+  request,
+  { path, items = [], kinds = [] },
+  { from = '/content/view', refusedIsNotFound = false } = {}
+) {
   const query = new URLSearchParams()
   if (path !== undefined) query.append('path', path)
   for (const item of items) query.append('item', item)
   for (const kind of kinds) query.append('kind', kind)
 
   const { statusCode, payload } = await getBackendClient().get(
-    `/content/view?${query}`,
+    `${from}?${query}`,
     { userToken: request.auth.artifacts.accessToken }
   )
 
-  if (statusCode === 404) {
+  if (statusCode === 404 || (refusedIsNotFound && statusCode === 403)) {
     throw Boom.notFound()
   }
 

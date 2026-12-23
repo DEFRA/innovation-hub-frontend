@@ -1,0 +1,13 @@
+{#- The pager to the experiments either side in the area, or back to the area at either end -#}
+<footer class="curated-detail-pager">
+  {% if previous %}
+  <a href="/experiment/{{ previous.slug }}"><span>{{ text.pagerPreviousLabel }}</span><b>{{ text.pagerPreviousLink | fillPlaceholders({ previousTitle: previous.title }) }}</b></a>
+  {% else %}
+  <a href="/area/{{ area.key }}"><span>{{ text.pagerReturnLabel }}</span><b>{{ text.pagerReturnFirstLink | fillPlaceholders({ areaName: area.name }) }}</b></a>
+  {% endif %}
+  {% if next %}
+  <a href="/experiment/{{ next.slug }}"><span>{{ text.pagerNextLabel }}</span><b>{{ text.pagerNextLink | fillPlaceholders({ nextTitle: next.title }) }}</b></a>
+  {% else %}
+  <a href="/area/{{ area.key }}"><span>{{ text.pagerReturnLabel }}</span><b>{{ text.pagerReturnLastLink | fillPlaceholders({ areaName: area.name }) }}</b></a>
+  {% endif %}
+</footer>
