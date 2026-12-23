@@ -223,7 +223,8 @@ export function howWeGotHereView(content) {
       toneClass: toneClass(canvas.data.colour),
       scored: scored.filter((item) => item.canvas === canvas.key)
     })),
-    merged: pack.merged.map((merge) => ({
+    // The pack names its merged ideas only if it has any
+    merged: (pack.merged ?? []).map((merge) => ({
       ...merge,
       into: idea(merge.into)
     })),

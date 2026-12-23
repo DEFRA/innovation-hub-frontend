@@ -33,7 +33,7 @@ const text = {
   mapBranchCaption: 'made-up what if',
   mapAreaLabel: 'MADE-UP AREA {{areaNumber}}',
   mapWildCardLabel: 'MADE-UP WILD CARD',
-  mapAreaLinkLabel: '{{areaName}}: made-up link',
+  mapAreaLinkLabel: '{{areaLabel}} {{areaName}}: made-up link',
   mapPersonLinkLabel: '{{personName}}, {{personRole}}',
   legendLabel: 'Made-up key',
   legendInspired: 'Made-up inspired',
@@ -227,8 +227,11 @@ describe('/inspired-by', () => {
           .map((_i, a) => [[$(a).attr('href'), $(a).attr('aria-label')]])
           .get()
       ).toEqual([
-        ['#lane-made-up-sequence', 'Made-up sequence: made-up link'],
-        ['#lane-made-up-themes', 'A made-up wild card: made-up link']
+        [
+          '#lane-made-up-sequence',
+          'MADE-UP AREA 01 Made-up sequence: made-up link'
+        ],
+        ['#lane-made-up-themes', 'MADE-UP WILD CARD Wild: made-up link']
       ])
     })
 

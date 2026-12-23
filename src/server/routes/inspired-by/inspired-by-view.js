@@ -71,7 +71,6 @@ export function inspiredByView(content) {
           ? text.laneExperimentsLabelOne
           : text.laneExperimentsLabelMany,
       peopleLabel: fillPlaceholders(text.lanePeopleLabel, { areaName: name }),
-      mapLinkLabel: fillPlaceholders(text.mapAreaLinkLabel, { areaName: name }),
       people: lane.data.people.map(({ person: key, link }) => {
         const person = findPerson(key)
         return {
@@ -124,17 +123,20 @@ export function inspiredByView(content) {
       ...map,
       areas: map.areas.map((box, index) => {
         const lane = lanes[index]
+        const areaLabel = lane.branchFrom
+          ? text.mapWildCardLabel
+          : fillPlaceholders(text.mapAreaLabel, { areaNumber: lane.number })
         return {
           ...box,
           toneClass: lane.toneClass,
           isBranch: Boolean(lane.branchFrom),
-          linkLabel: lane.mapLinkLabel,
-          label: {
-            ...box.label,
-            text: lane.branchFrom
-              ? text.mapWildCardLabel
-              : fillPlaceholders(text.mapAreaLabel, { areaNumber: lane.number })
-          }
+          // The link's name holds the words the box shows, in order, so a reader can say what they
+          // see (WCAG 2.5.3)
+          linkLabel: fillPlaceholders(text.mapAreaLinkLabel, {
+            areaLabel,
+            areaName: box.lines.map((line) => line.text).join(' ')
+          }),
+          label: { ...box.label, text: areaLabel }
         }
       }),
       people: map.people.map((spot) => {
