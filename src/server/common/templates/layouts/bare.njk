@@ -2,11 +2,12 @@
   A page with no header: the workshop and the story pages.
 
   mainClass  classes for main
+  mainModule the module that runs on the page's main content, if any
 #}
 {% extends "layouts/site.njk" %}
 
 {% block page %}
-<main id="main-content" tabindex="-1"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
+<main id="main-content" tabindex="-1"{% if mainClass %} class="{{ mainClass }}"{% endif %}{% if mainModule %} data-module="{{ mainModule }}"{% endif %}>
   {% block content %}{% endblock %}
 </main>
 {% endblock %}

@@ -1,0 +1,28 @@
+{#
+  A part of a person's story: a poster from the ecosystem map, in the story frame, which scales it
+  to fit from 1180px up. Story pages are reached from the stories page and lead back to it, so they
+  have no site navigation. The way back returns the reader to their place there.
+#}
+{% extends "layouts/bare.njk" %}
+
+{% block content %}
+<section class="story-intro">
+  <a class="curated-back-link story-back" href="/inspired-by" data-module="story-back">{{ text.backLinkText }}</a>
+  <p class="eyebrow">{{ text.eyebrow }}</p>
+  {#- Not shown: the poster carries the person's role, but screen readers still get a heading -#}
+  <h1 class="visually-hidden">{{ name }}</h1>
+</section>
+<div class="story-frame">
+  <article class="story-poster is-{{ story.layout }} {{ story.posterClass }}" aria-label="{{ story.label }}">
+    <header class="story-header">
+      {% if story.team %}<h2 class="story-banner">{{ story.team }}</h2>{% endif %}
+      {% if story.need %}<p class="story-need">{{ story.need }}</p>{% endif %}
+      {% if pager %}
+      <nav class="story-pager" aria-label="{{ pager.label }}">
+        {%- for part in pager.parts %}<span class="story-pager-item"><a href="{{ part.href }}"{% if part.current %} aria-current="page"{% endif %} aria-label="{{ part.label }}">{{ part.number }}</a></span>{% endfor -%}
+      </nav>
+      {% endif %}
+    </header>
+  </article>
+</div>
+{% endblock %}
