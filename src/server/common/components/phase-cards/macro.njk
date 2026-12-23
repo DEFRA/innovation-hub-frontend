@@ -1,0 +1,29 @@
+{#
+  Numbered cards, each a heading and a line: the phases of an idea or of its first experiment,
+  joined by arrows when each leads to the next, or its separate parts. More than three stack.
+
+  params.cards      each { heading, body }
+  params.title      the cards' caption, if any
+  params.connected  arrows between the cards, for phases in order
+  params.scopes     what the first phase and the later ones cover, { first, later }, if shown
+  params.condition  when to go on from one phase to the next, if any
+#}
+{% macro appPhaseCards(params) %}
+<figure class="agent-phases{% if params.cards.length > 3 %} is-stacked{% endif %}">
+  {% if params.title %}<figcaption><strong>{{ params.title }}</strong></figcaption>{% endif %}
+  <ol>
+    {% for card in params.cards %}
+    <li{% if loop.first %} class="is-first"{% endif %}>
+      <div class="agent-phase-heading">
+        <span class="agent-phase-number" aria-hidden="true">{{ loop.index | ideaNumber }}</span>
+        {% if params.scopes %}<span class="agent-phase-scope">{{ params.scopes.first if loop.first else params.scopes.later }}</span>{% endif %}
+      </div>
+      <h3>{{ card.heading }}</h3>
+      <p>{{ card.body }}</p>
+      {% if params.connected and not loop.last %}<span class="agent-phase-connector" aria-hidden="true">→</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% if params.condition %}<p class="agent-phase-condition">{{ params.condition }}</p>{% endif %}
+</figure>
+{% endmacro %}

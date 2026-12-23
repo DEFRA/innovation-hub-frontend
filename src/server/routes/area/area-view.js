@@ -1,4 +1,5 @@
 import { fillPlaceholders } from '#/config/nunjucks/filters/fill-placeholders.js'
+import { plainText } from '#/server/common/helpers/plain-text.js'
 import { siteContext } from '#/server/common/helpers/site.js'
 import { compositions } from './compositions.js'
 
@@ -9,19 +10,6 @@ export function areaQuery(id) {
     items: ['page/area-page'],
     kinds: ['experiment']
   }
-}
-
-/** The words of prose, without its formatting: for a page's description. */
-function plainText(blocks) {
-  return blocks
-    .filter((block) => block.type === 'paragraph')
-    .map((block) =>
-      block.content
-        .flatMap((run) => (run.link ? run.content : [run]))
-        .map((run) => run.text)
-        .join('')
-    )
-    .join(' ')
 }
 
 const neighbour = (area) => area && { key: area.key, name: area.data.name }

@@ -244,3 +244,147 @@ export function madeUpCuratedExperiment(id, area, role) {
     { [drawing]: `/media/drawing-${id}.svg` }
   )
 }
+
+const experimentPageText = {
+  metaTitle: '{{experimentTitle}} / Made-up hub',
+  backLinkText: '← Made-up back',
+  eyebrow: 'Made-up experiment {{experimentNumber}}',
+  wildCardStamp: 'Made-up inspiration only',
+  heroIllustrationTitle: 'A drawing of {{experimentTitle}}',
+  problemHeading: 'The made-up problem',
+  evidenceHeading: 'What made-up people told us',
+  evidenceSummary: 'Made-up evidence',
+  quotesHeading: 'What made-up people said',
+  evidenceGapLabel: 'Not yet made up',
+  ideaHeading: 'The made-up idea',
+  ideaNoteLabel: 'Made-up note',
+  figureOpensInNewTab: '(opens the made-up image in a new tab)',
+  passportCountLine:
+    '{{topicCount}} made-up topics · {{questionCount}} questions',
+  passportGroupCountOne: '{{questionCount}} made-up question',
+  passportGroupCountMany: '{{questionCount}} made-up questions',
+  benefitsHeading: 'Made-up benefits',
+  whereLabel: 'Made-up where',
+  whereTagFarming: 'Made-up farming',
+  whereTagWaste: 'Made-up waste',
+  whereTagTrade: 'Made-up trade',
+  whoLabel: 'Made-up who',
+  whatLabel: 'Made-up what',
+  whyLabel: 'Why it matters, made up',
+  statsContextNote: 'Made-up context.',
+  pointsHeading: 'At a made-up glance',
+  exampleHeading: 'A made-up example',
+  exampleSceneLabel: 'What this could look like, made up',
+  perspectiveTabsLabel: 'Made-up perspectives',
+  domainTabsLabel: 'Made-up domains',
+  domainTabFarming: 'Made-up farming',
+  domainTabWaste: 'Made-up waste',
+  domainTabTrade: 'Made-up trade',
+  domainOutcomeLabel: 'Made-up outcome',
+  openLinkedExperiment: 'Open made-up experiment {{experimentNumber}} →',
+  exampleIllustrationTitle: 'A made-up drawing of {{experimentTitle}}',
+  silentVideoLabel: 'A silent made-up animation of {{experimentTitle}}',
+  videoPlayText: 'Play',
+  videoPauseText: 'Pause',
+  videoPlayLabel: 'Play the made-up animation',
+  videoPauseLabel: 'Pause the made-up animation',
+  videoCaptionsTrackLabel: 'Made-up English',
+  smallestHeading: 'The smallest made-up experiment',
+  flipFrontLabel: 'The made-up experiment',
+  flipBackLabel: 'The made-up question',
+  flipHint: 'Why this made-up test first',
+  flipTurnOverText: 'Turn over',
+  flipTurnOverLabel: 'Turn over: show the made-up question',
+  flipTurnBackText: 'Turn back',
+  flipTurnBackLabel: 'Turn back: show the made-up experiment',
+  makeOrBreakLabel: 'Made-up make-or-break question',
+  whyFirstLabel: 'Why it comes first, made up',
+  stopIfLabel: 'Stop if, made up',
+  connectionsHeading: 'Made-up connections',
+  inPackHeading: 'Elsewhere in the made-up pack',
+  defraWorkHeading: 'Made-up work this touches',
+  newIdeaLabel: 'NEW',
+  comingSoonText: 'Coming made-up soon',
+  metadataLabel: 'Made-up details',
+  runAloneLabel: 'Run alone, made up?',
+  standaloneText: 'Made-up standalone',
+  notStandaloneText: 'Not made-up standalone',
+  priorityOutcomesLabel: 'Made-up priority outcomes',
+  exploreSummary: 'How to test the made-up idea',
+  hypothesisHeading: 'Made-up hypothesis',
+  howItCouldWorkHeading: 'How it could work, made up',
+  aiOpportunityHeading: 'Made-up AI opportunity',
+  stillToLearnHeading: 'Still to make up',
+  cautionHeading: 'Handle the made-up with care',
+  pagerPreviousLabel: 'Previous made-up experiment',
+  pagerPreviousLink: '← {{previousTitle}}',
+  pagerNextLabel: 'Next made-up experiment',
+  pagerNextLink: '{{nextTitle}} →',
+  pagerReturnLabel: 'Back to the made-up area',
+  pagerReturnFirstLink: '← {{areaName}}',
+  pagerReturnLastLink: '{{areaName}} ↗'
+}
+
+/**
+ * A made-up experiment with everything its page shows, in an area. Its fields can be changed
+ * with `data`.
+ */
+export function madeUpFullExperiment(id, area, data = {}) {
+  const drawing = `media/illustrations/made-up-${id}.svg`
+  return madeUpItem(
+    'experiment',
+    `made-up-experiment-${id}`,
+    {
+      id,
+      area,
+      order: id,
+      title: `Made-up experiment ${id}`,
+      role: 'core',
+      roleNote: `Made-up note ${id}.`,
+      problem: madeUpProse('A made-up problem.', 'More of it.'),
+      theIdea: madeUpProse('A made-up idea.'),
+      exampleStyle: 'scene',
+      example: { illustration: drawing, scene: madeUpProse('A scene.') },
+      smallestExperiment: { first: 'Try something made up.' },
+      value: {
+        where: 'Made-up places',
+        whereNote: 'Anywhere made up.',
+        who: 'Made-up people.',
+        what: 'Made-up things.',
+        howMuch: 'A made-up amount.',
+        stats: []
+      },
+      connectedIdeas: { inPack: [], defraWork: [] },
+      meta: { standalone: true, standaloneNote: 'It can run on its own.' },
+      explore: {},
+      evidence: { who: 'Made-up people we did not speak to.', quotes: [] },
+      ...data
+    },
+    { [drawing]: `/media/drawing-${id}.svg` }
+  )
+}
+
+/**
+ * An experiment page's content, with the shared parts: the experiment as the page, the other
+ * experiments, and the make-or-break questions and priority outcomes.
+ */
+export function madeUpExperimentView(
+  experiment,
+  { experiments = [experiment], text = {}, kinds = {} } = {}
+) {
+  return madeUpView({
+    page: experiment,
+    items: {
+      'page/experiment-page': madeUpItem('page', 'experiment-page', {
+        text: { ...experimentPageText, ...text }
+      })
+    },
+    kinds: {
+      experiment: experiments,
+      makeOrBreak: [],
+      priorityOutcomeMap: [],
+      priorityOutcome: [],
+      ...kinds
+    }
+  })
+}
