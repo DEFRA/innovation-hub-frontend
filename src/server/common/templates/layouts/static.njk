@@ -1,0 +1,18 @@
+{#
+  A page with the static header: about, challenges and the assess pages.
+
+  pageClass  classes for the page's wrapper
+  header     the page's header copy (headerWordmark, headerHomeLabel, navLabel) and its links,
+             each { href, text }
+#}
+{% extends "layouts/site.njk" %}
+{% from "static-header/macro.njk" import appStaticHeader %}
+
+{% block page %}
+<div{% if pageClass %} class="{{ pageClass }}"{% endif %}>
+  {{ appStaticHeader(header) }}
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{# The printable pack: no header, and its own stylesheet after the site's #}
+{% extends "layouts/bare.njk" %}
+
+{% block stylesheets %}
+<link href="{{ getAssetPath('src/client/stylesheets/publication.scss') }}" rel="stylesheet">
+{% endblock %}
