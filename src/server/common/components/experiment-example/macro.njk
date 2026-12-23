@@ -48,6 +48,10 @@
 </div>
 {% endmacro %}
 
+{#- A tab panel's name, before the panel: shown only without JavaScript, where there are no tabs to
+    name it. Outside the panel, so the panel's own first child is still its first -#}
+{% macro panelLabel(label) %}<p class="tab-panel-label" aria-hidden="true">{{ label }}</p>{% endmacro %}
+
 {#- A flow of steps drawn from text, with the example's drawing; one for each perspective that
     has its own, shown with its panel -#}
 {% macro flow(diagram, several) %}
@@ -78,8 +82,8 @@
     {% if c.screens == 'delivery-passport' %}{{ appDeliveryPassport(prose.diagrams['diagram-delivery-passport']) }}{% elif c.screens %}{{ fail('No screens are called ' + c.screens) }}{% endif %}
     {% if c.tabs and c.tabsAfterDrawing %}{{ tabList(c.tabs, text.perspectiveTabsLabel, 'is-after-diagram') }}{% endif %}
     {% for scene in c.scenes %}
+    {% if scene.label %}{{ panelLabel(scene.label) }}{% endif %}
     <div id="{{ scene.panelId }}" class="example-scene"{% if scene.tabId %} role="tabpanel" aria-labelledby="{{ scene.tabId }}"{% if not scene.selected %} hidden{% endif %}{% endif %}>
-      {% if scene.label %}<p class="tab-panel-label" aria-hidden="true">{{ scene.label }}</p>{% endif %}
       <span class="eyebrow">{{ text.exampleSceneLabel }}</span>
       <div class="example-narrative">{{ exampleProse(scene.blocks, scene.media, prose) }}</div>
       {% if scene.value %}<p class="domain-value"><strong>{{ text.domainOutcomeLabel }}</strong>{{ scene.value }}</p>{% endif %}
@@ -95,8 +99,8 @@
 <span class="eyebrow example-scene-label">{{ text.exampleSceneLabel }}</span>
 {{ tabList(example.domains, text.domainTabsLabel) }}
 {% for domain in example.domains %}
+{{ panelLabel(domain.label) }}
 <div id="{{ domain.panelId }}" class="example-narrative" role="tabpanel" aria-labelledby="{{ domain.tabId }}"{% if not domain.selected %} hidden{% endif %}>
-  <p class="tab-panel-label" aria-hidden="true">{{ domain.label }}</p>
   {{ exampleProse(domain.blocks, example.media, prose) }}
 </div>
 {#- What the domain's example would achieve, after its panel and shown with it -#}

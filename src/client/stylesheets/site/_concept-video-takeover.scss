@@ -1,5 +1,8 @@
+// Today's is a button, which the browser lays out as an inline block whatever its display says,
+// so it moves to the next line whole rather than breaking. Here it is a link, which plays the
+// video without JavaScript, laid out the same way.
 .concept-video-link {
-  display: inline;
+  display: inline-block;
   padding: 0;
   border: 0;
   background: none;
