@@ -1,0 +1,20 @@
+{#
+  A page with the curated header: home, areas, experiments, the accessibility statement, the
+  stories and how we got here.
+
+  pageClass  classes added to the page's curated-pack wrapper
+  mainClass  classes for main
+  current    the area key, 'stories' or 'investment', to mark in the header
+  hideOnScroll  slide the header away while reading down the page
+#}
+{% extends "layouts/site.njk" %}
+{% from "curated-header/macro.njk" import appCuratedHeader %}
+
+{% block page %}
+<div class="curated-pack{% if pageClass %} {{ pageClass }}{% endif %}">
+  {{ appCuratedHeader({ site: site, current: current, hideOnScroll: hideOnScroll }) }}
+  <main id="main-content" tabindex="-1"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

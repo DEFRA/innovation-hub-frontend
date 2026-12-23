@@ -1,0 +1,31 @@
+{#
+  The pack's pages: the shell every layout shares, with the content's title, description and
+  favicon, the skip link first, and the footer.
+
+  site   from siteContext: the layout item's copy (site.text), favicon and navigation
+  meta   the page's title and description, placeholders already filled
+#}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ meta.title }}</title>
+    <meta name="description" content="{{ meta.description }}">
+    <link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
+    <link href="{{ getAssetPath('src/client/stylesheets/application.scss') }}" rel="stylesheet">
+    {# A page's own stylesheet, after the site's, as the publication and the style guide need #}
+    {% block stylesheets %}{% endblock %}
+    {# Lays out the page for a reader without JavaScript: what scripts would reveal, shown #}
+    <noscript><link href="{{ getAssetPath('src/client/stylesheets/noscript.scss') }}" rel="stylesheet"></noscript>
+  </head>
+  <body>
+    {# First focusable element on every page: jumps past the site header (WCAG 2.4.1) #}
+    <a class="skip-link" href="#main-content">{{ site.text.skipLinkText }}</a>
+    {% block page %}{% endblock %}
+    <footer class="site-footer">
+      <p>{{ site.text.footerText }}</p>
+    </footer>
+    <script type="module" src="{{ getAssetPath('src/client/javascripts/application.js') }}"></script>
+  </body>
+</html>

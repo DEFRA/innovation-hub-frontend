@@ -1,0 +1,12 @@
+{#
+  A page with no header: the workshop and the story pages.
+
+  mainClass  classes for main
+#}
+{% extends "layouts/site.njk" %}
+
+{% block page %}
+<main id="main-content" tabindex="-1"{% if mainClass %} class="{{ mainClass }}"{% endif %}>
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
