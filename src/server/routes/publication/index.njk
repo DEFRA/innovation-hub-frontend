@@ -67,7 +67,7 @@
   <div class="pub-illustration{% if e.illustration.right %} is-right{% endif %}">{{ appIllustration(e.illustration) }}</div>
   <dl class="pub-strip">
     <div><dt>{{ text.runAloneLabel }}</dt><dd>{{ text.standaloneText if e.standalone else text.notStandaloneText }}</dd></div>
-    <div><dt>{{ text.priorityOutcomesLabel }}</dt><dd>{% for outcome in e.outcomes %}{{ outcome.name }}{% if not loop.last %} / {% endif %}{% endfor %}</dd></div>
+    {% if e.outcomes.length %}<div><dt>{{ text.priorityOutcomesLabel }}</dt><dd>{% for outcome in e.outcomes %}{{ outcome.name }}{% if not loop.last %} / {% endif %}{% endfor %}</dd></div>{% endif %}
   </dl>
   <div class="pub-grid">
     {% call block(text.ideaHeading, 'idea') %}
@@ -169,9 +169,11 @@
     {% endcall %}
     {% call block(text.whereItFitsHeading) %}
     <p><b>{{ text.whereItFitsStandalone if e.standalone else text.whereItFitsNotStandalone }}</b> {{ e.standaloneNote }}</p>
+    {% if e.outcomes.length %}
     <ul>
       {% for outcome in e.outcomes %}<li><b>{{ outcome.name }}:</b> {{ outcome.text }}</li>{% endfor %}
     </ul>
+    {% endif %}
     {% endcall %}
   </div>
 </section>

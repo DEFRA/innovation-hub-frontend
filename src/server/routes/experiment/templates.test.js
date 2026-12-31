@@ -483,6 +483,17 @@ describe('the experiment page', () => {
     ])
   })
 
+  test('leaves out the priority outcomes when it has none, as a new card has none', async () => {
+    const $ = await open(withData(), {
+      kinds: { priorityOutcomeMap: [], priorityOutcome: [] }
+    })
+
+    expect(texts($, '.curated-metadata > div:first-child strong')).toEqual([
+      'Made-up standalone'
+    ])
+    expect($('.curated-metadata-missions')).toHaveLength(0)
+  })
+
   test('shows how to test it, closed, with the caution marked', async () => {
     const $ = await open(
       withData({
