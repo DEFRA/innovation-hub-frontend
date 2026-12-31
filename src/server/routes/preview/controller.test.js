@@ -81,6 +81,10 @@ describe('a card’s preview', () => {
     expect($('[data-testid="preview-banner"]').text()).toContain(
       'Preview: not published'
     )
+    expect($('[data-testid="back-to-card"]').text()).toBe('Back to the card')
+    expect($('[data-testid="back-to-card"]').attr('href')).toBe(
+      `http://localhost:3002/cards/${cardId}`
+    )
     expect($('h1').text()).toBe('A made-up card')
     expect($('.curated-detail-mark > span')).toHaveLength(0)
     expect($('[data-testid="illustration-placeholder"]')).toHaveLength(1)

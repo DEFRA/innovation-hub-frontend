@@ -15,6 +15,21 @@
   margin-top: var(--space-xs);
 }
 
+.preview-banner a {
+  color: var(--offwhite);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.preview-banner a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.preview-banner a:focus-visible {
+  outline: 3px solid var(--offwhite);
+  outline-offset: 2px;
+}
+
 // A dashed box where the part will be, saying what goes there
 .preview-placeholder {
   display: grid;

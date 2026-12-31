@@ -325,6 +325,14 @@ export const config = convict({
       env: 'MEDIA_LOCAL_ENDPOINT'
     }
   },
+  admin: {
+    url: {
+      doc: "The admin service's address, which a card's preview links back to",
+      format: 'url',
+      default: 'http://localhost:3002',
+      env: 'ADMIN_URL'
+    }
+  },
   backend: {
     url: {
       doc: 'Base URL of the backend API',

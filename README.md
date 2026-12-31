@@ -122,6 +122,7 @@ The defaults suit the local stack. The ones you might change:
 | `EXTERNAL_BASE_URL`           | `http://localhost:3000`                                        | The address people use, for the sign-in callback                                                                                             |
 | `BACKEND_DEVELOPMENT_TOKEN`   | none                                                           | The backend's shared development token. Local only: put it in `.env`                                                                         |
 | `BACKEND_URL`                 | `http://localhost:3001`                                        | The backend                                                                                                                                  |
+| `ADMIN_URL`                   | `http://localhost:3002`                                        | The admin service, which a card's preview links back to                                                                                      |
 | `OIDC_DISCOVERY_URI`          | `http://localhost:8180/entra/.well-known/openid-configuration` | The sign-in provider                                                                                                                         |
 | `SESSION_LIFETIME_MS`         | 8 hours                                                        | How long a session lasts before sign-in is needed again                                                                                      |
 | `SESSION_REVOCATION_CACHE_MS` | `60000`                                                        | How long to keep the backend's answer to whether an admin ended a person's sessions                                                          |
@@ -197,7 +198,8 @@ version as they read the rest.
   will look: the experiment page's template, given the card from the backend's
   `GET /playcards/{id}/view`. The backend answers only the card's author or an editor, and 404 to
   anyone else, so a reader cannot see it. What is chosen at review, such as its number, area and
-  drawing, shows as a placeholder until then.
+  drawing, shows as a placeholder until then. Its banner links back to the card in the admin service
+  (`ADMIN_URL`).
 - An editor can hide a published card. Its page then answers "Page not found", and it leaves its
   area and the inspiration lanes, but other content may still name its number: a card's connected
   ideas, a hub's other flavours, a stages loop, an example's link, the home page's suggested

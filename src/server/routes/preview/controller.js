@@ -1,6 +1,7 @@
 import Boom from '@hapi/boom'
 import Joi from 'joi'
 
+import { config } from '#/config/config.js'
 import { readContent } from '#/server/common/helpers/content.js'
 import { withSite } from '#/server/common/helpers/site.js'
 import {
@@ -35,7 +36,8 @@ export const previewController = {
 
     return h.view('preview/index', {
       ...experimentView(content),
-      cardId: request.params.id
+      cardUrl: new URL(`/cards/${request.params.id}`, config.get('admin.url'))
+        .href
     })
   }
 }
