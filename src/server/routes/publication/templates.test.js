@@ -415,6 +415,14 @@ describe('/publication', () => {
       )
       expect($('.pub-notes', first)).toHaveLength(0)
       expect($('.is-hypothesis', first)).toHaveLength(0)
+      // A card with no priority outcomes, as a new card has none
+      expect(texts($, '.pub-strip dt', first)).toEqual([
+        'Made-up runAloneLabel'
+      ])
+      const fits = $('.pub-copy', second).filter(
+        (_i, el) => $('h3', el).text() === 'Made-up whereItFitsHeading'
+      )
+      expect($('ul', fits)).toHaveLength(0)
       expect($('.pub-diagram', second)).toHaveLength(0)
       expect(texts($, '.pub-copy > h3', second)).toEqual([
         'Made-up problemHeading',

@@ -316,6 +316,11 @@
   line-height: 1.25;
 }
 
+// A card with no priority outcomes, as a new card has none, has one entry: it fills the strip
+.pub-strip > div:only-child {
+  grid-column: 1 / -1;
+}
+
 .pub-strip > div {
   display: grid;
   gap: 1mm;

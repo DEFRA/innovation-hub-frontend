@@ -237,12 +237,14 @@
       <strong>{{ text.standaloneText if e.meta.standalone else text.notStandaloneText }}</strong>
       <small>{{ e.meta.standaloneNote }}</small>
     </div>
+    {% if e.outcomes.length %}
     <div class="curated-metadata-missions">
       <span>{{ text.priorityOutcomesLabel }}</span>
       <ul>
         {% for outcome in e.outcomes %}<li><strong>{{ outcome.name }}</strong><small>{{ outcome.text }}</small></li>{% endfor %}
       </ul>
     </div>
+    {% endif %}
   </section>
 
   {% if e.explore.length %}

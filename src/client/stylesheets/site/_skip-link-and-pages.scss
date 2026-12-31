@@ -3500,6 +3500,11 @@ summary:hover .accordion-icon {
   border-right: 0;
 }
 
+// A card with no priority outcomes, as a new card has none, has one box: it fills the strip
+.curated-metadata > div:only-child {
+  grid-column: 1 / -1;
+}
+
 .curated-metadata span {
   font-size: 0.62rem;
   color: var(--muted);
